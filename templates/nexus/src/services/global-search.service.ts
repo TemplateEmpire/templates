@@ -59,7 +59,7 @@ async function searchUsers(query: string): Promise<SearchItem[]> {
     type: 'user' as const,
     title: r.name,
     subtitle: r.email,
-    href: `/users?q=${encodeURIComponent(r.email)}`,
+    href: `/users?search=${encodeURIComponent(r.email)}`,
   }));
 }
 

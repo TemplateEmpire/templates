@@ -74,7 +74,7 @@ describe('<CommandPalette>', () => {
             {
               name: 'Users',
               items: [
-                { id: 'alice-1', type: 'user', title: 'Alice', subtitle: 'alice@example.com', href: '/users?q=alice' },
+                { id: 'alice-1', type: 'user', title: 'Alice', subtitle: 'alice@example.com', href: '/users?search=alice' },
               ],
             },
           ],
@@ -108,7 +108,7 @@ describe('<CommandPalette>', () => {
             {
               name: 'Users',
               items: [
-                { id: 'alice-1', type: 'user', title: 'Alice', subtitle: 'alice@example.com', href: '/users?q=alice' },
+                { id: 'alice-1', type: 'user', title: 'Alice', subtitle: 'alice@example.com', href: '/users?search=alice' },
               ],
             },
           ],
@@ -128,7 +128,7 @@ describe('<CommandPalette>', () => {
       fireEvent.click(option);
     });
     await waitFor(() => {
-      expect(routerPush).toHaveBeenCalledWith('/users?q=alice');
+      expect(routerPush).toHaveBeenCalledWith('/users?search=alice');
     });
   });
 });

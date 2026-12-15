@@ -31,18 +31,11 @@ export interface AuditDetailDrawerProps {
   fetchWithAuth: (input: string, init?: RequestInit) => Promise<Response>;
 }
 
-/** Known entity types that link to an in-app detail view. */
+/** Entity types with a filtered audit history link. */
 const LINKABLE_ENTITY_TYPES: ReadonlySet<string> = new Set([
   'user',
   'users',
 ]);
-
-function entityHref(entityType: string, entityId: string): string | null {
-  if (entityType === 'user' || entityType === 'users') {
-    return `/users/${entityId}`;
-  }
-  return null;
-}
 
 export function AuditDetailDrawer(props: AuditDetailDrawerProps) {
   const { open, onOpenChange, entryId, initialEntry, fetchWithAuth } = props;
@@ -106,9 +99,6 @@ export function AuditDetailDrawer(props: AuditDetailDrawerProps) {
 }
 
 function DrawerBody({ entry }: { entry: AdminAuditLogRow }) {
-  const link = entry.entityType && entry.entityId
-    ? entityHref(entry.entityType, entry.entityId)
-    : null;
   const showDiff = isDiffShape(entry.details);
 
   return (
@@ -122,8 +112,8 @@ function DrawerBody({ entry }: { entry: AdminAuditLogRow }) {
         </time>
         {' · '}
         {entry.userName ? (
-          entry.userId ? (
-            <Link href={`/users/${entry.userId}`} className="underline">
+          entry.userEmail ? (
+            <Link href={`/users?search=${encodeURIComponent(entry.userEmail)}`} className="underline">
               {entry.userName}
             </Link>
           ) : (
@@ -146,18 +136,9 @@ function DrawerBody({ entry }: { entry: AdminAuditLogRow }) {
                   {entry.entityType}
                 </Badge>
                 {entry.entityId ? (
-                  link ? (
-                    <Link
-                      href={link}
-                      className="font-mono text-xs underline text-foreground"
-                    >
-                      {entry.entityId.slice(0, 8)}…
-                    </Link>
-                  ) : (
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {entry.entityId}
-                    </span>
-                  )
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {entry.entityId}
+                  </span>
                 ) : null}
                 {entry.entityType && entry.entityId && LINKABLE_ENTITY_TYPES.has(entry.entityType) ? (
                   <Link
