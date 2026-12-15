@@ -1,0 +1,213 @@
+/* ─── CSS Animation Utilities ───────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-enter {
+    animation: fade-in-up var(--duration-slow) var(--ease-out) both;
+  }
+  .animate-fade {
+    animation: fade-in var(--duration-slow) var(--ease-out) both;
+  }
+}
+
+.animate-delay-100  { animation-delay: 100ms; }
+.animate-delay-200  { animation-delay: 200ms; }
+.animate-delay-300  { animation-delay: 300ms; }
+.animate-delay-400  { animation-delay: 400ms; }
+.animate-delay-500  { animation-delay: 500ms; }
+
+/* ─── HealthTech: Heartbeat Pulse ────────────────────────────────── */
+/*   Subtle double-tap for status indicators, online dots, live badges */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.08); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.04); }
+  56%      { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heartbeat {
+    animation: heartbeat 2s var(--ease-pulse) infinite;
+  }
+}
+
+/* ─── HealthTech: Vitals Trace ───────────────────────────────────── */
+/*   SVG stroke reveal for ECG lines, waveform decorations             */
+@keyframes particle-rise {
+  0%   { transform: translateY(0) translateX(0) scale(1);   opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 0.6; }
+  100% { transform: translateY(-180px) translateX(var(--drift, 0px)) scale(0.4); opacity: 0; }
+}
+
+@keyframes vitals-trace {
+  from { stroke-dashoffset: 600; }
+  to   { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vitals-trace {
+    animation: vitals-trace 2s var(--ease-pulse) both;
+  }
+}
+
+/* ─── Selection Styling ─────────────────────────────────────────── */
+::selection {
+  background-color: color-mix(in oklch, var(--primary) 25%, transparent);
+  color: var(--foreground);
+}
+
+/* ─── Performance ────────────────────────────────────────────────── */
+/* .cv-auto removed — content-visibility: auto caused Firefox scroll jump bugs */
+
+/* ─── Glass utilities ───────────────────────────────────────────── */
+.glass {
+  background-color: color-mix(in srgb, var(--background) 60%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.glass-card {
+  /* Light mode: frosted white glass with strong shadow depth */
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card) 95%, transparent) 0%,
+      color-mix(in srgb, var(--card) 85%, transparent) 100%
+    );
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-top-color: color-mix(in srgb, var(--card) 98%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 var(--scrim-paper-70),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--foreground) 3%, transparent),
+    0 1px 2px 0 color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 4px 16px -2px color-mix(in srgb, var(--foreground) 10%, transparent),
+    0 12px 40px -8px color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+/* ─── Dark mode glass enhancement ──────────────────────────────── */
+.dark .glass-card {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card) 95%, transparent) 0%,
+      color-mix(in srgb, var(--card) 75%, transparent) 100%
+    );
+  border-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  border-top-color: color-mix(in srgb, var(--primary) 18%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--primary) 8%, transparent),
+    inset 0 0 30px 0 color-mix(in srgb, var(--primary) 4%, transparent),
+    0 8px 32px -8px var(--shadow-ink-50),
+    0 1px 2px 0 var(--shadow-ink-30);
+}
+
+/* ─── Clinical status badge utilities ───────────────────────────── */
+.badge-normal {
+  background-color: color-mix(in srgb, var(--status-normal) 12%, transparent);
+  color: var(--status-normal);
+  border: 1px solid color-mix(in srgb, var(--status-normal) 25%, transparent);
+}
+
+.badge-warning {
+  background-color: color-mix(in srgb, var(--status-warning) 12%, transparent);
+  color: var(--status-warning);
+  border: 1px solid color-mix(in srgb, var(--status-warning) 25%, transparent);
+}
+
+.badge-critical {
+  background-color: color-mix(in srgb, var(--status-critical) 12%, transparent);
+  color: var(--status-critical);
+  border: 1px solid color-mix(in srgb, var(--status-critical) 25%, transparent);
+}
+
+/* ─── PHI (Protected Health Information) blur utility ───────────── */
+/*     Apply to patient-identifiable fields in screenshots/demos     */
+.phi-blurred {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ─── Tabular number utility — vital signs & lab values ─────────── */
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ─── Dark mode scrollbar ───────────────────────────────────────── */
+.dark {
+  scrollbar-color: var(--muted-foreground) var(--surface-3);
+  scrollbar-width: thin;
+}
+
+.dark ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--surface-3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--foreground);
+}
+
+/* ─── Card Highlighter ─────────────────────────────────────────── */
+.card-highlighter-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-highlighter-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    var(--scrim-light-06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  transition: background 150ms;
+}
+
+/* ─── View Transitions API — theme toggle reveal ──────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1.2s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+  animation-name: reveal;
+}
+@keyframes reveal {
+  from { clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%)); filter: blur(6px); }
+  30% { filter: blur(2px); }
+  to { clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); filter: blur(0); }
+}
+

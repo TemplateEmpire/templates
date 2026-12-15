@@ -1,0 +1,27 @@
+# Demo stack: Postgres only, exposed on host port 54321.
+#
+# Runs Postgres in Docker for zero-config DX, and you run the Next.js
+# app on the host via `pnpm dev` (so HMR + source edits work). Host port 54321
+# avoids collisions with a local Postgres service already using 5432.
+#
+# Need the full containerised stack (demo + app)? See docker-compose.prod.yml:
+# it runs both services with proper secrets management.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: inkwell_cms
+    ports:
+      - "54321:5432"
+    volumes:
+      - demo-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  demo-pgdata:

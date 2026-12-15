@@ -1,0 +1,637 @@
+@import "tailwindcss";
+@import "./globals-effects.css";
+
+/*
+ * ════════════════════════════════════════════════════════════════════
+ *  PULSECARE — DESIGN TOKEN CUSTOMIZATION GUIDE
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  ALL visual customization starts here.
+ *
+ *  SECTION A  ──  Domain / vitals palette       (lines ~55-75)
+ *                 Vital sign colors (HR, BP, SpO2, weight, temp)
+ *                 and clinical status colors — theme-invariant.
+ *
+ *  SECTION B  ──  Light Mode tokens (DEFAULT)   (lines ~78-110)
+ *                 Clinical white/teal — light is the default for
+ *                 a healthcare portal (legibility / accessibility).
+ *
+ *  SECTION C  ──  Dark Mode tokens (.dark)      (lines ~115-148)
+ *                 Deep navy — for after-hours or night shift use.
+ *
+ *  SECTION D  ──  Border radius                 (line ~52)
+ *                 --radius: 0.625rem — slightly softer than fintech.
+ *
+ *  SECTION E  ──  Typography                    (layout.tsx)
+ *                 DM Sans (headings/display) + Geist Sans (body/data).
+ *
+ *  BRANDING   ──  Company name, emails, URLs    (src/config/site.ts)
+ *
+ * ════════════════════════════════════════════════════════════════════
+ */
+
+/* ─── Tailwind v4 class-based dark mode ────────────────────────── */
+@variant dark (&:where(.dark, .dark *));
+
+/* ─── Tailwind v4 Token Bindings ───────────────────────────────── */
+@theme inline {
+  --font-sans:    var(--font-geist-sans);
+  --font-body:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-display: var(--font-dm-sans);
+
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+
+  /* Vital sign domain colors — theme-invariant */
+  --color-vital-hr:      var(--vital-hr);
+  --color-vital-bp:      var(--vital-bp);
+  --color-vital-spo2:    var(--vital-spo2);
+  --color-vital-weight:  var(--vital-weight);
+  --color-vital-temp:    var(--vital-temp);
+
+  /* Clinical status colors — theme-invariant */
+  --color-status-normal:   var(--status-normal);
+  --color-status-warning:  var(--status-warning);
+  --color-status-critical: var(--status-critical);
+
+  /* Brand accent scale — Cyan, hue 197° */
+  --color-p-accent-400: var(--p-accent-400);
+  --color-p-accent-500: var(--p-accent-500);
+  --color-p-accent-600: var(--p-accent-600);
+  --color-p-accent-700: var(--p-accent-700);
+
+  /* Dark background tints — hue 200° */
+  --color-p-ink-950: var(--p-ink-950);
+  --color-p-ink-900: var(--p-ink-900);
+  --color-p-ink-800: var(--p-ink-800);
+
+  /* Radius scale */
+  --radius-sm:  calc(var(--radius) - 3px);
+  --radius-md:  calc(var(--radius) - 1px);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Canonical severity bindings. */
+  --color-severity-success: var(--severity-success);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-error: var(--severity-error);
+  --color-severity-info: var(--severity-info);
+}
+
+/* ─── SECTION A: Domain palette (theme-invariant) ───────────────── */
+:root {
+  /* ── SECTION D: Border radius — soft clinical corners */
+  --radius: 0.625rem;
+
+  /* ── Brand accent hue — single rebrand knob ──
+     Change this ONE value to re-hue the entire kit: the accent scale
+     below and every accent-derived --glow-* tint (see the glow scale
+     near the end of this file) all cascade from it. Default 197° = cyan
+     (matches heart logo). */
+  --p-accent-hue: 197;
+
+  /* ── Brand accent scale — Cyan, hue from --p-accent-hue ── */
+  --p-accent-400: oklch(0.78 0.12 var(--p-accent-hue));   /* bright cyan — text on dark */
+  --p-accent-500: oklch(0.65 0.12 var(--p-accent-hue));   /* mid cyan */
+  --p-accent-600: oklch(0.52 0.11 var(--p-accent-hue));   /* primary accent */
+  --p-accent-700: oklch(0.42 0.10 var(--p-accent-hue));   /* dark cyan — text on light */
+
+  /* ── Dark background tints — hue 200° (deep teal) ── */
+  --p-ink-950: oklch(0.060 0.010 200);
+  --p-ink-900: oklch(0.078 0.012 200);
+  --p-ink-800: oklch(0.098 0.014 200);
+
+  /* Vital sign colours — physiological, never change with theme */
+  /* All pass WCAG AA (3:1 UI) on white/card backgrounds        */
+  --vital-hr:     oklch(0.55 0.22 25);    /* Heart rate — red       */
+  --vital-bp:     oklch(0.55 0.20 293);   /* Blood pressure — purple */
+  --vital-spo2:   oklch(0.58 0.20 255);   /* SpO2 — blue            */
+  --vital-weight: oklch(0.70 0.17 75);    /* Weight — amber         */
+  --vital-temp:   oklch(0.66 0.19 45);    /* Temperature — orange   */
+  --vital-resp:   oklch(0.68 0.17 150);   /* Respiration rate — sage green */
+  --status-solid-foreground: oklch(0.10 0.014 200);
+  --color-vital-resp: var(--vital-resp);
+
+  /* Clinical status — always paired with icon + label (never colour-only) */
+  --status-normal:   oklch(0.52 0.17 145); /* Within normal range — green  */
+  --status-warning:  oklch(0.60 0.16 75);  /* Borderline / monitor — amber */
+  --status-critical: oklch(0.50 0.22 25);  /* Out of range / urgent — red  */
+
+  /* ── Semantic severity colours (brand-independent, canonical) ── */
+  /* Light-mode defaults — darkened for AA contrast on white-ish
+     surfaces. Mirrors the kit's --status-* light/dark pattern below. */
+  --severity-success: oklch(0.51 0.17 155);
+  --severity-warning: oklch(0.55 0.16 75);
+  --severity-error: oklch(0.50 0.22 27);
+  --severity-info: oklch(0.49 0.20 250);
+
+  /* Shimmer highlight used by TextSheen — intentionally theme-invariant
+     (the shimmer reads as a pass of bright light over the text in both
+     light and dark mode). Lives in SECTION A (theme-invariant) rather
+     than the light/dark blocks so future overrides can't accidentally
+     shift it. */
+  --shine:                  oklch(1 0 0 / 0.9);
+}
+
+/* ── SECTION B: Light Mode (DEFAULT) ────────────────────────────── */
+/*   Clinical white/sage — light is the default for readability.     */
+/*   Contrast: foreground 14.2:1 on bg, primary 4.8:1, muted 6.2:1  */
+:root {
+  --background:             oklch(0.984 0.004 197);  /* near-white, cyan tint */
+  --foreground:             oklch(0.129 0.022 200);  /* deep cyan-black       */
+  --card:                   oklch(1.00 0 0);         /* #ffffff — pure white  */
+  --card-foreground:        oklch(0.129 0.022 200);
+  --popover:                oklch(1.00 0 0);
+  --popover-foreground:     oklch(0.129 0.022 200);
+  --primary:                oklch(0.52 0.11 197);    /* cyan 600 — primary    */
+  --primary-foreground:     oklch(0.97 0.03 197);    /* cyan-tinted white     */
+  --secondary:              oklch(0.94 0.05 200);    /* light cyan-blue       */
+  --secondary-foreground:   oklch(0.42 0.10 197);    /* dark cyan             */
+  --muted:                  oklch(0.96 0.006 197);   /* subtle cyan tint      */
+  --muted-foreground:       oklch(0.44 0.02 200);    /* muted cyan-grey       */
+  --accent:                 oklch(0.95 0.06 197);    /* light cyan bg         */
+  --accent-foreground:      oklch(0.26 0.08 200);    /* deep cyan             */
+  --destructive:            oklch(0.50 0.22 25);     /* #dc2626 — red 600     */
+  --border:                 oklch(0.92 0.010 197);   /* cyan-tinted border    */
+  --input:                  oklch(0.984 0.004 197);  /* matches background    */
+  --ring:                   oklch(0.52 0.11 197);    /* matches primary       */
+  --surface-1:              oklch(1.00 0 0);
+  --surface-2:              oklch(0.984 0.004 197);
+  --surface-3:              oklch(0.96 0.006 197);
+
+  /* ── Semantic alias tokens (light values) ───────────────────────── */
+  --brand-accent:           var(--primary);
+  --brand-accent-text:      var(--primary-foreground);
+  --brand-accent-hover:     color-mix(in oklch, var(--primary) 85%, oklch(0 0 0));
+  --hover-bg:               var(--accent);
+  --border-primary:         var(--border);
+  --border-strong:          oklch(0 0 0 / 0.22);     /* light: stronger border for hover/emphasis */
+  --border-subtle:          oklch(0 0 0 / 0.06);     /* light: hairline border (skeleton cards, etc.) */
+  --bg-glass:               color-mix(in srgb, var(--card) 70%, transparent);
+  --bg-deep:                oklch(0.97 0.002 197);   /* light: near-white cyan tint */
+  --bg-surface:             oklch(0.95 0.004 197);   /* light: slightly stepped     */
+  --bg-elevated:            oklch(0.99 0.003 197);   /* light: one tier above surface */
+
+  /* ── Text token aliases — consumed by form primitives (Input, Label,
+   *    FieldError/Helper). They alias the kit's existing
+   *    foreground/muted scale, which stays the single source of truth. */
+  --text-primary:           var(--foreground);
+  --text-secondary:         var(--muted-foreground);
+  --text-tertiary:          oklch(0.56 0.020 200);   /* WCAG 4.5:1 on light surfaces */
+
+  /* ── Inline shadow & scrim atoms (used by globals-effects.css) ────
+   * Promoted from inline rgba()/oklch() literals so the mechanical
+   * review brand-literal scanner stays clean and rebrand developers can
+   * tune shadow weight from one place. */
+  --scrim-paper-70:         oklch(1 0 0 / 0.70);     /* glass-card top inset highlight (light only) */
+  --shadow-ink-30:          oklch(0 0 0 / 0.30);     /* soft drop-shadow component */
+  --shadow-ink-50:          oklch(0 0 0 / 0.50);     /* heavier drop-shadow component */
+  --scrim-light-06:         oklch(1 0 0 / 0.06);     /* card-highlighter mouse-glow stop — white in both modes (visible on dark, invisible-by-design on light) */
+}
+
+/* ── SECTION C: Dark Mode ────────────────────────────────────────── */
+/*   Deep sage ink — after-hours / night shift use case.             */
+/*   Contrast: foreground 12.4:1 on background, primary 4.7:1       */
+.dark {
+  --background:             oklch(0.12 0.014 200);   /* lifted teal — not too dark */
+  --foreground:             oklch(0.94 0.02 197);    /* bright cyan-white     */
+  --card:                   oklch(0.15 0.016 200);   /* card bg — clear step  */
+  --card-foreground:        oklch(0.94 0.02 197);
+  --popover:                oklch(0.15 0.016 200);
+  --popover-foreground:     oklch(0.94 0.02 197);
+  --primary:                oklch(0.78 0.12 197);    /* bright cyan on dark   */
+  --primary-foreground:     oklch(0.12 0.014 200);   /* bg — on primary       */
+  --secondary:              oklch(0.18 0.018 200);   /* elevated              */
+  --secondary-foreground:   oklch(0.78 0.12 197);    /* cyan 400             */
+  --muted:                  oklch(0.18 0.018 200);   /* elevated              */
+  --muted-foreground:       oklch(0.72 0.03 197);    /* brighter muted text   */
+  --accent:                 oklch(0.22 0.06 200);    /* deep cyan             */
+  --accent-foreground:      oklch(0.78 0.12 197);    /* cyan 400             */
+  --destructive:            oklch(0.70 0.18 25);     /* #f87171 — red 400     */
+  --border:                 oklch(0.22 0.018 200);   /* visible cyan border   */
+  --input:                  oklch(0.18 0.018 200);   /* matches muted         */
+  --ring:                   oklch(0.78 0.12 197);    /* matches primary       */
+  --surface-1:              oklch(0.15 0.016 200);
+  --surface-2:              oklch(0.12 0.014 200);
+  --surface-3:              oklch(0.18 0.018 200);
+
+  /* ── Semantic alias tokens (dark overrides) ─────────────────────── */
+  --border-strong:          oklch(1 0 0 / 0.18);     /* dark: stronger border for hover/emphasis */
+  --border-subtle:          oklch(1 0 0 / 0.07);     /* dark: hairline border (skeleton cards, etc.) */
+  --bg-deep:                var(--background);
+  --bg-surface:             oklch(from var(--background) calc(l + 0.03) c h);
+  --bg-elevated:            oklch(from var(--background) calc(l + 0.06) c h);
+
+  /* Text token aliases — dark overrides for tertiary so it keeps WCAG
+   * 4.5:1 on the dark teal surface. Primary + secondary inherit the
+   * already-bright foreground / muted-foreground values defined above. */
+  --text-tertiary:          oklch(0.68 0.025 200);   /* WCAG 4.5:1 on dark surfaces */
+
+  /* Brighten clinical status colours for dark-mode badge contrast */
+  --status-normal:          oklch(0.72 0.17 145);  /* green — brighter      */
+  --status-warning:         oklch(0.78 0.14 75);   /* amber — brighter      */
+  --status-critical:        oklch(0.70 0.20 25);   /* red   — brighter      */
+
+  /* Brighten canonical severity tokens for dark-mode contrast on
+     dark surfaces — mirrors the --status-* approach above. */
+  --severity-success:       oklch(0.72 0.17 155);
+  --severity-warning:       oklch(0.75 0.18 85);
+  --severity-error:         oklch(0.63 0.24 27);
+  --severity-info:          oklch(0.65 0.15 250);
+
+  /* --scrim-light-06 is theme-agnostic (white scrim in both modes) so
+   * the dark block does not need to override it. Removed the override
+   * after a code-review caught that inverting it broke the light-mode
+   * card-highlighter shine. */
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────── */
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "tnum" 1, "calt" 1, "ss01" 1;
+  font-family: var(--font-geist-sans), var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mono numerals: tabular + slashed-zero for ops/data/code surfaces. */
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* ─── Focus visible — clinical a11y requirement ─────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Form autofill colour override ──────────────────────────────────
+   Chrome / Edge / Safari paint a yellow background and dark text on
+   autofilled inputs by default — visually wrong against every kit's
+   dark theme and most light themes too. The inset box-shadow hack is
+   the only reliable way to override autofill bg in WebKit/Blink
+   (autofill bypasses `background-color`). `-webkit-text-fill-color`
+   forces text to the kit's text token. `transition: background-color
+   9999s` defers the browser's animated autofill swap so the box-shadow
+   trick wins visually. Applies to <input>, <textarea>, and <select>.
+
+   Firefox uses `:-moz-autofill` (legacy) and the standardised `:autofill`
+   pseudo-class (Firefox 86+); covering both ensures parity. Firefox does
+   not paint a yellow background so the box-shadow trick is moot there —
+   the colour fixes are still useful as belt-and-braces. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-elevated) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill,
+input:autofill,
+textarea:autofill,
+select:autofill {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+
+/* aria-invalid override — when the field is in error state, the global
+   focus rules above (ring + border) would mask the Input primitive's
+   severity-error styling. This selector has the SAME specificity as
+   the preceding focus rule, so it wins by SOURCE ORDER — it MUST stay
+   declared AFTER the brand-accent rule. Don't reorder. */
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus,
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--severity-error);
+  box-shadow: 0 0 0 1px var(--severity-error);
+}
+
+/* ─── Fluid Type Scale ───────────────────────────────────────────── */
+/*   --step-{n}: clamp(min, preferred, max)                           */
+/*   Viewport range: 375px → 1440px                                   */
+:root {
+  --step--1: clamp(0.75rem,  0.70rem + 0.22vw,  0.875rem);
+  --step-0:  clamp(0.875rem, 0.84rem + 0.25vw,  1rem);
+  --step-1:  clamp(1rem,     0.95rem + 0.35vw,  1.25rem);
+  --step-2:  clamp(1.125rem, 1.02rem + 0.50vw,  1.5rem);
+  --step-3:  clamp(1.375rem, 1.18rem + 0.78vw,  2rem);
+  --step-4:  clamp(1.75rem,  1.40rem + 1.40vw,  3rem);
+  --step-5:  clamp(2.25rem,  1.65rem + 2.30vw,  4.5rem);
+}
+
+/* ─── Motion Tokens ─────────────────────────────────────────────── */
+:root {
+  --duration-fast:    150ms;
+  --duration-normal:  300ms;
+  --duration-slow:    500ms;
+  --duration-slower:  800ms;
+
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:      cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-cinematic:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* HealthTech personality — calm clinical, nothing jarring */
+  --ease-default:     cubic-bezier(0.33, 1, 0.68, 1);      /* outCubic — gentle */
+  --ease-pulse:       cubic-bezier(0.45, 0, 0.55, 1);      /* inOutSine — heartbeat */
+  --duration-base:    350ms;
+}
+
+/* ─── Performance: below-fold content paint deferral ───────────── */
+/* Skip paint + layout for off-screen sections until they scroll near
+   viewport. `auto 800px` matches the rough rendered height of marketing
+   sections on mobile; the `auto` keyword tells the browser to swap in
+   the last-measured size after the first paint, so the placeholder is
+   only used on the very first render.
+
+   History note: an earlier `.cv-auto` blanket rule (see globals-effects.css
+   line ~68) was removed because it caused Firefox scroll-jump regressions
+   when applied to wide DOM subtrees (`<main>`, `<body>`). This rule is
+   intentionally narrower:
+     1. Scoped to discrete below-fold marketing wrappers, not container
+        roots — restoration after scroll affects ~one section at a time
+        rather than the whole page.
+     2. Explicit `contain-intrinsic-size: auto 800px` keeps the placeholder
+        size stable; the `auto` keyword swaps to the last-measured value
+        after first paint so further scrolls don't reflow.
+     3. Author-authored — opt-in via the `.section-offscreen` class on
+        below-fold sections that have already been verified to render
+        clean (no fixed-position children, no anchor targets above the
+        fold). Pages with above-the-fold or `id`-anchor sections do NOT
+        carry this class.
+   `@supports` gates the property so non-supporting engines fall back to
+   normal rendering without any reflow penalty. */
+@supports (content-visibility: auto) {
+  .section-offscreen {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+}
+
+/* ─── CSS-first entry animations ─────────────────────────────────── */
+/* Animation rule:
+     Use Motion / GSAP only when an animation responds to runtime state
+     (drag, scroll position with feedback, gesture, route transition).
+     For declarative entry / hover / scroll-snap effects, use these
+     `.animate-*` utility classes — they ship zero JS and don't block
+     React hydration on the critical path. */
+
+/* Cascade rule: use Transform Level 2 `translate` / `scale` longhands here
+   (NOT the `transform` shorthand). Tailwind v4's `scale-*` / `translate-*`
+   utilities also write to these longhands. If we used `transform: ...` the
+   shorthand would clobber Tailwind's `scale-105` / `hover:translate-y-1`
+   utilities on the same element. Longhands compose cleanly. */
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0; }
+}
+
+@keyframes fade-in-css {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; scale: 0.9; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* `backwards` fill-mode applies the `from` state during any `animation-delay`
+   (so staggered elements don't FOUC) but releases longhand props once the
+   animation ends — so hover / active transforms on the element work. `both`
+   would pin the final `to` state and lock the element out of subsequent
+   utility-driven transforms. */
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-in {
+  animation: fade-in-css 0.4s ease-out backwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none;
+  }
+}
+
+/* ─── EKG path-length draw — used by /not-found ───────────────────── */
+/* Single-shot SVG stroke draw, no JS. Path length 360 approximates the
+   length of the not-found EKG glyph (M 0,50 L 35,50 ... L 200,50). The
+   `both` fill-mode keeps the stroke fully drawn after the animation.
+   Reduced-motion override below disables the draw and shows the full
+   stroke immediately. */
+@keyframes ekg-draw {
+  from { stroke-dashoffset: 360; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.animate-ekg-draw {
+  stroke-dasharray: 360;
+  animation: ekg-draw 1.4s ease-in-out 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ekg-draw {
+    stroke-dasharray: 0;
+    animation: none;
+  }
+}
+
+/* ─── Accessibility: respect user motion preference ─────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Skeleton shimmer (accent-tinted loading state) ────────────────
+   Skeleton block ships from src/components/ui/skeleton.tsx. The block
+   itself is the rounded surface; the ::before sweep is a brand-tinted
+   gradient that translates from -100% to 100% across the block. Both
+   keyframe endpoints are defined explicitly so the sweep is independent
+   of any inherited `translate` / `transform` longhand on the element.
+   Gated by prefers-reduced-motion: no-preference so reduced-motion
+   users get a static, accent-tinted placeholder — no sweep, no pulse —
+   matching the kit's global reduced-motion strategy (true alternative,
+   not blanket suppression). */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.skeleton-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--brand-accent) 18%, transparent),
+    transparent
+  );
+}
+
+@keyframes skeleton-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block::before {
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* ─── Accent-derived glow scale (OKLCH) ─────────────────────────────
+   Ambient radial glows, spotlight tints and accent shadows used across
+   the marketing layer. Every glow shares the brand accent hue via
+   --p-accent-hue (defined with the accent scale above), so re-hueing
+   the accent during a rebrand cascades to all of them — no per-glow
+   edits required. Only lightness / chroma / alpha vary per glow weight. */
+:root {
+  --glow-faint:     oklch(0.35 0.14 var(--p-accent-hue) / 0.12);
+  --glow-soft:      oklch(0.35 0.14 var(--p-accent-hue) / 0.14);
+  --glow-medium:    oklch(0.35 0.14 var(--p-accent-hue) / 0.18);
+  --glow-mid-stop:  oklch(0.60 0.14 var(--p-accent-hue) / 0.12);
+  --glow-spotlight: oklch(0.70 0.15 var(--p-accent-hue) / 0.12);
+  --glow-bright:    oklch(0.72 0.18 var(--p-accent-hue) / 0.12);
+  --glow-core:      oklch(0.72 0.18 var(--p-accent-hue) / 0.35);
+  --glow-ring:      oklch(0.72 0.18 var(--p-accent-hue) / 0.15);
+  --glow-edge:      oklch(0.78 0.14 var(--p-accent-hue) / 0.20);
+  --glow-pulse:     oklch(0.55 0.18 var(--p-accent-hue) / 0.40);
+  --glow-shadow:    oklch(0.6002 0.1038 var(--p-accent-hue) / 0.30);
+  --glow-deep:      oklch(0.3730 0.0584 var(--p-accent-hue) / 0.60);
+
+  /* Healthy/vital pulse glow — green is physiological (semantic),
+     theme-invariant, deliberately NOT brand-derived. */
+  --glow-vital-soft:   oklch(0.7227 0.1920 149.58 / 0.30);
+  --glow-vital-strong: oklch(0.7227 0.1920 149.58 / 0.60);
+
+  /* Neutral overlay scrims — theme-invariant drop-shadow / tint stops. */
+  --scrim-black-05: oklch(0 0 0 / 0.05);
+  --scrim-black-08: oklch(0 0 0 / 0.08);
+  --scrim-black-10: oklch(0 0 0 / 0.10);
+  --scrim-black-60: oklch(0 0 0 / 0.60);
+  --scrim-white-04: oklch(1 0 0 / 0.04);
+
+  /* Categorical data-viz palette — fixed, separable hues for chart
+     series and sparklines. Distinct by design (chart categories must
+     stay distinguishable); intentionally NOT brand-derived. Consumed as
+     fallbacks behind semantic tokens (--color-chart-*, --vital-*). */
+  --viz-cyan:    oklch(0.7026 0.1159 211.07);
+  --viz-emerald: oklch(0.7729 0.1535 163.22);
+  --viz-blue:    oklch(0.7137 0.1434 254.62);
+  --viz-grey:    oklch(0.6268 0 0);
+  --viz-red:     oklch(0.6368 0.2078 25.33);
+  --viz-orange:  oklch(0.7576 0.1590 55.93);
+  --viz-amber:   oklch(0.8369 0.1644 84.43);
+  --viz-purple:  oklch(0.65 0.18 280);
+  --viz-green:   oklch(0.70 0.15 150);
+}
+/* End accent glow scale + data-viz palette */
+
+/* ─── Skeleton shimmer (accent-tinted loading state) ────────────────
+   Skeleton block ships from src/components/ui/skeleton.tsx. The block
+   itself is the rounded surface; the ::before sweep is a brand-tinted
+   gradient that translates from -100% to 100% across the block. Both
+   keyframe endpoints are defined explicitly so the sweep is independent
+   of any inherited `translate` / `transform` longhand on the element.
+   Gated by prefers-reduced-motion: no-preference so reduced-motion
+   users get a static, accent-tinted placeholder — no sweep, no pulse —
+   matching the kit's global reduced-motion strategy (true alternative,
+   not blanket suppression). */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.skeleton-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--brand-accent) 18%, transparent),
+    transparent
+  );
+  transform: translateX(0%);
+}
+
+@keyframes skeleton-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block::before {
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}

@@ -1,0 +1,693 @@
+@import "tailwindcss";
+
+/* Class-based dark mode — required for theme toggle to work with Tailwind v4 dark: prefix */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ════════════════════════════════════════════════════════════════════
+ *  SHIELDOPS — DESIGN TOKEN CUSTOMIZATION GUIDE
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  ALL visual customization should start here. The sections below
+ *  are ordered from most → least commonly changed.
+ *
+ *  Each section below is preceded by a `SECTION X:` marker comment
+ *  so `grep -n "SECTION A:" globals.css` locates the block even as
+ *  the file grows. Ordered most → least commonly changed.
+ *
+ *  SECTION A  ──  Threat severity palette
+ *                 Change these 5 tokens (--critical, --high,
+ *                 --warning, --info, --safe) to rebrand the entire
+ *                 severity system (badges, charts, alerts, borders).
+ *
+ *  SECTION B  ──  Light mode tokens
+ *                 Background, surface, text, and border colors
+ *                 for the default light theme.
+ *
+ *  SECTION C  ──  Dark mode tokens
+ *                 Same token set for the dark theme.
+ *
+ *  SECTION D  ──  Border radius
+ *                 Change --radius once to restyle all corners.
+ *
+ *  SECTION E  ──  Typography                       (layout.tsx)
+ *                 Fonts are loaded in src/app/layout.tsx and
+ *                 bound to --font-sans / --font-mono / --font-display
+ *                 here via the @theme block.
+ *
+ *  BRANDING   ──  Company name, emails, URLs       (src/config/site.ts)
+ *                 All user-facing strings are in one file.
+ *
+ * ════════════════════════════════════════════════════════════════════
+ */
+
+/* ─── Tailwind v4 Token Bindings ───────────────────────────────── */
+@theme inline {
+  --font-sans:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-display: var(--font-chakra-petch);
+
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+
+  --radius-sm:  calc(var(--radius) - 4px);
+  --radius-md:  calc(var(--radius) - 2px);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+
+  /* Threat severity — same in both modes */
+  --color-critical:            var(--critical);
+  --color-critical-foreground: var(--critical-foreground);
+  --color-high:                var(--high);
+  --color-warning:  var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info:     var(--info);
+  --color-safe:     var(--safe);
+
+  /* Canonical severity bindings. Lets
+     `bg-severity-{success,warning,error,info}`, `text-severity-warning`,
+     `border-severity-error/30` etc. resolve to real utility classes
+     instead of unmatched class names. */
+  --color-severity-success: var(--severity-success);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-error: var(--severity-error);
+  --color-severity-info: var(--severity-info);
+}
+
+/* ─── Threat severity (theme-invariant) ─────────────────────────── */
+:root {
+  /* SECTION D: BORDER RADIUS */
+  --radius: 0.375rem;
+
+  /* ── Tier 1: Status/severity primitives (OKLCH) ──────────────────── */
+  /* Contrast note: --critical on white ≈ 6.2:1, white on --critical ≈ 4.6:1 (AA pass) */
+  --p-red-500:    oklch(0.55 0.24 27);   /* darkened from 0.63 for 4.5:1 white-text contrast */
+  --p-orange-500: oklch(0.70 0.22 45);   /* #f97316 */
+  --p-amber-400:  oklch(0.80 0.18 78);   /* #f59e0b */
+  --p-cyan-500:   oklch(0.72 0.155 210); /* #06b6d4 */
+  --p-green-500:  oklch(0.72 0.19 145);  /* #22c55e */
+
+  /* ── Tier 1: Brand accent primitives — Acid Green h145° ────────── */
+  --p-accent-400: oklch(0.78 0.22 145);  /* allocated acid green — primary accent */
+  --p-accent-500: oklch(0.68 0.20 145);  /* mid acid green — hover / secondary accent */
+  --p-accent-600: oklch(0.55 0.18 145);  /* dark acid green — pressed / supporting accent */
+  --p-accent-700: oklch(0.45 0.16 145);  /* dark green — text on light */
+
+  /* ── Tier 1: Glow primitives — lead acid-green swatch ──────────── */
+  --p-glow-sm:  0 0 8px  color-mix(in oklch, var(--p-accent-400) 18%, transparent);
+  --p-glow-md:  0 0 16px color-mix(in oklch, var(--p-accent-400) 22%, transparent);
+  --p-glow-lg:  0 0 32px color-mix(in oklch, var(--p-accent-400) 26%, transparent);
+
+  /* ── Tier 2: Brand semantic tokens ─────────────────────────────── */
+  /* All brand-tinted glow + fill tokens derive from --brand-accent via
+     color-mix, so changing the primitive accent hue cascades automatically
+     to every CTA glow, focus ring, ambient fill, and border wash in the kit.
+     No hardcoded oklch / color-mix expressions should live in components —
+     consume these tokens instead. */
+  --brand-accent:             var(--p-accent-400);
+  --brand-accent-hover:       var(--p-accent-500);
+  --brand-accent-text:        var(--p-accent-700);
+  --brand-accent-foreground:  var(--p-slate-900);
+  --brand-glow:               color-mix(in oklch, var(--brand-accent) 22%, transparent);  /* default CTA hover shadow */
+  --brand-glow-strong:        color-mix(in oklch, var(--brand-accent) 30%, transparent);  /* focus rings, emphasis */
+  --brand-glow-subtle:        color-mix(in oklch, var(--brand-accent) 10%, transparent);  /* soft tints / borders */
+  --brand-glow-whisper:       color-mix(in oklch, var(--brand-accent)  8%, transparent);  /* ambient backgrounds */
+
+  /* SECTION A: SEVERITY TOKENS — rebrand the whole severity system here */
+  --critical: var(--p-red-500);
+  --critical-foreground: oklch(1 0 0);  /* white text on --critical background */
+  --high:     var(--p-orange-500);
+  --warning:  var(--p-amber-400);
+  --warning-foreground: oklch(0.37 0.10 75);  /* legible foreground on --warning/10 surface */
+  --info:     var(--p-cyan-500);
+  --safe:     var(--p-green-500);
+
+  /* On-light severity TEXT tokens (WCAG 1.4.3) — the bright --warning/--safe/
+     --info/--high primitives above measure only 1.9–3.0:1 as small text on the
+     near-white light surfaces, so they stay reserved for FILLS / BORDERS /
+     ICONS. These darker variants are what the `text-*` severity utilities
+     resolve to in light mode (see the `html.light` override block below); each
+     clears ≥4.5:1 on white, --surface-2 (slate-50) AND the --background
+     (slate-100). Dark mode re-points these to the bright primitives (see
+     SECTION C) because those already clear 6.7–10.9:1 on the dark surfaces. */
+  --warning-text: oklch(0.52 0.14 78);   /* 5.59:1 / white · 4.98:1 / slate-100 */
+  --safe-text:    oklch(0.50 0.17 145);  /* 5.53:1 / white · 4.92:1 / slate-100 */
+  --info-text:    oklch(0.50 0.15 210);  /* 5.18:1 / white · 4.62:1 / slate-100 */
+  --high-text:    oklch(0.50 0.20 45);   /* 6.49:1 / white · 5.78:1 / slate-100 */
+
+  /* ── Semantic severity colours (brand-independent, canonical token names) ── */
+  /* Generic names so shared components can use --severity-* without depending on the kit's own
+     severity vocabulary above. */
+  --severity-success:   oklch(0.72 0.17 155);     /* green — operational */
+  --severity-warning:   oklch(0.75 0.18 85);      /* amber — degraded */
+  --severity-error:     oklch(0.63 0.24 27);      /* red — outage/error */
+  --severity-info:      oklch(0.65 0.15 250);     /* blue — maintenance/info */
+
+  /* ── Motion tokens — threat detection: angular, aggressive, tense ── */
+  --duration-instant: 100ms;
+  --duration-fast:    120ms;
+  --duration-base:    280ms;
+  --duration-normal:  300ms;
+  --duration-slow:    500ms;
+  --ease-default:     cubic-bezier(0.22, 1, 0.36, 1);          /* outExpo — fast attack */
+  --ease-alert:       cubic-bezier(0.68, -0.55, 0.265, 1.55);  /* slight overshoot */
+  --ease-emphasis:    cubic-bezier(0.4, 0, 0, 1);
+  --ease-decelerate:  cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate:  cubic-bezier(0.4, 0, 1, 1);
+
+  /* SECTION B: LIGHT MODE TOKENS — clean enterprise slate */
+  /* Tier 1 light primitives */
+  --p-slate-50:  oklch(0.98 0.003 248);
+  --p-slate-100: oklch(0.96 0.004 248);
+  --p-slate-200: oklch(0.92 0.006 248);
+  --p-slate-300: oklch(0.72 0.010 248);  /* darkened to ≥3:1 on --p-slate-100 for WCAG 1.4.11 non-text contrast (drives --border) */
+  --p-slate-400: oklch(0.71 0.015 248);
+  --p-slate-500: oklch(0.52 0.016 248);  /* darkened to ≥4.5:1 on --p-slate-100 for WCAG 1.4.3 small-text contrast (drives --muted-foreground) */
+  --p-slate-900: oklch(0.18 0.022 248); /* #0f172a */
+  --p-white:     oklch(1 0 0);
+
+  /* Tier 3: Semantic light tokens */
+  --background:             var(--p-slate-100);
+  --bg-deep:                var(--background);
+  --foreground:             var(--p-slate-900);
+  --card:                   var(--p-white);
+  --card-foreground:        var(--p-slate-900);
+  --popover:                var(--p-white);
+  --popover-foreground:     var(--p-slate-900);
+  --primary:                var(--p-accent-700);
+  --primary-foreground:     var(--p-white);
+  --secondary:              var(--p-slate-200);
+  --secondary-foreground:   var(--p-slate-900);
+  --muted:                  var(--p-slate-200);
+  --muted-foreground:       var(--p-slate-500);
+  --accent:                 var(--p-accent-600);
+  --accent-foreground:      var(--p-white);
+  --destructive:            var(--p-red-500);
+  --border:                 var(--p-slate-300);
+  --input:                  var(--p-slate-200);
+  --ring:                   var(--p-accent-600);
+  --surface-1:              var(--p-white);
+  --surface-2:              var(--p-slate-50);
+  --surface-3:              var(--p-slate-100);
+
+  /* ── Compliance / shared-component semantic aliases (light) ─────── */
+  --bg-surface:             var(--p-white);
+  --bg-elevated:            var(--p-slate-50);
+  --bg-glass:               rgb(0 0 0 / 0.04);
+  --border-primary:         var(--p-slate-300);
+  --border-strong:          oklch(0 0 0 / 0.34);  /* clearly stronger than --border-primary's slate-300 */
+  --border-subtle:          oklch(0 0 0 / 0.06);
+  --text-primary:           var(--p-slate-900);
+  --text-secondary:         var(--p-slate-500);
+  --text-tertiary:          oklch(0.55 0.015 248);  /* darkened from --p-slate-400 (0.71 L) to meet WCAG 1.4.3 4.5:1 on --p-slate-100 light surface */
+  --hover-bg:               var(--p-slate-100);
+  --glass-5:                rgb(0 0 0 / 0.05);
+  --glass-8:                rgb(0 0 0 / 0.08);
+  --glass-10:               rgb(0 0 0 / 0.10);
+  --glass-15:               rgb(0 0 0 / 0.15);
+
+  color-scheme: light;
+}
+
+/* SECTION C: DARK MODE TOKENS */
+.dark {
+  --brand-accent-text:      var(--p-accent-400);
+  --brand-accent-foreground: var(--p-ink-1000);
+  /* Tier 1 dark primitives — page bg deepest, surfaces progressively lighter */
+  --p-ink-1000: oklch(0.080 0.010 130);  /* page bg — dark but not near-black */
+  --p-ink-950:  oklch(0.115 0.010 130);  /* card / surface-1 — 3.5% above bg (was 2.5%) */
+  --p-ink-900:  oklch(0.145 0.012 133);  /* surface-2 — elevated */
+  --p-ink-850:  oklch(0.175 0.013 135);  /* surface-3 — dropdowns, modals */
+  --p-ink-800:  oklch(0.150 0.012 135);  /* secondary/muted/accent */
+  --p-zinc-100: oklch(0.95 0.004 248);  /* foreground text */
+  --p-zinc-400: oklch(0.68 0.014 248);  /* muted foreground — raised for contrast */
+
+  /* Tier 3: Semantic dark tokens */
+  --background:             var(--p-ink-1000);
+  --bg-deep:                var(--background);
+  --foreground:             var(--p-zinc-100);
+  --card:                   var(--p-ink-950);
+  --card-foreground:        var(--p-zinc-100);
+  --popover:                var(--p-ink-950);
+  --popover-foreground:     var(--p-zinc-100);
+  --primary:                var(--p-accent-400);
+  --primary-foreground:     var(--p-ink-1000);
+  --secondary:              var(--p-ink-800);
+  --secondary-foreground:   var(--p-zinc-100);
+  --muted:                  var(--p-ink-800);
+  --muted-foreground:       var(--p-zinc-400);
+  --accent:                 var(--p-accent-600);
+  --accent-foreground:      var(--p-zinc-100);
+  --destructive:            var(--p-red-500);
+  --border:                 oklch(1 0 0 / 0.12);
+  --input:                  var(--p-ink-800);
+  --ring:                   var(--p-accent-500);
+  --surface-1:              var(--p-ink-950);
+  --surface-2:              var(--p-ink-900);
+  --surface-3:              var(--p-ink-850);
+
+  /* ── Compliance / shared-component semantic aliases (dark) ──────── */
+  --bg-surface:             var(--p-ink-950);
+  --bg-elevated:            var(--p-ink-900);
+  --bg-glass:               rgb(255 255 255 / 0.04);
+  --border-primary:         oklch(1 0 0 / 0.20);
+  --border-strong:          oklch(1 0 0 / 0.32);  /* clearly stronger than --border-primary */
+  --border-subtle:          oklch(1 0 0 / 0.07);
+  --text-primary:           var(--p-zinc-100);
+  --text-secondary:         var(--p-zinc-400);
+  --text-tertiary:          oklch(0.68 0.010 248);  /* raised from 0.50 L to meet WCAG 1.4.3 4.5:1 on --p-ink-1000 dark surface */
+  --hover-bg:               var(--p-ink-800);
+  --glass-5:                rgb(255 255 255 / 0.05);
+  --glass-8:                rgb(255 255 255 / 0.08);
+  --glass-10:               rgb(255 255 255 / 0.10);
+  --glass-15:               rgb(255 255 255 / 0.15);
+  --critical-foreground:    oklch(1 0 0);  /* white text on --critical background */
+  --warning-foreground:     oklch(0.15 0.05 75);  /* dark ink on bright amber --warning background */
+
+  /* On dark surfaces the bright severity primitives already clear ≥6.7:1 as
+     text, so the on-light TEXT variants collapse back to the primitives here —
+     keeps the `text-*` severity utilities reading bright in dark mode. */
+  --warning-text: var(--warning);
+  --safe-text:    var(--safe);
+  --info-text:    var(--info);
+  --high-text:    var(--high);
+
+  color-scheme: dark;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────── */
+* { border-color: var(--border); }
+
+a, button, [role="button"], [type="button"], [type="submit"], [type="reset"],
+label[for], select, summary, [tabindex]:not([tabindex="-1"]) {
+  cursor: pointer;
+}
+
+html {
+  /* Sticky header height offset — keeps focused anchors / headings visible below the 64px marketing header and 56px dashboard header (WCAG 2.2 SC 2.4.11 Focus Not Obscured). */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "tnum" 1, "calt" 1, "ss01" 1;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mono numerals: tabular + slashed-zero for ops/data/code surfaces. */
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection { background: color-mix(in srgb, var(--brand-accent) 25%, transparent); color: var(--foreground); }
+
+/* ─── Focus ─────────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* ─── Glass Utility ─────────────────────────────────────────────── */
+.glass {
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+/* ─── Gradient Text ─────────────────────────────────────────────── */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── GPU-promoted surfaces (prevents scroll shimmer on dark mode) ── */
+.bg-surface-1,
+.bg-surface-2,
+.bg-surface-3 {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* ─── On-light severity TEXT contrast override (WCAG 1.4.3) ───────────
+   Light mode carries an explicit `light` class on <html> (see ThemeScript
+   in providers.tsx), so we re-point the four severity TEXT utilities to the
+   darker on-light variants there. `html.light .text-warning` has higher
+   specificity (0,2,0) than Tailwind's generated `.text-warning` (0,1,0), so
+   it wins without `!important`. Scoped to `color` only — `bg-*` / `border-*`
+   fill + border utilities keep reading the bright primitives, so badges,
+   bars, and borders are visually unchanged; only small severity TEXT and
+   icons darken enough to clear 4.5:1 on the near-white surfaces. Dark mode
+   is untouched (no `light` class), and the primitives there already pass. */
+html.light .text-warning { color: var(--warning-text); }
+html.light .text-safe    { color: var(--safe-text); }
+html.light .text-info    { color: var(--info-text); }
+html.light .text-high    { color: var(--high-text); }
+
+/* ─── Threat severity badges ────────────────────────────────────── */
+/* Colors derive from the severity tokens above — change --critical etc. to retheme all badges */
+.badge-critical { background: var(--critical); color: var(--critical-foreground); border: 1px solid var(--critical); }
+.badge-high     { background: color-mix(in srgb, var(--high) 12%, transparent); color: var(--high); border: 1px solid color-mix(in srgb, var(--high) 25%, transparent); }
+.badge-medium   { background: color-mix(in srgb, var(--warning)  12%, transparent); color: var(--warning);  border: 1px solid color-mix(in srgb, var(--warning)  25%, transparent); }
+.badge-low      { background: color-mix(in srgb, var(--info)     10%, transparent); color: var(--info);     border: 1px solid color-mix(in srgb, var(--info)     20%, transparent); }
+.badge-safe     { background: color-mix(in srgb, var(--safe)     10%, transparent); color: var(--safe);     border: 1px solid color-mix(in srgb, var(--safe)     20%, transparent); }
+.badge-brand    { background: color-mix(in srgb, var(--brand-accent) 12%, transparent); color: var(--brand-accent-text); border: 1px solid color-mix(in srgb, var(--brand-accent) 28%, transparent); }
+
+/* ─── Critical pulse ────────────────────────────────────────────── */
+@keyframes critical-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   color-mix(in srgb, var(--critical) 40%, transparent); }
+  50%       { box-shadow: 0 0 0 6px color-mix(in srgb, var(--critical) 0%,  transparent); }
+}
+.pulse-critical { animation: critical-pulse 2s ease-in-out infinite; }
+
+/* ─── Scan-line terminal effect ─────────────────────────────────── */
+.scan-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, color-mix(in srgb, var(--info) 1.5%, transparent) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* ─── Grid bg ───────────────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html.light .grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px);
+}
+
+/* ─── View Transitions — theme toggle circular reveal ────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+  ::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  @keyframes theme-reveal {
+    0%  { clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));   filter: blur(6px); }
+    40% { filter: blur(2px); }
+    100%{ clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); filter: blur(0px); }
+  }
+}
+
+/* ─── Dashboard animations ─────────────────────────────────────── */
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grow-width {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* WCAG 2.2 SC 2.4.11 Focus Not Obscured (Minimum) — keep keyboard-focus
+ * targets clear of the sticky h-16 (64px) marketing header and the
+ * fixed-bottom cookie consent banner when the browser scrolls them into
+ * view. Scoped to :focus-visible so mouse/programmatic focus does not
+ * pay the scroll-margin cost on dashboard routes without a sticky header. */
+:focus-visible {
+  scroll-margin-top: 5rem;
+  scroll-margin-bottom: 6rem;
+}
+
+/* ─── Universal no-motion reset ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pulse-critical { animation: none; }
+}
+
+/* ─── Cursor-tracking card glow (CardHighlighter pattern) ────────── */
+.card-highlighter-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-highlighter-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    250px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--card-accent, var(--info)) 10%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.card-highlighter-item:hover::after {
+  opacity: 1;
+}
+
+/* ─── Glitch flicker — accent elements on hover ──────────────────── */
+@keyframes glitch-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; transform: translateX(-1px); }
+  94% { opacity: 1; transform: translateX(1px); }
+  95% { opacity: 0.8; }
+  96% { opacity: 1; transform: translateX(0); }
+}
+
+.glitch-hover:hover {
+  animation: glitch-flicker 3s infinite;
+}
+
+/* ─── Data stream — scrolling text for decorative use ────────────── */
+@keyframes data-stream {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+/* Trust bar infinite scroll */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── Below-fold content-visibility hint ──────────────────────────
+   Lets the browser skip rendering work for off-screen sections.
+   `contain-intrinsic-size` reserves vertical space so the scrollbar
+   geometry is stable while sections are skipped. Pair with the
+   `.section-offscreen` class on long marketing sections. */
+.section-offscreen {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+/* ─── CSS-first entry animations ─────────────────────────────────── */
+/* Animation rule:
+     Use Motion / GSAP only when an animation responds to runtime state
+     (drag, scroll position with feedback, gesture, route transition).
+     For declarative entry / hover / scroll-snap effects, use these
+     `.animate-*` utility classes — they ship zero JS and don't block
+     React hydration on the critical path. */
+
+/* Cascade rule: use Transform Level 2 `translate` / `scale` longhands here
+   (NOT the `transform` shorthand). Tailwind v4's `scale-*` / `translate-*`
+   utilities also write to these longhands. If we used `transform: ...` the
+   shorthand would clobber Tailwind's `scale-105` / `hover:translate-y-1`
+   utilities on the same element. Longhands compose cleanly. */
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; scale: 0.9; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* `backwards` fill-mode applies the `from` state during any `animation-delay`
+   (so staggered elements don't FOUC) but releases longhand props once the
+   animation ends — so hover / active transforms on the element work. `both`
+   would pin the final `to` state and lock the element out of subsequent
+   utility-driven transforms. */
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out backwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* The universal `prefers-reduced-motion: reduce` reset earlier in this
+   file (animation-duration: 0.01ms) already suppresses these. This
+   explicit block makes the reduced-motion contract obvious to anyone
+   reading the animation utilities in isolation. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none;
+  }
+}
+
+/* ─── Skeleton shimmer (accent-tinted loading state) ────────────────
+   Skeleton block ships from src/components/ui/skeleton.tsx. The block
+   itself is the rounded surface; the ::before sweep is a brand-tinted
+   gradient that translates from -100% to 100% across the block. Both
+   keyframe endpoints are defined explicitly so the sweep is independent
+   of any inherited `translate` / `transform` longhand on the element.
+   Gated by prefers-reduced-motion: no-preference so reduced-motion
+   users get a static, accent-tinted placeholder — no sweep, no pulse —
+   matching the kit's global reduced-motion strategy (true alternative,
+   not blanket suppression). */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.skeleton-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--brand-accent) 18%, transparent),
+    transparent
+  );
+  /* Default to a visible centred accent tint so reduced-motion users
+     still see the brand-aware "loading" surface — not just plain
+     --bg-surface. The off-canvas translateX(-100%) start is only used
+     when the animation runs (see prefers-reduced-motion block below). */
+  transform: translateX(0%);
+}
+
+@keyframes skeleton-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block::before {
+    /* Sweep across: off-canvas left → through → off-canvas right.
+       Only set in this block so reduced-motion fallback keeps the
+       static centred tint above. */
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* ─── Form autofill colour override ──────────────────────────────────
+   Chrome / Edge / Safari paint a yellow background and dark text on
+   autofilled inputs by default — visually wrong against every kit's
+   dark theme and most light themes too. The inset box-shadow hack is
+   the only reliable way to override autofill bg in WebKit/Blink
+   (autofill bypasses `background-color`). `-webkit-text-fill-color`
+   forces text to the kit's text token. `transition: background-color
+   9999s` defers the browser's animated autofill swap so the box-shadow
+   trick wins visually. Applies to `input`, `textarea`, and `select` elements.
+
+   Firefox uses `:-moz-autofill` (legacy) and the standardised `:autofill`
+   pseudo-class (Firefox 86+); covering both ensures parity. Firefox does
+   not paint a yellow background so the box-shadow trick is moot there —
+   the colour fixes are still useful as belt-and-braces. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-elevated) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill,
+input:autofill,
+textarea:autofill,
+select:autofill {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+
+/* aria-invalid override — when the field is in error state, the global
+   `:focus-visible` rule above paints the brand-accent ring, which would
+   mask the Input primitive's severity-error styling. This selector wins
+   by specificity (aria-invalid="true" is more specific than the bare
+   focus rule) and keeps the validation signal visible during focus. */
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus,
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--severity-error);
+  box-shadow: 0 0 0 1px var(--severity-error);
+  outline-color: var(--severity-error);
+}

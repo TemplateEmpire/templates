@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1779362937147,
+      "tag": "0000_current_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1779412634842,
+      "tag": "0001_hard_delete_claims",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1779486806454,
+      "tag": "0002_active_user_email_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1779710400000,
+      "tag": "0003_session_authenticated_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1781308645201,
+      "tag": "0004_nostalgic_masked_marvel",
+      "breakpoints": true
+    }
+  ]
+}

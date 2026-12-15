@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#E5803F"/>
+  <!-- Map pin: circle head + teardrop point — travel/hospitality mark -->
+  <circle cx="16" cy="12" r="5" fill="#100A09"/>
+  <path d="M16 17C16 17 9 22.5 9 26h14c0-3.5-7-9-7-9z" fill="#100A09"/>
+</svg>

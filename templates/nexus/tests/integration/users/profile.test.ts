@@ -1,0 +1,103 @@
+// @vitest-environment node
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { eq } from 'drizzle-orm';
+import * as schema from '@/lib/db/schema';
+
+vi.mock('@/lib/db', async () => {
+  const { PGlite } = await import('@electric-sql/pglite');
+  const { drizzle } = await import('drizzle-orm/pglite');
+  const { migrate } = await import('drizzle-orm/pglite/migrator');
+  const s = await import('@/lib/db/schema');
+  const client = new PGlite();
+  const db = drizzle(client, { schema: s });
+  await migrate(db, { migrationsFolder: './src/lib/db/migrations' });
+  return { db };
+});
+
+import { db } from '@/lib/db';
+import { getProfile, updateProfile } from '@/services/user.service';
+import { insertTestUser } from '../../helpers/user-fixtures';
+
+describe('user profile', () => {
+  let userId: string;
+
+  beforeEach(async () => {
+    await db.delete(schema.sessions);
+    await db.delete(schema.users);
+
+    userId = await insertTestUser(db, {
+      email: 'profile@example.com',
+      password: 'SecureP@ss123!',
+      name: 'Profile User',
+    });
+  });
+
+  it('returns user profile', async () => {
+    const profile = await getProfile(userId);
+    expect(profile.email).toBe('profile@example.com');
+    expect(profile.name).toBe('Profile User');
+    expect(profile.role).toBe('user');
+    expect(profile.bio).toBeNull();
+    expect(profile.avatarUrl).toBeNull();
+  });
+
+  it('throws for non-existent user', async () => {
+    await expect(getProfile('non-existent')).rejects.toThrow('User not found');
+  });
+
+  it('updates name', async () => {
+    const updated = await updateProfile(userId, { name: 'New Name' });
+    expect(updated.name).toBe('New Name');
+  });
+
+  it('updates bio', async () => {
+    const updated = await updateProfile(userId, { bio: 'Hello world' });
+    expect(updated.bio).toBe('Hello world');
+  });
+
+  it('updates multiple fields', async () => {
+    const updated = await updateProfile(userId, { name: 'Jane', bio: 'Developer' });
+    expect(updated.name).toBe('Jane');
+    expect(updated.bio).toBe('Developer');
+  });
+
+  it('updates email and clears verification', async () => {
+    await db.update(schema.users)
+      .set({ emailVerified: true })
+      .where(eq(schema.users.id, userId));
+
+    const updated = await updateProfile(userId, { email: 'new@example.com' });
+
+    expect(updated.email).toBe('new@example.com');
+    expect(updated.emailVerified).toBe(false);
+  });
+
+  it('keeps verification when email is unchanged', async () => {
+    await db.update(schema.users)
+      .set({ emailVerified: true })
+      .where(eq(schema.users.id, userId));
+
+    const updated = await updateProfile(userId, { email: 'profile@example.com' });
+
+    expect(updated.email).toBe('profile@example.com');
+    expect(updated.emailVerified).toBe(true);
+  });
+
+  it('rejects duplicate emails', async () => {
+    await insertTestUser(db, {
+      email: 'other@example.com',
+      password: 'SecureP@ss123!',
+      name: 'Other User',
+    });
+
+    await expect(updateProfile(userId, { email: 'other@example.com' }))
+      .rejects.toThrow('Email is already in use');
+  });
+
+  it('preserves unchanged fields', async () => {
+    await updateProfile(userId, { bio: 'Bio text' });
+    const profile = await getProfile(userId);
+    expect(profile.name).toBe('Profile User');
+    expect(profile.bio).toBe('Bio text');
+  });
+});

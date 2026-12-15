@@ -1,0 +1,6 @@
+# pnpm 11 reads these settings here instead of package.json.
+shamefullyHoist: true
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true

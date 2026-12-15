@@ -1,0 +1,12 @@
+<!--
+  Favicon shield — #c5211f mirrors the `--critical` / `--p-red-500`
+  primitive (`oklch(0.55 0.24 27)`) in src/app/globals.css, not
+  `--brand-accent`. The kit's cybersecurity identity leans on the
+  critical-threat palette rather than the acid-green accent. Update
+  both values together if you retheme `--critical`.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#111827"/>
+  <path d="M16 4L8 8v8c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V8L16 4z" fill="#c5211f" opacity="0.2" stroke="#c5211f" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M16 9l-5 2.5V16c0 3 2 5.5 5 6.5 3-1 5-3.5 5-6.5v-4.5L16 9z" fill="#c5211f"/>
+</svg>

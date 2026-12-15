@@ -1,0 +1,414 @@
+/* ─── Focus rings ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--brand-accent);
+}
+
+/* Inputs/select/textarea always get a visible keyboard-focus ring.
+   The brand-accent box-shadow is unconditional (WCAG SC 2.4.7 Focus Visible)
+   so transparent inputs (command-palette search, playground URL field) are
+   reachable without a Tailwind `border-*` utility. The `[class*="border"]`
+   variant below tightens the ring + colours the border when an explicit
+   border class is present. */
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--brand-accent);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):where([class*="border"]):focus,
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):where([class*="border"]):focus-visible {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 1px var(--brand-accent);
+}
+
+/* ─── Code styling ────────────────────────────────────────────────── */
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+pre {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+code {
+  color: var(--text-code);
+  font-size: 0.875em;
+}
+
+/* ─── Page noise grain ────────────────────────────────────────────── */
+.noise-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px;
+}
+
+/* ─── Glow border utility ─────────────────────────────────────────── */
+.border-glow {
+  border: 1px solid var(--border-glow);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--p-accent-500) 5%, transparent),
+    inset 0 0 0 1px color-mix(in oklch, var(--p-accent-500) 5%, transparent);
+}
+
+/* ─── Section glass backdrop — semi-transparent, particles show through ── */
+.section-glass {
+  position: relative;
+  background: var(--bg-section-glass);
+}
+
+/* Subtle top separator line on each section-glass */
+.section-glass + .section-glass {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ─── Gradient accent line ────────────────────────────────────────── */
+.accent-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--p-accent-500) 20%, transparent) 20%,
+    color-mix(in oklch, var(--p-accent-500) 40%, transparent) 50%,
+    color-mix(in oklch, var(--p-accent-500) 20%, transparent) 80%,
+    transparent 100%
+  );
+}
+
+/* ─── Terminal cursor blink ───────────────────────────────────────── */
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes terminal-cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: terminal-cursor 1s step-end infinite;
+}
+
+/* ─── Marquee (infinite scroll) ───────────────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Pause on hover/focus-within — accessibility (WCAG 2.2.2 Pause/Stop) */
+.animate-marquee:hover,
+.animate-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Skip-link / hash-link target offset — keeps content under fixed
+   header visible after in-page navigation. SC 2.4.1 / 2.4.11. */
+#main-content,
+#content {
+  scroll-margin-top: 5rem;
+}
+
+/* ─── Status badge pulse ──────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 4px 0 currentColor;
+  }
+  50% {
+    box-shadow: 0 0 8px 2px currentColor;
+  }
+}
+
+.badge-pulse {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-pulse {
+    animation: none;
+  }
+}
+
+/* ─── Kbd styling (keyboard shortcuts) ────────────────────────────── */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--border-primary);
+}
+
+/* ─── Tabular numbers for data ────────────────────────────────────── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Gradient text utility ───────────────────────────────────────── */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Hero gradient flares (BetterStack-style atmospheric blobs) ──── */
+.hero-flare {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-flare--primary {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, color-mix(in oklch, var(--p-accent-500) 25%, transparent), transparent 70%);
+  top: -30%;
+  left: 5%;
+  animation: flare-drift 12s ease-in-out infinite alternate;
+}
+
+.hero-flare--secondary {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, color-mix(in oklch, var(--p-accent-400) 15%, transparent), transparent 70%);
+  bottom: 5%;
+  right: 0%;
+  animation: flare-drift 15s ease-in-out infinite alternate-reverse;
+}
+
+.hero-flare--accent {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--hero-flare-accent), transparent 70%);
+  top: 20%;
+  right: 20%;
+  animation: flare-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes flare-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  100% {
+    transform: translate(-20px, 15px) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flare {
+    animation: none;
+  }
+}
+
+/* ─── Conic gradient card borders ─────────────────────────────────── */
+.card-conic {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.card-conic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from 180deg,
+    color-mix(in oklch, var(--p-accent-500) 30%, transparent),
+    var(--effect-conic-edge) 25%,
+    var(--effect-conic-edge) 75%,
+    color-mix(in oklch, var(--p-accent-500) 30%, transparent)
+  );
+  mask:
+    linear-gradient(var(--effect-mask-solid) 0 0) content-box,
+    linear-gradient(var(--effect-mask-solid) 0 0);
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(var(--effect-mask-solid) 0 0) content-box,
+    linear-gradient(var(--effect-mask-solid) 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* ─── Cursor-tracking card glow (CardHighlighter pattern) ─────────── */
+.card-highlighter-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-highlighter-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    250px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in oklch, var(--p-accent-500) 10%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.card-highlighter-item:hover::after {
+  opacity: 1;
+}
+
+/* ─── Terminal control-plane surfaces ─────────────────────────────── */
+.terminal-grid {
+  background-image:
+    linear-gradient(to right, var(--effect-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--effect-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+
+.terminal-scan-line {
+  background: linear-gradient(to bottom, transparent, color-mix(in oklch, var(--p-accent-500) 22%, transparent), transparent);
+  filter: blur(12px);
+  animation: scan-sweep 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flare {
+    filter: blur(80px);
+  }
+
+  .terminal-scan-line {
+    animation: none;
+  }
+}
+
+/* ─── Universal no-motion reset ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── View-transition theme toggle ─────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes theme-reveal {
+    0% {
+      clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+      filter: blur(6px);
+    }
+    40% {
+      filter: blur(2px);
+    }
+    99.9% {
+      clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+      filter: blur(0px);
+    }
+    100% {
+      clip-path: none;
+      filter: none;
+    }
+  }
+}
+
+/* ─── Scanline overlay — subtle 1px horizontal lines ─────────────── */
+.scanline-overlay {
+  position: relative;
+}
+
+.scanline-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--effect-scanline) 2px, var(--effect-scanline) 4px);
+}
+
+/* ─── Content visibility — below-fold sections ────────────────────── */
+.page-section {
+  /* content-visibility: auto; — disabled: causes Firefox scroll jumps (P49) */
+  contain-intrinsic-size: 0 600px;
+}
