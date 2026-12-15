@@ -41,7 +41,7 @@ So a full colour re-brand is: **`globals.css` Tier-1 hue** + **`tokens.ts` `BRAN
 export const SITE_CONFIG = {
   name: "Ember",
   tagline: "Build. Ship. Grow.",
-  url: "https://ember.app",
+  url: "https://ember.example",
   legal: { /* effective dates, copyright name */ },
   nav: [ /* header nav items */ ],
   social: { twitter, github, linkedin },     // "/#" sentinels hide the icons

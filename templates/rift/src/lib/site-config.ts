@@ -12,7 +12,7 @@
 export const SITE_CONFIG = {
   name: "Rift",
   tagline: "Compete. Watch. Dominate.",
-  url: "https://rift.gg",
+  url: "https://rift.example",
 
   // ── Footer copyright (kit-side; pinned year for SSR-safe footer) ──
   // `year` is a string the developer updates manually each January. Pinned
@@ -76,7 +76,7 @@ export const SITE_CONFIG = {
      *  with the US Copyright Office before publishing. */
     dmca: {
       agentName: "REPLACE WITH DESIGNATED COPYRIGHT AGENT NAME",
-      agentEmail: "dmca@rift.gg",
+      agentEmail: "dmca@rift.example",
       agentAddress: "REPLACE WITH AGENT MAILING ADDRESS",
     },
     /** US state-privacy footer-link toggles (CCPA / CPRA / 20-state map).
@@ -102,19 +102,19 @@ export const SITE_CONFIG = {
   },
 
   api: {
-    baseUrl: "https://api.rift.gg/v1",
-    docsUrl: "https://docs.rift.gg",
+    baseUrl: "https://api.rift.example/v1",
+    docsUrl: "https://docs.rift.example",
     sdkPackage: "@rift/sdk",
   },
 
   contact: {
-    email: "hello@rift.gg",
-    sales: "organisers@rift.gg",
-    privacy: "privacy@rift.gg",
-    legal: "legal@rift.gg",
-    security: "security@rift.gg",
-    status: "status@rift.gg",
-    careers: "jobs@rift.gg",
+    email: "hello@rift.example",
+    sales: "organisers@rift.example",
+    privacy: "privacy@rift.example",
+    legal: "legal@rift.example",
+    security: "security@rift.example",
+    status: "status@rift.example",
+    careers: "jobs@rift.example",
     /** Optional. When set, rendered in the footer registered-entity block.
      *  Useful for regulated industries (legal, medical, financial) where a
      *  published telephone number is required. Leave empty to hide. */
@@ -169,8 +169,8 @@ export function isPlaceholderUrl(url: string | null | undefined): boolean {
       hostname.endsWith(".example.invalid") ||
       hostname === "yourbrand.com" ||
       path.includes("yourbrand") ||
-      hostname === "rift.gg" ||
-      hostname.endsWith(".rift.gg")
+      hostname === "rift.example" ||
+      hostname.endsWith(".rift.example")
     );
   } catch {
     return false;

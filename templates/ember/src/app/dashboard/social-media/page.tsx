@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/config/site";
 const PLATFORMS = [
   { name: "Twitter / X", handle: "@ember", followers: "24.8k", growth: "+2.1%", posts: 148, engagement: "4.2%", color: "bg-blue-500" },
   { name: "LinkedIn", handle: `${SITE_CONFIG.name} Technologies`, followers: "18.3k", growth: "+3.7%", posts: 62, engagement: "6.8%", color: "bg-indigo-600" },
-  { name: "Instagram", handle: "@ember.app", followers: "12.1k", growth: "+5.2%", posts: 94, engagement: "3.9%", color: "bg-pink-500" },
+  { name: "Instagram", handle: "@ember", followers: "12.1k", growth: "+5.2%", posts: 94, engagement: "3.9%", color: "bg-pink-500" },
 ];
 
 const RECENT_POSTS = [

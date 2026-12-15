@@ -31,7 +31,7 @@ const NAV_SECTIONS = [
 ];
 
 const QUICK_START_STEPS = [
-  { step: 1, title: "Create your account", description: "Sign up at ember.app and create your first workspace. It only takes 60 seconds." },
+  { step: 1, title: "Create your account", description: "Sign up at ember.example and create your first workspace. It only takes 60 seconds." },
   { step: 2, title: "Install the SDK", description: `Install the ${SITE_CONFIG.name} SDK in your project using npm, yarn, or pnpm.` },
   { step: 3, title: `Initialize ${SITE_CONFIG.name}`, description: `Import and initialize ${SITE_CONFIG.name} with your API key from the dashboard.` },
   { step: 4, title: "Track your first event", description: "Send your first event and watch it appear in your dashboard in real time." },

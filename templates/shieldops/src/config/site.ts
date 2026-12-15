@@ -20,6 +20,9 @@
  * ════════════════════════════════════════════════════════════════════
  */
 
+/** Demo mode shows shortcuts into the dashboard without signing in. See .env.example. */
+export const IS_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+
 export const SITE_CONFIG = {
   // ── Core identity ────────────────────────────────────────────────
   name:        "ShieldOps",
@@ -30,8 +33,8 @@ export const SITE_CONFIG = {
   // metrics (customer counts, % uptime, $ recovered) unless you can defend
   // them under FTC §5 — the developer inherits the claim.
   description: "Enterprise security operations platform. Real-time threat detection, automated response, and compliance management in one platform.",
-  domain:      "shieldops.io",
-  url:         "https://shieldops.io",
+  domain:      "shieldops.example",
+  url:         "https://shieldops.example",
 
   // ── Office / location ────────────────────────────────────────────
   contact: {
@@ -39,16 +42,16 @@ export const SITE_CONFIG = {
     phone:    "+1 (555) 010-1234",                // CUSTOMISE: your phone number (this default is in the NANPA 555-0100–0199 fictional-use range so an unedited build is obviously a placeholder)
     /** General-public contact email — rendered in the registered-entity footer block
      *  and used as the primary contact reference throughout marketing pages. */
-    email:    "support@shieldops.io",             // CUSTOMISE: your primary contact email
+    email:    "support@shieldops.example",             // CUSTOMISE: your primary contact email
   },
 
   // ── Contact emails ───────────────────────────────────────────────
   email: {
-    legal:    "legal@shieldops.io",
-    security: "security@shieldops.io",
-    sales:    "sales@shieldops.io",
-    dpo:      "dpo@shieldops.io",
-    support:  "support@shieldops.io",
+    legal:    "legal@shieldops.example",
+    security: "security@shieldops.example",
+    sales:    "sales@shieldops.example",
+    dpo:      "dpo@shieldops.example",
+    support:  "support@shieldops.example",
   },
 
   // ── Social links ─────────────────────────────────────────────────
@@ -63,13 +66,24 @@ export const SITE_CONFIG = {
   // /cookie-policy. Defaults are deliberately obvious-fake so an
   // unedited build is visibly wrong rather than plausibly-real.
   legalEntity: {
-    companyName: "REPLACE WITH YOUR LEGAL COMPANY NAME",
-    companyNumber: "REPLACE WITH COMPANIES HOUSE / REGISTRATION NUMBER",
-    /** UK Companies Act §82 — distinct from registeredAddress. e.g. "Registered in England and Wales". */
-    placeOfRegistration: "REPLACE WITH PLACE OF REGISTRATION",
-    registeredAddress: "REPLACE WITH YOUR REGISTERED ADDRESS",
-    /** Used in /terms governing-law clause. */
-    jurisdiction: "REPLACE WITH YOUR JURISDICTION",
+    // The live demo shows an obviously made-up company instead of the placeholders.
+    ...(IS_DEMO
+      ? {
+          companyName: "ShieldOps Demo Ltd",
+          companyNumber: "00000000",
+          placeOfRegistration: "Registered in England and Wales",
+          registeredAddress: "Demo Address, Example Business Park, London, EX1 2MP",
+          jurisdiction: "England and Wales",
+        }
+      : {
+          companyName: "REPLACE WITH YOUR LEGAL COMPANY NAME",
+          companyNumber: "REPLACE WITH COMPANIES HOUSE / REGISTRATION NUMBER",
+          /** UK Companies Act §82 — distinct from registeredAddress. e.g. "Registered in England and Wales". */
+          placeOfRegistration: "REPLACE WITH PLACE OF REGISTRATION",
+          registeredAddress: "REPLACE WITH YOUR REGISTERED ADDRESS",
+          /** Used in /terms governing-law clause. */
+          jurisdiction: "REPLACE WITH YOUR JURISDICTION",
+        }),
     /** Empty string hides the VAT line in the footer. */
     vatNumber: "",
     /** Regulated-profession only (lawyers, doctors, architects, financial advisors).
@@ -86,9 +100,9 @@ export const SITE_CONFIG = {
     /** EU entity for GDPR purposes; referenced from the GDPR page. */
     euEntity:            "ShieldOps EU Ltd, Ireland",
     /** Public list of sub-processors. */
-    subprocessorsUrl:    "https://shieldops.io/sub-processors",
+    subprocessorsUrl:    "https://shieldops.example/sub-processors",
     /** Public privacy-policy changelog. */
-    privacyChangelogUrl: "https://shieldops.io/privacy/changelog",
+    privacyChangelogUrl: "https://shieldops.example/privacy/changelog",
   },
 
   // ── Regions you operate in ──────────────────────────────────────
@@ -143,6 +157,3 @@ export const SITE_CONFIG = {
     twitterCard: "summary_large_image" as const,
   },
 } as const;
-
-/** Demo mode shows shortcuts into the dashboard without signing in. See .env.example. */
-export const IS_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === "true";

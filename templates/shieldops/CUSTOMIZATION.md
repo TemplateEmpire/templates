@@ -198,7 +198,7 @@ find-and-replace for "ShieldOps" across:
 | Dashboard | `src/app/dashboard/empty/page.tsx` |
 | Brand assets | `src/app/icon.svg` (favicon: see exceptions table above) |
 
-Also replace `shieldops.io` with your domain in legal pages and config.
+Also replace `shieldops.example` with your domain in legal pages and config.
 
 ---
 

@@ -330,7 +330,7 @@ export default function RegisterPage() {
                   </label>
                   <div className="flex items-center rounded-lg border border-(--border) bg-(--input) overflow-hidden focus-within:ring-2 focus-within:ring-(--ring) focus-within:ring-offset-1">
                     <span className="px-3 text-sm text-(--muted-fg) shrink-0 select-none">
-                      ember.app/
+                      ember.example/
                     </span>
                     <input
                       id="workspaceSlug"

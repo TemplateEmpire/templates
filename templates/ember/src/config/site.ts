@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   name: "Ember",
   tagline: "One marketing console",
   description: "Email, automation and attribution in one marketing console. Build audiences, A/B every send and prove the revenue.",
-  url: "https://ember.app",
+  url: "https://ember.example",
   legal: {
     companyFull: "Ember Technologies, Inc.",
     year: "2026",
@@ -47,18 +47,18 @@ export const SITE_CONFIG = {
   // the demo identity stays consistent. Replace with a real authenticated
   // profile before production use.
   demoUser: {
-    email: "sarah@ember.app",
+    email: "sarah@ember.example",
   },
 
   // ── Contact emails (legal page links) ─────────────────────────
   // Used by /privacy, /terms, /accessibility, /cookie-policy,
   // /dmca, /do-not-sell. Defaults are obvious-fake placeholders.
   contact: {
-    email: "hello@ember.app",
-    sales: "sales@ember.app",
-    privacy: "privacy@ember.app",
-    legal: "legal@ember.app",
-    security: "security@ember.app",
+    email: "hello@ember.example",
+    sales: "sales@ember.example",
+    privacy: "privacy@ember.example",
+    legal: "legal@ember.example",
+    security: "security@ember.example",
     phone: "" as string,
   },
 
@@ -101,7 +101,7 @@ export const SITE_CONFIG = {
      *  with the US Copyright Office before publishing. */
     dmca: {
       agentName: "REPLACE WITH DESIGNATED COPYRIGHT AGENT NAME",
-      agentEmail: "dmca@ember.app",
+      agentEmail: "dmca@ember.example",
       agentAddress: "REPLACE WITH AGENT MAILING ADDRESS",
     },
     /** US state-privacy footer-link toggles (CCPA / CPRA / 20-state map).

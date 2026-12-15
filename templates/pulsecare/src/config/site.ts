@@ -21,14 +21,14 @@ export const SITE_CONFIG = {
   tagline: "The clinical portal your patients will trust",
   description:
     "PulseCare delivers HIPAA-compliant telehealth infrastructure, from patient portals to provider scheduling and health analytics. Built for modern care teams.",
-  domain: "pulsecare.health",
-  url: "https://pulsecare.health",
+  domain: "pulsecare.example",
+  url: "https://pulsecare.example",
   email: {
-    legal: "legal@pulsecare.health",
-    security: "security@pulsecare.health",
-    sales: "sales@pulsecare.health",
-    support: "support@pulsecare.health",
-    privacy: "privacy@pulsecare.health",
+    legal: "legal@pulsecare.example",
+    security: "security@pulsecare.example",
+    sales: "sales@pulsecare.example",
+    support: "support@pulsecare.example",
+    privacy: "privacy@pulsecare.example",
   },
   social: {
     twitter: "/#",
@@ -38,7 +38,7 @@ export const SITE_CONFIG = {
     companyFull: "PulseCare, Inc.",
     jurisdiction: "State of Delaware",
     incorporatedIn: "United States",
-    hipaaOfficer: "compliance@pulsecare.health",
+    hipaaOfficer: "compliance@pulsecare.example",
     /** Marketing brand — used as the footer copyright-row fallback when
      *  `legalEntity.companyName` still holds the obvious-fake "REPLACE WITH"
      *  placeholder. Kept distinct from `companyFull` so the registered-
@@ -106,7 +106,7 @@ export const SITE_CONFIG = {
      *  with the US Copyright Office before publishing. */
     dmca: {
       agentName: "REPLACE WITH DESIGNATED COPYRIGHT AGENT NAME",
-      agentEmail: "dmca@pulsecare.health",
+      agentEmail: "dmca@pulsecare.example",
       agentAddress: "REPLACE WITH AGENT MAILING ADDRESS",
     },
     /** US state-privacy footer-link toggles (CCPA / CPRA / 20-state map).

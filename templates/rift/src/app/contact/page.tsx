@@ -38,8 +38,8 @@ const CONTACT_METHODS = [
     icon: MapPin,
     title: "Press & partnerships",
     description: "Media kit, sponsor deals, league partnerships.",
-    value: "press@rift.gg",
-    href: "mailto:press@rift.gg",
+    value: "press@rift.example",
+    href: "mailto:press@rift.example",
   },
 ];
 

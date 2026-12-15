@@ -490,7 +490,7 @@ export function HowItWorks() {
                   <div className="h-2.5 w-2.5 rounded-full bg-white/15" />
                 </div>
                 <div className="mx-3 flex h-[22px] max-w-[220px] flex-1 items-center rounded-md bg-white/5 px-3">
-                  <span className="truncate text-[11px] text-(--text-tertiary)">app.miseapp.io/dashboard</span>
+                  <span className="truncate text-[11px] text-(--text-tertiary)">app.mise.example/dashboard</span>
                 </div>
                 <div
                   className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"

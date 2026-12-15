@@ -12,7 +12,7 @@
 export const SITE_CONFIG = {
   name: "Locale",
   tagline: "Every stay, seamlessly managed.",
-  url: "https://localeapp.io",
+  url: "https://locale.example",
 
   // ── Footer copyright (kit-side; pinned year for SSR-safe footer) ──
   // `year` is a string the developer updates manually each January. Pinned
@@ -77,7 +77,7 @@ export const SITE_CONFIG = {
      *  Register your agent with the US Copyright Office before publishing. */
     dmca: {
       agentName: "REPLACE WITH DESIGNATED COPYRIGHT AGENT NAME",
-      agentEmail: "dmca@localeapp.io",
+      agentEmail: "dmca@locale.example",
       agentAddress: "REPLACE WITH AGENT MAILING ADDRESS",
     },
     /** US state-privacy footer-link toggles (CCPA / CPRA / 20-state map).
@@ -115,19 +115,19 @@ export const SITE_CONFIG = {
   },
 
   api: {
-    baseUrl: "https://api.localeapp.io/v1",
-    docsUrl: "https://docs.localeapp.io",
+    baseUrl: "https://api.locale.example/v1",
+    docsUrl: "https://docs.locale.example",
     sdkPackage: "@locale/sdk",
   },
 
   contact: {
-    email: "hello@localeapp.io",
-    sales: "sales@localeapp.io",
-    privacy: "privacy@localeapp.io",
-    legal: "legal@localeapp.io",
-    security: "security@localeapp.io",
-    status: "status@localeapp.io",
-    careers: "jobs@localeapp.io",
+    email: "hello@locale.example",
+    sales: "sales@locale.example",
+    privacy: "privacy@locale.example",
+    legal: "legal@locale.example",
+    security: "security@locale.example",
+    status: "status@locale.example",
+    careers: "jobs@locale.example",
     /** Optional. When set, rendered in the footer registered-entity block.
      *  Useful for regulated industries (legal, medical, financial) where a
      *  published telephone number is required. Leave empty to hide. */
@@ -178,7 +178,7 @@ export function isPlaceholderUrl(url: string | null | undefined): boolean {
     return (
       hostname === "example.invalid" ||
       hostname.endsWith(".example.invalid") ||
-      hostname === "localeapp.io" ||
+      hostname === "locale.example" ||
       path.includes("localeapp")
     );
   } catch {

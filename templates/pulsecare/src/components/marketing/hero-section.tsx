@@ -90,7 +90,7 @@ export function HeroSection({ className }: { className?: string }) {
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-              <span className="ml-3 text-[10px] text-white/20 font-mono">pulsecare.health/dashboard</span>
+              <span className="ml-3 text-[10px] text-white/20 font-mono">pulsecare.example/dashboard</span>
             </div>
             <video
               autoPlay

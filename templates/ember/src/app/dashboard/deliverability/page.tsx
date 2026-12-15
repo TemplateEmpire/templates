@@ -15,9 +15,9 @@ import {
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts";
 
 const AUTH_CHECKS = [
-  { label: "SPF", status: "pass", detail: "v=spf1 include:_spf.ember.io ~all" },
+  { label: "SPF", status: "pass", detail: "v=spf1 include:_spf.ember.example ~all" },
   { label: "DKIM", status: "pass", detail: "2048-bit RSA · selector: ember1" },
-  { label: "DMARC", status: "pass", detail: "p=quarantine; pct=100; rua=mailto:dmarc@ember.io" },
+  { label: "DMARC", status: "pass", detail: "p=quarantine; pct=100; rua=mailto:dmarc@ember.example" },
   { label: "BIMI", status: "warn", detail: "Logo record missing: add BIMI DNS TXT to unlock" },
 ];
 
@@ -38,9 +38,9 @@ const REPUTATION_TREND = [
 ];
 
 const SENDING_DOMAINS = [
-  { domain: "mail.ember.io", type: "Shared", reputation: 98.6, status: "healthy", volume: "184.2k" },
-  { domain: "campaigns.ember.io", type: "Dedicated IP", reputation: 97.1, status: "healthy", volume: "42.8k" },
-  { domain: "transactional.ember.io", type: "Dedicated IP", reputation: 99.1, status: "healthy", volume: "28.4k" },
+  { domain: "mail.ember.example", type: "Shared", reputation: 98.6, status: "healthy", volume: "184.2k" },
+  { domain: "campaigns.ember.example", type: "Dedicated IP", reputation: 97.1, status: "healthy", volume: "42.8k" },
+  { domain: "transactional.ember.example", type: "Dedicated IP", reputation: 99.1, status: "healthy", volume: "28.4k" },
 ];
 
 const ALERTS = [

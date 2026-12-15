@@ -12,7 +12,7 @@
 export const SITE_CONFIG = {
   name: "Mise",
   tagline: "From mise en place to closing time.",
-  url: "https://miseapp.io",
+  url: "https://mise.example",
 
   // ── Footer copyright (kit-side; pinned year for SSR-safe footer) ──
   // `year` is a string the developer updates manually each January. Pinned
@@ -82,7 +82,7 @@ export const SITE_CONFIG = {
      *  publishing. */
     dmca: {
       agentName: "REPLACE WITH DESIGNATED COPYRIGHT AGENT NAME",
-      agentEmail: "dmca@miseapp.io",
+      agentEmail: "dmca@mise.example",
       agentAddress: "REPLACE WITH AGENT MAILING ADDRESS",
     },
     /** US state-privacy footer-link toggles (CCPA / CPRA / 20-state map).
@@ -124,19 +124,19 @@ export const SITE_CONFIG = {
   },
 
   api: {
-    baseUrl: "https://api.miseapp.io/v1",
-    docsUrl: "https://docs.miseapp.io",
+    baseUrl: "https://api.mise.example/v1",
+    docsUrl: "https://docs.mise.example",
     sdkPackage: "@mise/sdk",
   },
 
   contact: {
-    email: "hello@miseapp.io",
-    sales: "sales@miseapp.io",
-    privacy: "privacy@miseapp.io",
-    legal: "legal@miseapp.io",
-    security: "security@miseapp.io",
-    status: "status@miseapp.io",
-    careers: "jobs@miseapp.io",
+    email: "hello@mise.example",
+    sales: "sales@mise.example",
+    privacy: "privacy@mise.example",
+    legal: "legal@mise.example",
+    security: "security@mise.example",
+    status: "status@mise.example",
+    careers: "jobs@mise.example",
     /** Optional. When set, rendered in the footer registered-entity block.
      *  Useful for regulated industries (legal, medical, financial) where a
      *  published telephone number is required. Leave empty to hide. */
@@ -187,7 +187,7 @@ export function isPlaceholderUrl(url: string | null | undefined): boolean {
     return (
       hostname === "example.invalid" ||
       hostname.endsWith(".example.invalid") ||
-      hostname === "miseapp.io" ||
+      hostname === "mise.example" ||
       hostname === "mise.io" ||
       path.includes("miseapp")
     );
