@@ -1,7 +1,7 @@
 # Template Empire
 
-Eleven production Next.js templates, now open source: eight UI kits and three
-full-stack starters. They were sold at templateempire.io until December 2026.
+Fifteen production Next.js templates, now open source: twelve UI kits and three
+full-stack starters. Most were sold at templateempire.io until December 2026.
 Everything here is free to use under the MIT licence.
 
 ## UI kits
@@ -19,6 +19,10 @@ static files. They run on sample data and have no backend.
 | [Locale](templates/locale) | A marketing site and operator dashboard for short-stay hosts and property managers. | Run it locally |
 | [Mise](templates/mise) | A marketing site and service dashboard for restaurants, bars and ghost kitchens. | Run it locally |
 | [Rift](templates/rift) | A marketing site and tournament dashboard for esports organisers and players. | Run it locally |
+| [TerraLedger](templates/terraledger) | A marketing site and carbon accounting dashboard for a climate or ESG product. | [Open](https://ui04.njs.demo.templateempire.io) |
+| [SpendArc](templates/spendarc) | A marketing site and finance dashboard for a company card and spend control product. | [Open](https://ui05.njs.demo.templateempire.io) |
+| [Orbit](templates/orbit) | A marketing site and project workspace with boards, timelines and sprints. | [Open](https://ui13.njs.demo.templateempire.io) |
+| [Motif](templates/motif) | A portfolio site for a design studio or agency, with case studies. | [Open](https://ui15.njs.demo.templateempire.io) |
 
 ## Full-stack templates
 

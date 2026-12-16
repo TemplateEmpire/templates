@@ -1,0 +1,712 @@
+@import "tailwindcss";
+
+/* ─── Motif Motif — OKLCH Token System ──────────────────────────────────────
+ * Per design-system v2 + kit spec (docs/01_standards/02_design-system.md §2.1):
+ *   Accent   : Terracotta hue 50° `oklch(0.68 0.14 50)`  (42-58° band, chroma 0.14)
+ *   Ink base : Near-black violet hue 280° (kit-spec override of formula)
+ *   Display  : Playfair Display  (display serif — editorial portfolio home)
+ *   Body     : Geist Sans        (shared across all 15 kits)
+ *   Mono     : Geist Mono
+ *
+ * Dark mode is the default. html.light activates overrides below. */
+
+@theme inline {
+  /* Fonts */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Accent (terracotta) */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Backgrounds */
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-overlay: var(--bg-overlay);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted-ui: var(--text-muted-ui);
+
+  /* Borders */
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  /* Primitive ink scale exposed for shaders + edge-cases */
+  --color-p-ink-950: var(--p-ink-950);
+  --color-p-ink-900: var(--p-ink-900);
+  --color-p-ink-800: var(--p-ink-800);
+
+  /* Spacing / radius */
+  --spacing-section: clamp(5rem, 10vw, 9rem);
+  --spacing-section-sm: clamp(3.5rem, 7vw, 6rem);
+  --radius-card: 0.75rem;
+  --radius-input: 0.5rem;
+
+  /* Canonical severity bindings . */
+  --color-severity-success: var(--severity-success);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-error: var(--severity-error);
+  --color-severity-info: var(--severity-info);
+}
+
+/* ─── Design tokens (CSS custom properties) ─────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  /* ── Semantic severity colours (brand-independent, canonical) ── */
+  /* Shared components reference --severity-*. */
+  --severity-success: oklch(0.72 0.17 155);
+  --severity-warning: oklch(0.75 0.18 85);
+  --severity-error: oklch(0.63 0.24 27);
+  --severity-info: oklch(0.65 0.15 250);
+
+  /* Ink scale — near-black violet hue 280° per kit spec (§2.2 hand-tuned
+     override of the formula-derived hue; Motif is a dark-first editorial
+     portfolio, matches the line's canonical deep background). */
+  --p-ink-950: oklch(0.060 0.012 280);   /* deepest — page bg */
+  --p-ink-900: oklch(0.080 0.014 280);
+  --p-ink-800: oklch(0.100 0.016 280);
+  --p-ink-700: oklch(0.150 0.018 280);
+  --p-ink-600: oklch(0.190 0.020 280);
+
+  /* Accent scale — terracotta hue 50°, chroma 0.14 */
+  --p-accent-400: oklch(0.78 0.14 50);
+  --p-accent-500: oklch(0.68 0.14 50);    /* canonical accent */
+  --p-accent-600: oklch(0.56 0.14 50);
+  --p-accent-700: oklch(0.44 0.12 50);    /* text on white (AA) */
+
+  /* Brand accent — terracotta */
+  --accent: var(--p-accent-500);
+  --accent-hover: var(--p-accent-400);
+  --accent-text: var(--p-accent-400);
+  --accent-glow: oklch(0.68 0.14 50 / 0.22);
+  --accent-subtle: oklch(0.68 0.14 50 / 0.12);
+  --accent-border: oklch(0.68 0.14 50 / 0.35);
+  /* Foreground text/icons on accent surfaces — ink, ~10:1 contrast on
+     terracotta (lighter alt would fail AA, so we go dark). */
+  --accent-foreground: oklch(0.08 0.012 280);
+
+  /* Accent aliases — shared components (error.tsx and layout.tsx) reference the --brand-accent* / --hover-bg
+     namespace. Motif uses the bare --accent convention, so we
+     alias to keep shared components rendering without a token leak. */
+  --brand-accent:       var(--accent);
+  --brand-accent-hover: var(--accent-hover);
+  --brand-accent-text:  var(--p-accent-400);
+  --hover-bg:           oklch(1 0 0 / 0.06);
+
+  /* Backgrounds — cascade from p-ink-* */
+  --bg-deep: var(--p-ink-950);
+  --bg-base: var(--p-ink-900);
+  --bg-surface: var(--p-ink-800);
+  --bg-elevated: var(--p-ink-700);
+  --bg-overlay: var(--p-ink-600);
+
+  /* Text — tuned for ≥4.5:1 on --bg-base */
+  --text-primary: oklch(0.96 0.005 280);
+  --text-secondary: oklch(0.72 0.010 280);
+  --text-tertiary: oklch(0.62 0.012 280);   /* content-grade, SC 1.4.3 */
+  --text-muted-ui: oklch(0.44 0.012 280);   /* decorative UI only */
+
+  /* Borders */
+  --border-subtle: oklch(1 0 0 / 0.06);
+  --border-default: oklch(1 0 0 / 0.10);
+  --border-strong: oklch(1 0 0 / 0.22);
+  --border-focus: var(--accent);
+
+  /* Fluid type scale — research §6 editorial portfolio spec */
+  --fs-xs:   clamp(0.70rem, 0.65rem + 0.15vw, 0.80rem);
+  --fs-sm:   clamp(0.85rem, 0.80rem + 0.20vw, 0.95rem);
+  --fs-base: clamp(1.00rem, 0.95rem + 0.25vw, 1.10rem);
+  --fs-md:   clamp(1.10rem, 1.00rem + 0.40vw, 1.30rem);
+  --fs-lg:   clamp(1.25rem, 1.10rem + 0.60vw, 1.60rem);
+  --fs-xl:   clamp(1.50rem, 1.25rem + 0.90vw, 2.00rem);
+  --fs-2xl:  clamp(1.75rem, 1.30rem + 1.80vw, 2.75rem);
+  --fs-3xl:  clamp(2.00rem, 1.40rem + 2.80vw, 4.00rem);
+  --fs-4xl:  clamp(2.25rem, 1.50rem + 4.00vw, 6.00rem);
+  /* Hero display. Research calls for 11–13vw; a 6rem minimum
+     overflows viewports narrower than ~500px, so we taper the min. */
+  --fs-5xl:  clamp(2.75rem, 1.5rem + 7.5vw, 13rem);
+
+  /* Tracking — research §6 (tight on display, open on labels) */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-body:    -0.01em;
+  --tracking-label:   0.15em;
+
+  /* Easing tokens */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ─── Utility colour literals (non-brand; cannot be themed) ─────────────
+   * These are structural/functional values with no brand meaning.
+   * --hero-grid-dot    : white dot at 3% — geometric grid texture in hero.
+   * --cursor-outline-color : pure white for mix-blend-mode:difference cursor
+   *                          inversion (resolving to anything other than
+   *                          literal white breaks the CSS blend equation).
+   * --shadow-overlay   : standard CSS drop-shadow black at 20% opacity.
+   * None of these tokens are overridden in html.light — they are fixed
+   * physical values, not themed semantic values. */
+  --hero-grid-dot: oklch(1 0 0 / 0.03);
+  --cursor-outline-color: oklch(1 0 0);
+  --shadow-overlay: oklch(0 0 0 / 0.2);
+}
+
+/* ─── Light mode — editorial print variant ─────────────────────────────── */
+html.light {
+  color-scheme: light;
+
+  --bg-deep: oklch(0.985 0.004 280);       /* page bg — slight violet warmth */
+  --bg-base: oklch(0.995 0.003 280);
+  --bg-surface: oklch(1 0 0);
+  --bg-elevated: oklch(0.965 0.005 280);
+  --bg-overlay: oklch(0.935 0.006 280);
+
+  --text-primary: oklch(0.13 0.014 280);
+  --text-secondary: oklch(0.34 0.012 280);  /* ~6:1 on off-white base */
+  --text-tertiary: oklch(0.44 0.010 280);   /* ~4.6:1 content-grade */
+  --text-muted-ui: oklch(0.58 0.010 280);
+
+  --border-subtle: oklch(0 0 0 / 0.06);
+  --border-default: oklch(0 0 0 / 0.11);
+  --border-strong: oklch(0 0 0 / 0.22);
+
+  /* Accent text darkens for AA on white */
+  --accent-text: var(--p-accent-700);
+  --accent-subtle: oklch(0.68 0.14 50 / 0.15);
+
+  /* Accent aliases — light-mode overrides for AA contrast. */
+  --brand-accent-text: var(--p-accent-700);
+  --hover-bg:          oklch(0 0 0 / 0.06);
+
+  /* Severity tokens — darkened for AA contrast on light surfaces.
+     Dark-mode (default in :root above) uses oklch ~0.72 lightness,
+     which fails WCAG AA when used as foreground text on white. */
+  --severity-success: oklch(0.51 0.17 155);
+  --severity-warning: oklch(0.55 0.16 75);
+  --severity-error: oklch(0.50 0.22 27);
+  --severity-info: oklch(0.49 0.20 250);
+}
+/* ─── Base styles ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /*
+   * text-rendering: `auto` (not `optimizeLegibility`) — optimizeLegibility
+   * forces kerning + ligature recomputation and causes glyph
+   * re-rasterisation every frame under Lenis smooth-scroll, visible as a
+   * shimmer on small text in dark mode.
+   */
+  text-rendering: auto;
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+}
+
+/*
+ * Note: do NOT add `transform` / `will-change: transform` / `perspective` /
+ * `filter` to <body> or <html>. Any of those establishes a containing block
+ * for position:fixed descendants, which breaks the sticky navbar and the
+ * custom cursor (both rely on fixed-to-viewport positioning).
+ *
+ * The shimmer that appeared on small text under Lenis smooth-scroll was
+ * fully resolved by setting `text-rendering: auto` above — the body-level
+ * compositor hack isn't needed. If shimmer returns on any specific
+ * element, apply `backface-visibility: hidden` on THAT element only.
+ */
+
+/*
+ * Global pointer cursor for every interactive element. Tailwind Preflight
+ * strips the UA default, so we add it back here once — covers links,
+ * buttons, role=button, tabs, menuitems, summary, and any element that
+ * explicitly opts in via `data-cursor-hover`.
+ */
+a[href],
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"],
+[role="menuitem"],
+[role="option"],
+[role="switch"],
+[role="checkbox"],
+[role="radio"],
+label[for],
+summary,
+select:not(:disabled),
+[data-cursor-hover] {
+  cursor: pointer;
+}
+
+/*
+ * When the custom cursor is visible, the native cursor must disappear
+ * everywhere — including on the elements above that would otherwise
+ * show `pointer`. The <html> class is toggled by CursorGlow.
+ */
+html.motif-cursor-hide,
+html.motif-cursor-hide * {
+  cursor: none !important;
+}
+
+/* Lenis — disable native scroll when Lenis is active */
+html.lenis,
+html.lenis body {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans, ui-sans-serif);
+  font-size: var(--fs-base);
+  font-feature-settings: "tnum" 1, "calt" 1, "ss01" 1;
+  line-height: 1.65;
+  min-height: 100dvh;
+}
+
+/* Mono surfaces — tabular + slashed-zero for code legibility */
+/* font-feature-settings is REPLACED on selector match (not additive),
+   so restate the body baseline + "zero". */
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-feature-settings: "tnum" 1, "calt" 1, "ss01" 1, "zero" 1;
+}
+
+/* Selection — accent highlight, near-black ink */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── Links ──────────────────────────────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * Fallback safety net: when `<Button asChild>` wraps a Next.js Link or a
+ * forwardRef component, Radix Slot can occasionally miss merging the
+ * button's `text-[...]` utility onto the anchor. This guarantees any
+ * anchor that inherits the lime CTA background also inherits the
+ * correct AA-contrast foreground.
+ */
+a[class*="accent"]:not([class*="accent-text"]):not([class*="accent-subtle"]):not([class*="accent-border"]) {
+  color: var(--accent-foreground);
+}
+
+/*
+ * GSAP SplitText word wrappers. When the split type is `chars,words`, each
+ * word is wrapped in `.motif-split-word` so chars inside wrap as a unit.
+ * Without `white-space: nowrap`, SplitText's inline-block chars can still
+ * break mid-word on overflow — this forces the word to stay atomic.
+ */
+.motif-split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ─── Headings ───────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display, ui-sans-serif);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  /* Prevent mid-word character splits on narrow viewports. `break-word`
+   * only breaks inside a word if the word cannot fit on its own line. */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* ─── Motion Tokens — Creative Portfolio ──────────────────────────────────── */
+/* Personality: Artistic, expressive, editorial. Like turning pages in a design book. */
+:root {
+  --ease-default: cubic-bezier(0.65, 0, 0.35, 1);    /* inOutCubic — editorial pacing */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);      /* outQuint for reveals */
+  --duration-fast: 250ms;
+  --duration-base: 500ms;
+  --duration-slow: 800ms;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 40px var(--accent-glow); }
+  50%       { box-shadow: 0 0 80px var(--accent-glow), 0 0 120px var(--accent-glow); }
+}
+
+/* ─── CSS-first entry animations ─────────────────────────────────
+ * Animation rule:
+ *   Use Motion / GSAP only when an animation responds to runtime state
+ *   (drag, scroll position with feedback, gesture, route transition).
+ *   For declarative entry / hover / scroll-snap effects, use these
+ *   `.animate-*` utility classes — they ship zero JS and don't block
+ *   React hydration on the critical path. */
+
+/* Cascade rule: use Transform Level 2 `translate` / `scale` longhands here
+   (NOT the `transform` shorthand). Tailwind v4's `scale-*` / `translate-*`
+   utilities also write to these longhands. If we used `transform: ...` the
+   shorthand would clobber Tailwind's `scale-105` / `hover:translate-y-1`
+   utilities on the same element. Longhands compose cleanly. */
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; scale: 0.9; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* `backwards` fill-mode applies the `from` state during any `animation-delay`
+   (so staggered elements don't FOUC) but releases longhand props once the
+   animation ends — so hover / active transforms on the element work. `both`
+   would pin the final `to` state and lock the element out of subsequent
+   utility-driven transforms. */
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out backwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none;
+  }
+}
+
+/* ─── Utility classes ────────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ─── View Transitions — circular clip-path + blur ──────────────────────── */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root) {
+    animation: vt-shrink 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 1;
+  }
+  ::view-transition-new(root) {
+    animation: vt-grow 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 2;
+  }
+}
+
+@keyframes vt-shrink {
+  from {
+    clip-path: circle(100% at 50% 50%);
+    filter: blur(0);
+    opacity: 1;
+  }
+  to {
+    clip-path: circle(0% at 50% 50%);
+    filter: blur(4px);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-grow {
+  from {
+    clip-path: circle(0% at 50% 50%);
+    filter: blur(4px);
+    opacity: 0;
+  }
+  to {
+    clip-path: circle(100% at 50% 50%);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ─── Card Highlighter ─────────────────────────────────────────── */
+.card-highlighter-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-highlighter-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    oklch(1 0 0 / 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  transition: background 150ms;
+}
+
+  /* ─── Count-up Stats Animations ─────────────────────────────── */
+
+  @keyframes stat-reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes number-tick {
+    from { transform: translateY(8px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes divider-grow {
+    from { transform: scaleX(0); transform-origin: left; }
+    to   { transform: scaleX(1); }
+  }
+
+  /* Stat items — initially hidden for GSAP ScrollTrigger reveal */
+  .stat-item { opacity: 0; }
+
+  /* Large stat number — tabular nums for smooth counting */
+  .stat-value {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Decorative accent line under stat group */
+  .stat-divider {
+    height: 1px;
+    background: var(--border-subtle);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stat-divider {
+      animation: divider-grow 0.8s var(--ease-out) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat-item { opacity: 1; }
+    .stat-divider { animation: none; }
+  }
+
+/* ─── Creative Portfolio — Agency Animations ─────────────────────────────── */
+
+/* Mask reveal — portfolio images wipe in like turning a page */
+@keyframes mask-reveal {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+.mask-reveal {
+  animation: mask-reveal 0.7s var(--ease-reveal) both;
+}
+
+/* Editorial fade — text blocks rise with letter-spacing collapse */
+@keyframes editorial-fade {
+  from { opacity: 0; transform: translateY(16px); letter-spacing: 0.1em; }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: normal; }
+}
+.editorial-fade {
+  animation: editorial-fade 0.6s var(--ease-default) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-reveal,
+  .editorial-fade {
+    animation: none;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    letter-spacing: normal;
+  }
+}
+
+/* ─── View Transitions — theme change + page nav ─────────────────────────── */
+
+/*
+ * Motif assigns `view-transition-name: site-header` and `site-main` on the
+ * header and main elements. That gives each its own transition group with
+ * its own coordinate system — so `clip-path: circle(50% at 50% 50%)` on
+ * `site-main` centres on the middle of the *main element's bounding box*,
+ * not the viewport. The result was two separate circles fanning out from
+ * two different vertical positions.
+ *
+ * Fix:
+ *   - Theme change: kill BOTH named transitions so everything is one
+ *     `root` group. The circle fans from viewport centre as intended.
+ *   - Page change: kill only `site-main` so the header stays pinned as
+ *     its own static group, and the rest (new main content + footer)
+ *     reveals via `root` from viewport centre.
+ *
+ * Inline styles are overridden with `!important` because Radix-style
+ * inline `style={{ viewTransitionName: ... }}` has higher specificity
+ * than a selector-based rule.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Theme transition: treat the whole document as one group */
+  html[data-theme-transition="true"] header,
+  html[data-theme-transition="true"] main#main-content {
+    view-transition-name: none !important;
+  }
+
+  html[data-theme-transition="true"]::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+  html[data-theme-transition="true"]::view-transition-new(root) {
+    z-index: 2;
+    animation: motif-theme-reveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes motif-theme-reveal {
+    0%   { clip-path: circle(0% at 50% 50%); filter: blur(6px); }
+    40%  { filter: blur(2px); }
+    100% { clip-path: circle(150% at 50% 50%); filter: blur(0); }
+  }
+
+  /* Page transition: header stays as its own frozen group, everything
+     else (incl. main) animates under `root` from viewport centre */
+  html[data-page-transition="true"] main#main-content {
+    view-transition-name: none !important;
+  }
+
+  html[data-page-transition="true"]::view-transition-old(site-header),
+  html[data-page-transition="true"]::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  html[data-page-transition="true"]::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+  html[data-page-transition="true"]::view-transition-new(root) {
+    z-index: 2;
+    animation: motif-page-reveal 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes motif-page-reveal {
+    0%   { clip-path: circle(0% at 50% 50%); filter: blur(6px); }
+    40%  { filter: blur(2px); }
+    100% { clip-path: circle(150% at 50% 50%); filter: blur(0); }
+  }
+}
+
+/* ─── Form autofill colour override ──────────────────────────────────
+   Chrome / Edge / Safari paint a yellow background and dark text on
+   autofilled inputs by default — visually wrong against every kit's
+   dark theme and most light themes too. The inset box-shadow hack is
+   the only reliable way to override autofill bg in WebKit/Blink
+   (autofill bypasses `background-color`). `-webkit-text-fill-color`
+   forces text to the kit's text token. `transition: background-color
+   9999s` defers the browser's animated autofill swap so the box-shadow
+   trick wins visually. Applies to <input>, <textarea>, and <select>.
+
+   Firefox uses `:-moz-autofill` (legacy) and the standardised `:autofill`
+   pseudo-class (Firefox 86+); covering both ensures parity. Firefox does
+   not paint a yellow background so the box-shadow trick is moot there —
+   the colour fixes are still useful as belt-and-braces. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-elevated) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill,
+input:autofill,
+textarea:autofill,
+select:autofill {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+
+/* aria-invalid override — when the field is in error state, the global
+   :focus-visible outline colour is replaced with the error token so the
+   keyboard-focus indicator signals validation failure. Uses outline-color
+   rather than box-shadow to avoid clobbering component-level ring-* utilities
+   (which also use box-shadow). border-color overrides the default focus
+   border that the Input primitive would otherwise apply. */
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus,
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--severity-error);
+  outline-color: var(--severity-error);
+}
