@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#071210"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="220" height="675" fill="#0a1a16" stroke="#15352d" stroke-width="1"/>
+  <rect x="20" y="24" width="180" height="28" rx="4" fill="#0d2520"/>
+  <rect x="20" y="72" width="140" height="16" rx="3" fill="#15352d"/>
+  <rect x="20" y="100" width="160" height="16" rx="3" fill="#0d2520"/>
+  <rect x="20" y="128" width="120" height="16" rx="3" fill="#0d2520"/>
+  <rect x="20" y="156" width="150" height="16" rx="3" fill="#0d2520"/>
+  <rect x="20" y="184" width="130" height="16" rx="3" fill="#0d2520"/>
+  <!-- Top bar -->
+  <rect x="220" y="0" width="980" height="52" fill="#0a1a16" stroke="#15352d" stroke-width="1"/>
+  <!-- Stat cards -->
+  <rect x="248" y="76" width="220" height="100" rx="8" fill="#0d2520" stroke="#15352d" stroke-width="1"/>
+  <rect x="268" y="96" width="80" height="12" rx="2" fill="#15352d"/>
+  <rect x="268" y="120" width="120" height="24" rx="3" fill="#1a8a6e"/>
+  <rect x="268" y="152" width="60" height="10" rx="2" fill="#15352d"/>
+  <rect x="496" y="76" width="220" height="100" rx="8" fill="#0d2520" stroke="#15352d" stroke-width="1"/>
+  <rect x="516" y="96" width="80" height="12" rx="2" fill="#15352d"/>
+  <rect x="516" y="120" width="100" height="24" rx="3" fill="#1a8a6e"/>
+  <rect x="516" y="152" width="60" height="10" rx="2" fill="#15352d"/>
+  <rect x="744" y="76" width="220" height="100" rx="8" fill="#0d2520" stroke="#15352d" stroke-width="1"/>
+  <rect x="764" y="96" width="80" height="12" rx="2" fill="#15352d"/>
+  <rect x="764" y="120" width="90" height="24" rx="3" fill="#1a8a6e"/>
+  <rect x="764" y="152" width="60" height="10" rx="2" fill="#15352d"/>
+  <!-- Chart area -->
+  <rect x="248" y="200" width="470" height="260" rx="8" fill="#0d2520" stroke="#15352d" stroke-width="1"/>
+  <rect x="268" y="220" width="120" height="14" rx="2" fill="#15352d"/>
+  <!-- Chart bars -->
+  <rect x="280" y="380" width="32" height="60" rx="2" fill="#1a8a6e" opacity="0.8"/>
+  <rect x="324" y="340" width="32" height="100" rx="2" fill="#1a8a6e" opacity="0.9"/>
+  <rect x="368" y="300" width="32" height="140" rx="2" fill="#1a8a6e"/>
+  <rect x="412" y="320" width="32" height="120" rx="2" fill="#1a8a6e" opacity="0.85"/>
+  <rect x="456" y="280" width="32" height="160" rx="2" fill="#1a8a6e" opacity="0.95"/>
+  <rect x="500" y="350" width="32" height="90" rx="2" fill="#1a8a6e" opacity="0.7"/>
+  <rect x="544" y="310" width="32" height="130" rx="2" fill="#1a8a6e" opacity="0.9"/>
+  <rect x="588" y="270" width="32" height="170" rx="2" fill="#1a8a6e"/>
+  <rect x="632" y="340" width="32" height="100" rx="2" fill="#1a8a6e" opacity="0.8"/>
+  <!-- Side panel -->
+  <rect x="744" y="200" width="220" height="260" rx="8" fill="#0d2520" stroke="#15352d" stroke-width="1"/>
+  <rect x="764" y="220" width="100" height="14" rx="2" fill="#15352d"/>
+  <circle cx="854" cy="340" r="60" fill="none" stroke="#1a8a6e" stroke-width="8" opacity="0.6"/>
+  <circle cx="854" cy="340" r="60" fill="none" stroke="#1a8a6e" stroke-width="8" stroke-dasharray="220 160" transform="rotate(-90 854 340)"/>
+  <!-- Bottom row -->
+  <rect x="248" y="484" width="716" height="160" rx="8" fill="#0d2520" stroke="#15352d" stroke-width="1"/>
+  <rect x="268" y="504" width="140" height="14" rx="2" fill="#15352d"/>
+  <rect x="268" y="530" width="676" height="1" fill="#15352d"/>
+  <rect x="268" y="545" width="676" height="20" rx="2" fill="#0a1a16"/>
+  <rect x="268" y="575" width="676" height="20" rx="2" fill="#0a1a16"/>
+  <rect x="268" y="605" width="676" height="20" rx="2" fill="#0a1a16"/>
+</svg>

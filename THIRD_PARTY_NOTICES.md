@@ -11,7 +11,8 @@ come from other people or have their own terms.
 | Forge | Geist, JetBrains Mono | `templates/forge/public/fonts/OFL.txt` |
 | Kiln | Sora | `templates/kiln/src/app/fonts/SORA-OFL.txt` |
 
-PulseCare gets Geist from the `geist` npm package (also OFL). The other templates
+PulseCare and TerraLedger get Geist from the `geist` npm package, and TerraLedger
+gets Instrument Serif from `@fontsource/instrument-serif` (all OFL). The other templates
 download their fonts from Google Fonts during the build.
 None of those fonts are stored in this repository.
 
@@ -33,8 +34,9 @@ Apache-2.0. One to know about:
 
 ## Images and video
 
-- Product videos and screenshots in Aria, PulseCare and ShieldOps are recordings
-  of the templates themselves.
+- Product videos and screenshots in Aria, PulseCare, ShieldOps and TerraLedger are
+  recordings of the templates themselves.
 - The heartbeat videos in PulseCare (`heartbeat_pulse_*`) were generated with AI.
+- The bank card video in SpendArc (`card_hero.webm`) was generated with AI.
 
 All people, companies, quotes and figures in the templates are invented.

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="oklch(0.18 0.005 240)"/>
+      <stop offset="100%" stop-color="oklch(0.10 0.005 240)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.35" cy="0.35" r="0.6">
+      <stop offset="0%" stop-color="oklch(0.55 0.01 240 / 0.25)"/>
+      <stop offset="100%" stop-color="oklch(0.55 0.01 240 / 0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- Neutral mark placeholder — brand-agnostic square so the default OG doesn't leak kit-specific colours -->
+  <g transform="translate(100 100)">
+    <rect width="80" height="80" rx="20" fill="oklch(0.95 0 0)"/>
+    <rect x="22" y="22" width="36" height="36" rx="8" fill="oklch(0.15 0 0)"/>
+  </g>
+  <!-- Headline placeholder -->
+  <text x="100" y="340" font-family="serif" font-size="96" font-weight="700" fill="oklch(0.95 0 0)" font-style="italic">
+    Your Brand Name
+  </text>
+  <text x="100" y="420" font-family="sans-serif" font-size="36" font-weight="500" fill="oklch(0.70 0 0)">
+    Your tagline or short description
+  </text>
+  <!-- Replace-me notice -->
+  <text x="100" y="540" font-family="monospace" font-size="18" fill="oklch(0.55 0 0)">
+    Replace /public/og-image.svg with your own 1200×630 image
+  </text>
+</svg>
