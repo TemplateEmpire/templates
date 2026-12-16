@@ -1,0 +1,1014 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  a, button, [role="button"], input[type="submit"], input[type="button"], select, summary {
+    cursor: pointer;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@theme inline {
+  /* Translucent overlays: white on dark, ink on light. Use as border-tint/10, bg-tint/5 */
+  --color-tint: var(--tint);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-display: var(--font-poppins);
+
+  /* ─── Fluid type scale — clamp(min, fluid, max) ────────────────── */
+  /* Use as: text-(length:--text-step-3) or class="text-step-3" via @layer   */
+  --text-step-0: clamp(1rem,     0.913rem + 0.435vi, 1.125rem);
+  --text-step-1: clamp(1.125rem, 0.999rem + 0.630vi, 1.333rem);
+  --text-step-2: clamp(1.333rem, 1.130rem + 1.014vi, 1.777rem);
+  --text-step-3: clamp(1.777rem, 1.456rem + 1.603vi, 2.369rem);
+  --text-step-4: clamp(2.369rem, 1.861rem + 2.541vi, 3.157rem);
+  --text-step-5: clamp(3.157rem, 2.427rem + 3.652vi, 4.209rem);
+
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-card: var(--bg-surface);
+  --color-border: oklch(1 0 0 / 0.08);
+  --color-input: oklch(1 0 0 / 0.06);
+  --color-accent: var(--brand-accent);
+  --color-primary: var(--brand-accent);
+  --color-primary-foreground: var(--bg-deep);
+  --color-muted: oklch(1 0 0 / 0.05);
+  --color-ring: var(--brand-accent);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  /*
+   * Severity bindings. Lets
+   * `bg-severity-{success,warning,error,info}`, `text-severity-warning`,
+   * `border-severity-error/30` etc. resolve to real utility classes instead of
+   * unmatched class names. Source values live in :root below as
+   * `--severity-*`.
+   */
+  --color-severity-success: var(--severity-success);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-error: var(--severity-error);
+  --color-severity-info: var(--severity-info);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+html.light {
+  --color-border: oklch(0 0 0 / 0.08);
+  --color-input: oklch(0 0 0 / 0.06);
+  --color-muted: oklch(0 0 0 / 0.05);
+}
+
+/* ─── Tendholt Brand Tokens (OKLCH) — Sage/Moss Green (hue 130°) ─ */
+/*
+ * Three-tier colour architecture: Primitive → Semantic → Component
+ *
+ * CUSTOMISATION GUIDE
+ * ─────────────────────────────────────────────────────────────────────
+ * Tier 1 primitives: named colour stops in OKLCH (l c h).
+ *   - To rebrand: swap the hue values in --p-accent-* with your brand
+ *     hue. Everything else cascades automatically.
+ * Tier 2 semantics: reference primitives by role. Change these to
+ *   toggle between accent variants (see commented variants below).
+ * Tier 3: Tailwind component tokens in @theme above reference semantics.
+ *
+ * Three.js scenes read --brand-accent at runtime — no manual sync needed.
+ * OKLCH browser support: Chrome 111+, Firefox 113+, Safari 15.4+ (2026 safe).
+ * ─────────────────────────────────────────────────────────────────────
+ */
+:root {
+  /* ── Tier 1: Primitive palette ─────────────────────────────────── */
+
+  /* Tendholt accent — Sage/Moss Green (hue 130°) */
+  --p-accent-400: oklch(0.85 0.16 130);       /* light accent — text on dark (≥7:1 on ink-950) */
+  --p-accent-500: oklch(0.76 0.175 130);      /* mid accent */
+  --p-accent-600: oklch(0.68 0.16 130);       /* primary accent — buttons, CTAs */
+  --p-accent-700: oklch(0.58 0.165 130);      /* dark accent — text on light */
+  --p-accent-800: oklch(0.45 0.145 130);      /* deepest accent — light-mode button fill (white text ≥4.5:1) */
+
+  /* Secondary — warm olive-green complement */
+  --p-secondary-400: oklch(0.75 0.14 110);    /* secondary colour */
+
+  /* Dark backgrounds */
+  --p-ink-950:  oklch(0.060 0.008 115);      /* page bg — near-black olive */
+  --p-ink-900:  oklch(0.105 0.010 118);      /* surface — cards, panels */
+  --p-ink-800:  oklch(0.140 0.012 120);      /* elevated — dropdowns, modals */
+
+  /* Light backgrounds */
+  --p-slate-50:  oklch(0.975 0.003 130);     /* sage off-white */
+  --p-slate-100: oklch(0.963 0.005 130);     /* sage light grey */
+
+  /* Text — dark mode */
+  --p-text-50:  oklch(0.952 0.004 125);      /* sage near-white */
+  --p-text-400: oklch(0.74 0.012 120);      /* sage mid-grey */
+  --p-text-500: oklch(0.64 0.014 120);      /* sage dark-grey */
+
+  /* Text — light mode */
+  --p-text-900: oklch(0.132 0.020 115);      /* olive near-black */
+  --p-text-600: oklch(0.394 0.018 115);      /* olive dark text */
+  --p-text-300: oklch(0.688 0.012 115);      /* olive muted text */
+
+  /* ── Tier 2: Semantic brand tokens ────────────────────────────── */
+
+  --brand-accent:           var(--p-accent-600);
+  --brand-glow:             oklch(0.68 0.16 130 / 0.20);
+  --brand-accent-hover:     var(--p-accent-500);
+  --brand-accent-text:      var(--p-accent-400);  /* text-on-dark: 7.2:1 contrast */
+  --brand-accent-secondary: var(--p-secondary-400);
+
+  /* Orb glow token — kept as a semantic alias for the brand accent so
+     future glow surfaces have a single rebrandable handle. OrbBg itself
+     reads `BRAND.primary.accentRgb` from `lib/tokens.ts` (WebGL needs
+     RGB triples, not CSS variables); a developer rebrand should update both
+     this token AND the BRAND constant in tokens.ts. */
+  --brand-orb-glow:         var(--brand-accent);
+
+  /* Atmospheric brand-tint scrim used by section radial-gradient overlays
+   * (hero, cta, solutions). Promoted from inline `oklch(0.68 0.16 130 / 0.06)`
+   * literals so a developer rebrand only edits this line. Light alpha (~6%) so
+   * it reads as a glow, not a wash. */
+  --brand-glow-soft:        oklch(0.68 0.16 130 / 0.06);
+
+  /* Tooltip / panel hairline used by Recharts `contentStyle` overlays.
+   * Light alpha (~8%) on white in dark mode so the chart popover separates
+   * cleanly from --bg-surface without competing with --border. */
+  --scrim-light-08:         oklch(1 0 0 / 0.08);
+
+  /* macOS Traffic-Light browser-chrome reference colours. Used in hero
+   * mock to make the panel read as a real product screenshot. Promoted
+   * from inline hex to tokens so the brand-literal scanner stays clean. */
+  --vis-os-close:           oklch(0.72 0.18 25);    /* macOS red close (~#ff5f57) */
+  --vis-os-min:             oklch(0.85 0.15 80);    /* macOS yellow minimise (~#febc2e) */
+  --vis-os-max:             oklch(0.78 0.20 145);   /* macOS green maximise (~#28c840) */
+
+  /* Teal variant — uncomment to activate:
+  --brand-accent:           oklch(0.65 0.15 180);
+  --brand-glow:             oklch(0.65 0.15 180 / 0.20);
+  --brand-accent-hover:     oklch(0.72 0.13 180);
+  --brand-accent-secondary: oklch(0.60 0.12 160); */
+
+  /* Rose variant — uncomment to activate:
+  --brand-accent:           oklch(0.656 0.257 13.6);
+  --brand-glow:             oklch(0.656 0.257 13.6 / 0.20);
+  --brand-accent-hover:     oklch(0.718 0.224 12.2);
+  --brand-accent-secondary: oklch(0.766 0.184 46.3); */
+
+  /* ── Tier 3: Semantic BG, text, border tokens ──────────────────── */
+
+  --bg-deep:     var(--p-ink-950);
+  --bg-surface:  var(--p-ink-900);
+  --bg-elevated: var(--p-ink-800);
+  --card-shadow: none;
+  --bg-glass:    oklch(0.105 0.010 118 / 0.80);
+
+  --text-primary:   var(--p-text-50);
+  --text-secondary: var(--p-text-400);
+  --text-tertiary:  var(--p-text-500);
+
+  --border-primary:   oklch(1 0 0 / 0.12);
+  --border-strong:    oklch(1 0 0 / 0.16);
+  --border-subtle:    oklch(1 0 0 / 0.07);
+  --hover-bg:         oklch(1 0 0 / 0.06);
+  --hover-bg-strong:  oklch(1 0 0 / 0.10);
+  --overlay-bg:       oklch(0 0 0 / 0.60);
+
+  /* ── Three.js scene lighting tokens ─────────────────────────────── */
+  /* Read at runtime by Three.js components via getComputedStyle()    */
+  --three-key-light:     oklch(0.953 0.038 130);    /* sage key light */
+  --three-rim-light:     oklch(0.475 0.060 120);    /* olive rim */
+  --three-fill-light:    oklch(0.960 0.012 125);    /* neutral fill */
+  --three-fill-accent:   oklch(0.538 0.095 130);    /* sage fill */
+  --three-accent-glow:   oklch(0.420 0.140 125);    /* inner glow */
+  --three-icon-base:     oklch(0.600 0.050 125);    /* icon chrome */
+  --three-orbit-ring:    oklch(0.360 0.060 120);    /* orbit ring */
+
+  /* ── Semantic severity colours (brand-independent) ────────── */
+  --severity-success:   oklch(0.72 0.17 155);     /* green — operational */
+  --severity-warning:   oklch(0.75 0.18 85);      /* amber — degraded */
+  --severity-error:     oklch(0.63 0.24 27);      /* red — outage/error */
+  --severity-info:      oklch(0.65 0.15 250);     /* blue — maintenance/info */
+
+  /* ── Shadow / glow tokens ─────────────────────────────────────── */
+  --shadow-navbar:       oklch(0 0 0 / 0.15);
+  --shadow-card-hover:   oklch(0 0 0 / 0.30);
+  --glow-hover-inset:    oklch(0.68 0.16 130 / 0.06);
+
+  /* ── Chart color tokens ───────────────────────────────────────── */
+  /* Tendholt sage-green chart palette. */
+  --model-emerald:       oklch(0.696 0.170 162.5);
+  --model-violet:        oklch(0.660 0.180 290);     /* lighter — clears 4.5:1 vs --bg-deep */
+  --model-blue:          oklch(0.700 0.180 259.8);   /* lighter — clears 4.5:1 vs --bg-deep */
+  --model-amber:         oklch(0.752 0.164 73);
+
+  /* ── SVG grid stroke ──────────────────────────────────────────── */
+  --radar-grid:          oklch(1 0 0 / 0.06);
+
+  /* ── Motion tokens ──────────────────────────────────────────────── */
+  --duration-instant:  100ms;
+  --duration-fast:     200ms;
+  --duration-normal:   300ms;
+  --duration-slow:     500ms;
+
+  --ease-default:      cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasis:     cubic-bezier(0.4, 0, 0, 1);
+  --ease-decelerate:   cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate:   cubic-bezier(0.4, 0, 1, 1);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --warning: oklch(0.78 0.15 75);
+  --warning-foreground: oklch(0.37 0.10 75);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  /* Tendholt chart palette — sage green range */
+  --chart-1: oklch(0.809 0.105 135);
+  --chart-2: oklch(0.68 0.16 130);
+  --chart-3: oklch(0.76 0.175 130);
+  --chart-4: oklch(0.52 0.14 125);
+  --chart-5: oklch(0.44 0.12 120);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+}
+
+/* ─── Light Mode Overrides ────────────────────────────────────────── */
+html.light {
+  /*
+   * The mid-light sage --p-accent-600 (L≈0.68) used as the dark-mode button
+   * fill only reaches ~2.6:1 against near-white text-(--bg-deep) on white —
+   * fails WCAG SC 1.4.3 for the primary button. Re-point --brand-accent at the
+   * deeper --p-accent-800 tier (L≈0.48) so white text on the accent fill
+   * clears 4.5:1 (~5.9:1).
+   */
+  --brand-accent: var(--p-accent-800);
+
+  --brand-accent-text: var(--p-accent-800);
+
+  --bg-deep:     oklch(0.985 0.002 130);     /* very light sage — page bg */
+  --bg-surface:  oklch(1 0 0);               /* pure white — cards */
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --bg-elevated: oklch(0.970 0.004 130);     /* subtle sage cream — panels */
+  --bg-glass:    oklch(1 0 0 / 0.85);
+
+  --text-primary:   var(--p-text-900);
+  --text-secondary: var(--p-text-600);
+  --text-tertiary:  oklch(0.48 0.016 115);
+
+  --border-primary:   oklch(0 0 0 / 0.10);
+  --border-strong:    oklch(0 0 0 / 0.15);
+  --border-subtle:    oklch(0 0 0 / 0.06);
+  --hover-bg:         oklch(0 0 0 / 0.04);
+  --hover-bg-strong:  oklch(0 0 0 / 0.06);
+  --overlay-bg:       oklch(0 0 0 / 0.40);
+
+  /* Shadow / glow — lighter in light mode */
+  --shadow-navbar:       oklch(0 0 0 / 0.06);
+  --shadow-card-hover:   oklch(0 0 0 / 0.12);
+  --glow-hover-inset:    oklch(0.68 0.16 130 / 0.04);
+  --radar-grid:          oklch(0 0 0 / 0.08);
+
+  /* Severity tokens — darkened for AA contrast on light surfaces.
+     Dark-mode (default in :root above) uses oklch ~0.72 lightness,
+     which fails WCAG AA when used as foreground text on white. */
+  --severity-success: oklch(0.45 0.13 155);
+  --severity-warning: oklch(0.49 0.12 70);
+  --severity-error: oklch(0.50 0.22 27);
+  --severity-info: oklch(0.49 0.20 250);
+
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+}
+
+/* ─── Base Reset ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* scroll-behavior: smooth — removed; Lenis handles smooth-scroll */
+  -webkit-text-size-adjust: 100%;
+  /*
+   * WCAG 2.2 SC 2.4.11 Focus Not Obscured — keep focused form fields and
+   * hash-anchored section headings visible below the 64px sticky navbar when
+   * the browser auto-scrolls them into view on Tab or anchor click.
+   */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1, "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mono numerals: tabular + slashed-zero for ops/data/code surfaces. */
+/* font-feature-settings is REPLACED on selector match (not additive),
+   so restate the body baseline + "zero". */
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-feature-settings: "tnum" 1, "calt" 1, "ss01" 1, "rlig" 1, "zero" 1;
+}
+
+/*
+ * ─── Form autofill colour override ──────────────────────────────────
+ * Chrome / Edge / Safari paint a yellow background and dark text on autofilled
+ * inputs by default. The inset box-shadow hack is the only reliable way to
+ * override autofill bg in WebKit/Blink (autofill bypasses `background-color`).
+ * `-webkit-text-fill-color` forces text to the kit's text token. `transition:
+ * background-color 9999s` defers the browser's animated autofill swap so the
+ * box-shadow trick wins visually. Applies to <input>, <textarea>, and <select>.
+ *
+ * Firefox uses `:-moz-autofill` (legacy) and the standardised `:autofill`
+ * pseudo-class (Firefox 86+); covering both ensures parity. Firefox does not
+ * paint a yellow background so the box-shadow trick is moot there — the colour
+ * fixes are still useful as belt-and-braces.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-elevated) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill,
+input:autofill,
+textarea:autofill,
+select:autofill {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+
+/* ─── Typography Utilities ────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+}
+
+/* Mobile: use system font as primary to eliminate font-swap LCP penalty */
+@media (max-width: 767px), (pointer: coarse) {
+  .font-display {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* ─── Section grid overlay — fades at edges to avoid hard seam lines ── */
+.section-grid-overlay {
+  background-image: linear-gradient(var(--brand-accent) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--brand-accent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.06;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ─── Selection ───────────────────────────────────────────────────── */
+::selection {
+  background-color: color-mix(in srgb, var(--brand-accent) 30%, transparent);
+  color: var(--text-primary);
+}
+
+/* ─── Focus rings ─────────────────────────────────────────────────── */
+/* Two-tier focus indication, both centralised here so per-element
+   utility-class repetition stays out of the JSX:
+     1. Global `:focus-visible` — keyboard-only ring on buttons, links,
+        and custom interactive elements. Mouse users get no ring on
+        these (intentional: avoids visual noise when clicking).
+     2. Always-on `:focus` on text inputs / selects / textareas — typed
+        input needs feedback about which field is active regardless of
+        whether the user got there with mouse or keyboard.
+   Both rules use `outline: 2px solid transparent` as a bridge for
+   Windows High Contrast / `forced-colors: active`: invisible in normal
+   rendering (the visible ring is the box-shadow), but the OS replaces
+   the colour with `Highlight` in forced-colors mode where box-shadows
+   are stripped. Without this, forced-colors users would lose the focus
+   indicator entirely (WCAG 2.4.7). */
+:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--brand-accent);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  box-shadow: 0 0 0 1px var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+input:not([type="checkbox"]):not([type="radio"])[class*="border"]:focus,
+input:not([type="checkbox"]):not([type="radio"])[class*="border"]:focus-visible,
+select[class*="border"]:focus,
+select[class*="border"]:focus-visible,
+textarea[class*="border"]:focus,
+textarea[class*="border"]:focus-visible {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 1px var(--brand-accent);
+}
+
+/* aria-invalid override — when the field is in error state, the global
+   focus rules above (brand-accent border + ring) would mask the Input
+   primitive's severity-error styling. This selector wins by source order
+   (same specificity as the [class*="border"]:focus rule above; appearing
+   later in the file ensures it takes effect) and keeps the validation
+   signal visible during focus. */
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus,
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--severity-error);
+  box-shadow: 0 0 0 1px var(--severity-error);
+}
+
+/* ─── Logo ticker ─────────────────────────────────────────────────── */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── Testimonial marquee ────────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 10px)); }
+}
+@keyframes marquee-reverse {
+  0%   { transform: translateX(calc(-50% - 10px)); }
+  100% { transform: translateX(0); }
+}
+.animate-marquee {
+  animation: marquee linear infinite;
+  will-change: transform;
+}
+.animate-marquee-reverse {
+  animation: marquee-reverse linear infinite;
+  will-change: transform;
+}
+
+/* ─── Gradient text shimmer ───────────────────────────────────────── */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shiny-text-move {
+  from { background-position: 150% center; }
+  to   { background-position: -50% center; }
+}
+
+/* ─── Page noise grain (applied once on <main>) ──────────────────── */
+.noise-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* ─── Progress bar shimmer ────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { transform: translateX(-150%); }
+  100% { transform: translateX(150%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* ─── Skeleton shimmer (accent-tinted loading state) ────────────────
+   Skeleton block ships from src/components/ui/skeleton.tsx. The block
+   itself is the rounded surface; the ::before sweep is a brand-tinted
+   gradient that translates from -100% to 100% across the block. Both
+   keyframe endpoints are defined explicitly so the sweep is independent
+   of any inherited `translate` / `transform` longhand on the element.
+   Gated by prefers-reduced-motion: no-preference so reduced-motion
+   users get a static, accent-tinted placeholder — no sweep, no pulse —
+   matching the kit's global reduced-motion strategy (true alternative,
+   not blanket suppression). */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.skeleton-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--brand-accent) 18%, transparent),
+    transparent
+  );
+  /* Default to a visible centred accent tint so reduced-motion users
+     still see the brand-aware "loading" surface — not just plain
+     --bg-surface. The off-canvas translateX(-100%) start is only used
+     when the animation runs (see prefers-reduced-motion block below). */
+  transform: translateX(0%);
+}
+
+@keyframes skeleton-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block::before {
+    /* Sweep across: off-canvas left → through → off-canvas right.
+       Only set in this block so reduced-motion fallback keeps the
+       static centred tint above. */
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* ─── CTA glow pulse ──────────────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+}
+
+/* ─── Theme transition (View Transitions API) ─────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes theme-reveal {
+    0%   { clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));   filter: blur(6px); }
+    40%  { filter: blur(2px); }
+    100% { clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); filter: blur(0px); }
+  }
+}
+
+/* ─── Section divider gradient ────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--brand-accent) 15%, transparent) 20%,
+    color-mix(in srgb, var(--brand-accent) 30%, transparent) 50%,
+    color-mix(in srgb, var(--brand-accent) 15%, transparent) 80%,
+    transparent 100%
+  );
+}
+
+/* ─── Light mode noise grain ──────────────────────────────────────── */
+html.light .noise-grain::before {
+  opacity: 0.012;
+}
+
+/* ─── Light mode section divider ──────────────────────────────────── */
+html.light .section-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--brand-accent) 8%, transparent) 20%,
+    color-mix(in srgb, var(--brand-accent) 15%, transparent) 50%,
+    color-mix(in srgb, var(--brand-accent) 8%, transparent) 80%,
+    transparent 100%
+  );
+}
+
+/* ─── Light mode: white-alpha to black-alpha overrides ─────────────── */
+html.light {
+  /* Borders */
+  .border-white\/5   { border-color: oklch(0 0 0 / 0.06) }
+  .border-white\/8   { border-color: oklch(0 0 0 / 0.10) }
+  .border-white\/10  { border-color: oklch(0 0 0 / 0.12) }
+
+  .hover\:border-white\/20:hover { border-color: oklch(0 0 0 / 0.15) }
+
+  /* Backgrounds */
+  .bg-white\/5    { background-color: oklch(0 0 0 / 0.04) }
+  .bg-white\/10   { background-color: oklch(0 0 0 / 0.06) }
+  .bg-white\/\[0\.02\] { background-color: oklch(0 0 0 / 0.02) }
+
+  .hover\:bg-white\/5:hover  { background-color: oklch(0 0 0 / 0.04) }
+
+  /* Overlays */
+  .bg-black\/60   { background-color: oklch(0 0 0 / 0.35) }
+  .bg-black\/25   { background-color: oklch(0 0 0 / 0.15) }
+
+  /* Text */
+  .text-white\/20 { color: oklch(0 0 0 / 0.20) }
+
+  /* Shadows */
+  .shadow-black\/25 { --tw-shadow-color: oklch(0 0 0 / 0.08) }
+}
+
+/* ─── Native select / dropdown styling ────────────────────────────── */
+select,
+select option {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+html.light select,
+html.light select option {
+  background-color: oklch(1 0 0);
+  color: var(--p-text-900);
+}
+
+/* ─── LCP-safe CSS entrance animations ───────────────────────────── */
+/*
+ * These replace Framer Motion initial="hidden" for above-fold content.
+ * CSS animations start when CSS loads (~300ms), not when JS hydrates (~2500ms).
+ * This brings LCP from ~3.5s down to ~0.5s.
+ *
+ * Cascade rule: 2D-only entrance keyframes in this file (`slide-up`) use
+ * the Transform Level 2 `translate` / `scale` / `rotate` longhands rather
+ * than the `transform` shorthand. Tailwind v4's `scale-*` / `translate-*`
+ * utilities also write to these longhands, so if the keyframe used
+ * `transform: ...` the shorthand would clobber Tailwind's `scale-105` /
+ * `hover:translate-y-1` utilities on the same element. Longhands compose
+ * cleanly for 2D.
+ */
+@keyframes fade-in-up {
+  from { opacity: 0.01; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Transform-only variant: element stays at opacity:1 so LCP fires immediately at CSS load */
+@keyframes slide-up {
+  from { translate: 0 12px; }
+  to   { translate: 0; }
+}
+
+/* `backwards` fill-mode applies the `from` state during any `animation-delay`
+   (so staggered elements don't FOUC) but releases longhand props once the
+   animation ends — so hover / active transforms on the element work. `both`
+   would pin the final `to` state and lock the element out of subsequent
+   utility-driven transforms. */
+.animate-enter {
+  animation: slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Used for above-fold LCP elements: no opacity fade so LCP fires at CSS load time */
+.animate-enter-lcp {
+  animation: slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ─── CSS-first entry animations ─── */
+/*
+ * Use Motion / GSAP only when an animation responds to runtime state (drag,
+ * scroll position with feedback, gesture, route transition, AnimatePresence for
+ * unmount, layoutId, useSpring, useInView). For declarative entry effects, use
+ * these `.animate-*` utility classes — they ship zero JS and don't block React
+ * hydration on the critical path.
+ *
+ * These three classes are the names downstream kits use when converting
+ * `<motion.div initial={...} animate={...}>` to CSS:
+ *
+ * <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }}> →
+ * <div className="animate-fade-up">
+ *
+ * <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }}> →  <div
+ * className="animate-fade-in">
+ *
+ * <motion.div initial={{ opacity:0, scale:0.9 }} animate={{ opacity:1, scale:1
+ * }}> →  <div className="animate-scale-in">
+ *
+ * Stagger pattern: `style={{ animationDelay: \`${100 + i * 70}ms\` }}`.
+ *
+ * Sibling families above (`.animate-enter`, `.animate-hero-word`) are kept for
+ * LCP-critical above-fold content where transform-only animation is the right
+ * call.
+ */
+
+/* Keyframes use the `translate` / `scale` longhands (Transform Level 2) so
+   they align with Tailwind v4's transform utilities, which also write to the
+   longhand properties (Tailwind v4 abandoned the `transform` shorthand —
+   `hover:scale-110` compiles to `scale: 1.1`, not `transform: scale(1.1)`).
+   This matters together with the `backwards` fill-mode chosen below: keeping
+   the animation on the same property channel as the post-animation Tailwind
+   utilities would normally let the animation's persisted end-state clobber
+   `:hover` declarations (animations sit above normal author cascade), so we
+   intentionally do NOT persist the end-state. The `to` keyframes' values
+   (`translate: 0 0`, `scale: 1`) are the element's natural computed style
+   anyway — there's nothing to "preserve" after the animation completes. */
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; scale: 0.9; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* `backwards` fill-mode applies the `from` state BEFORE the animation begins
+   (covering any `animation-delay` used for staggers — no FOUC) and releases
+   the element to its natural computed styles AFTER the animation completes
+   (so downstream `:hover` / `:active` transform utilities work normally).
+   We deliberately do NOT use `both`: persisting `to` values would compete
+   with Tailwind v4 hover utilities on the same `translate` / `scale`
+   channels, and animations win over normal-cascade `:hover` rules. */
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out backwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none;
+  }
+}
+
+/* Hero video/preview frame — shadow in light, glow in dark */
+.hero-video-frame {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4) !important;
+}
+html.dark .hero-video-frame {
+  box-shadow: 0 0 60px oklch(0.68 0.16 130 / 0.25), 0 0 120px oklch(0.68 0.16 130 / 0.15) !important;
+}
+
+/* ─── Brand glow shadows (centralised for easy rebranding) ─────────── */
+/* KIT: Update rgba values to match your accent colour */
+.brand-glow-hover {
+  transition: box-shadow 0.3s;
+}
+.brand-glow-hover:hover {
+  box-shadow: 0 0 25px rgba(94, 158, 100, 0.15);
+}
+html.dark .brand-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(94, 158, 100, 0.2);
+}
+
+/* KIT: Update rgba values to match your accent colour */
+.brand-glow-card {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(94, 158, 100, 0.15);
+}
+html.dark .brand-glow-card {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(94, 158, 100, 0.25), 0 0 120px rgba(94, 158, 100, 0.1);
+}
+
+/* KIT: Update rgba values to match your accent colour */
+.brand-glow-border {
+  border-color: var(--border-primary);
+}
+html.dark .brand-glow-border {
+  border-color: rgba(94, 158, 100, 0.2);
+}
+
+/* Accent words in hero headline — renders server-side, no JS dependency */
+.hero-accent {
+  color: var(--brand-accent);
+}
+
+.animate-delay-100  { animation-delay: 0.1s;  }
+.animate-delay-200  { animation-delay: 0.2s;  }
+.animate-delay-300  { animation-delay: 0.3s;  }
+.animate-delay-400  { animation-delay: 0.4s;  }
+.animate-delay-500  { animation-delay: 0.5s;  }
+.animate-delay-600  { animation-delay: 0.6s;  }
+.animate-delay-750  { animation-delay: 0.75s; }
+
+/* CSS cursor blink — avoids JS setInterval re-renders that can affect LCP timing */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Thinking dots pulse — 1.2s cycle, staggered 400ms per dot */
+@keyframes thinking-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50%      { transform: scale(1.4); opacity: 1; }
+}
+.animate-thinking-pulse {
+  animation: thinking-pulse 1.2s ease-in-out infinite;
+}
+
+/* ─── Reduced-motion override ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Mobile static mode ──────────────────────────────────────────── */
+/* All animations disabled on mobile for performance + UX.            */
+/* GSAP/Lenis/Three.js are gated in JS; this CSS layer catches        */
+/* anything JS misses (CSS animations, transitions, scroll-behavior). */
+@media (max-width: 767px) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  /* Keep orbs visible (static, no drift) — CSS animation-duration:0.01ms above freezes them */
+  /* Keep transitions for interactive feedback (hover, focus, menu) */
+}
+
+/* ─── Below-fold section performance ─────────────────────────────── */
+/*
+ * content-visibility: auto skips render work for off-screen sections
+ * until they near the viewport. Measurably improves LCP on long pages.
+ * Apply .page-section to every section element below the hero.
+ */
+.page-section {
+  /* content-visibility: auto removed — causes scroll jumps in Firefox
+     when actual section height differs from contain-intrinsic-size estimate.
+     Lenis smooth scroll + lazy images already handle perf. */
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --warning: oklch(0.82 0.17 75);
+  --warning-foreground: oklch(0.93 0.08 75);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  /* Tendholt chart palette — sage green range */
+  --chart-1: oklch(0.809 0.105 135);
+  --chart-2: oklch(0.68 0.16 130);
+  --chart-3: oklch(0.76 0.175 130);
+  --chart-4: oklch(0.52 0.14 125);
+  --chart-5: oklch(0.44 0.12 120);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.52 0.14 125);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Text and icons on top of --brand-accent fills */
+:root { --on-accent: oklch(0.16 0.03 130); }
+html.light { --on-accent: oklch(0.99 0.004 130); }
+
+/* Tier, role and source badges */
+:root {
+  --badge-gold: oklch(0.82 0.15 85);
+  --badge-silver: oklch(0.85 0.005 260);
+  --badge-bronze: oklch(0.76 0.12 55);
+  --badge-blue: oklch(0.76 0.12 255);
+}
+html.light {
+  --badge-gold: oklch(0.46 0.10 75);
+  --badge-silver: oklch(0.42 0.01 260);
+  --badge-bronze: oklch(0.45 0.11 50);
+  --badge-blue: oklch(0.45 0.16 255);
+}
+
+:root { --tint: oklch(1 0 0); }
+html.light { --tint: oklch(0.2 0.02 60); }

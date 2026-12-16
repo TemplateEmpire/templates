@@ -320,20 +320,21 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }, [sidebarOpen]);
 
   // Dynamic title based on route structure
-  const title = pathname === "/dashboard" ? "Dashboard"
-    : pathname === "/dashboard/analytics" ? "Deep Analytics"
-    : pathname === "/dashboard/campaigns" ? "Campaigns & Flows"
-    : pathname === "/dashboard/email-builder" ? "Email Builder"
-    : pathname === "/dashboard/automations" ? "Automation Workflows"
-    : pathname === "/dashboard/audiences" ? "Audience Intelligence"
-    : pathname === "/dashboard/ab-testing" ? "A/B Testing"
-    : pathname === "/dashboard/seo" ? "SEO Intelligence"
-    : pathname === "/dashboard/social-media" ? "Social Media"
-    : pathname === "/dashboard/content-calendar" ? "Content Calendar"
-    : pathname === "/dashboard/reports" ? "Reports & Exports"
-    : pathname === "/dashboard/deliverability" ? "Deliverability"
-    : pathname === "/dashboard/integrations" ? "Integrations"
-    : pathname === "/dashboard/settings" ? "Settings"
+  const route = pathname.replace(/\/$/, "");
+  const title = route === "/dashboard" ? "Dashboard"
+    : route === "/dashboard/analytics" ? "Deep Analytics"
+    : route === "/dashboard/campaigns" ? "Campaigns & Flows"
+    : route === "/dashboard/email-builder" ? "Email Builder"
+    : route === "/dashboard/automations" ? "Automation Workflows"
+    : route === "/dashboard/audiences" ? "Audience Intelligence"
+    : route === "/dashboard/ab-testing" ? "A/B Testing"
+    : route === "/dashboard/seo" ? "SEO Intelligence"
+    : route === "/dashboard/social-media" ? "Social Media"
+    : route === "/dashboard/content-calendar" ? "Content Calendar"
+    : route === "/dashboard/reports" ? "Reports & Exports"
+    : route === "/dashboard/deliverability" ? "Deliverability"
+    : route === "/dashboard/integrations" ? "Integrations"
+    : route === "/dashboard/settings" ? "Settings"
     : "Dashboard";
 
   return (

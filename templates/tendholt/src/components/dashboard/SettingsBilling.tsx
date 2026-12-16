@@ -1,0 +1,65 @@
+"use client";
+
+import { INVOICES } from "./settings-data";
+
+export function SettingsBilling() {
+  return (
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-tint/5 bg-(--bg-surface) shadow-[var(--card-shadow)] p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-semibold text-(--text-primary)">Current Plan</h2>
+          <span className="rounded-full bg-(--brand-accent)/10 px-3 py-1 text-xs font-medium text-(--brand-accent-text)">Pro</span>
+        </div>
+        <p className="mb-1 text-3xl font-bold text-(--text-primary)">£29<span className="text-base font-normal text-(--text-tertiary)">/mo</span></p>
+        <p className="mb-4 text-sm text-(--text-tertiary)">Unlimited bookings &middot; 200 text reminders a month &middot; Priority support</p>
+        <div className="mb-4">
+          <div className="mb-1 flex justify-between text-xs text-(--text-tertiary)">
+            <span>150 / 200 text reminders</span>
+            <span>75%</span>
+          </div>
+          <div className="h-2 rounded-full bg-tint/5">
+            <div className="h-full w-3/4 rounded-full bg-(--brand-accent)" />
+          </div>
+          <p className="mt-1 text-xs text-(--text-tertiary)">Resets 1 June 2026 &middot; 50 remaining</p>
+        </div>
+        <div className="flex gap-3">
+          <button type="button" className="rounded-xl bg-(--brand-accent) px-4 py-2 text-sm font-medium text-(--on-accent) transition-colors hover:bg-(--brand-accent-hover)">
+            Upgrade to Enterprise
+          </button>
+          <button type="button" className="rounded-xl border border-tint/10 px-4 py-2 text-sm text-(--text-secondary) transition-colors hover:border-tint/20">
+            Manage Billing
+          </button>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-tint/5 bg-(--bg-surface) shadow-[var(--card-shadow)] p-6">
+        <h2 className="mb-4 font-semibold text-(--text-primary)">Payment Method</h2>
+        <div className="flex items-center gap-3 rounded-xl border border-tint/5 bg-(--bg-elevated) p-3">
+          <div className="flex h-9 w-14 items-center justify-center rounded-lg bg-tint/5 text-xs font-bold text-(--text-secondary)">
+            VISA
+          </div>
+          <div className="flex-1">
+            <p className="text-sm text-(--text-primary)">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</p>
+            <p className="text-xs text-(--text-tertiary)">Expires 12/26</p>
+          </div>
+          <button type="button" className="inline-flex min-h-6 items-center rounded px-2 py-1 text-xs text-(--brand-accent-text) hover:underline">Change</button>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-tint/5 bg-(--bg-surface) shadow-[var(--card-shadow)] p-6">
+        <h2 className="mb-4 font-semibold text-(--text-primary)">Invoice History</h2>
+        <div className="space-y-2">
+          {INVOICES.map((inv) => (
+            <div key={inv.date} className="flex items-center gap-3 rounded-xl border border-tint/5 bg-(--bg-elevated) px-4 py-3">
+              <span className="text-sm text-(--text-primary)">{inv.date}</span>
+              <span className="ml-auto font-mono text-sm text-(--text-secondary)">{inv.amount}</span>
+              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                inv.status === "Paid" ? "bg-[var(--severity-success)]/10 text-[var(--severity-success)]" : "bg-[var(--severity-warning)]/10 text-[var(--severity-warning)]"
+              }`}>
+                {inv.status}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
