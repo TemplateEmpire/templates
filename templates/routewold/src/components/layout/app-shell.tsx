@@ -30,14 +30,17 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
-  const [collapsed, setCollapsed] = useState(() => {
-    if (typeof window === "undefined") return false;
+  const [collapsed, setCollapsed] = useState(false);
+
+  // Read the saved state after hydration so the first render matches the server.
+  useEffect(() => {
     try {
-      return localStorage.getItem(SIDEBAR_KEY) === "true";
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCollapsed(localStorage.getItem(SIDEBAR_KEY) === "true");
     } catch {
-      return false;
+      /* storage denied: keep the sidebar open */
     }
-  });
+  }, []);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileNavRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();

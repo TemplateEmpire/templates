@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Menu, X, GraduationCap } from "lucide-react";
 import { NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";

@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
  *
  * Single-open-at-a-time accordion. Height animates via motion.div layoutId;
  * keyboard-accessible via <button aria-expanded>. Reduced-motion users get
- * instant show/hide — motion/react's useReducedMotion already zeroes the
+ * instant show/hide — useReducedMotion already zeroes the
  * AnimatePresence duration.
  */
 

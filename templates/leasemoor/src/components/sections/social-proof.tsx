@@ -43,7 +43,7 @@ const TESTIMONIALS = [
     initials: "MR",
     role: "Senior Agent, Beacon HQ Properties",
     rating: 5,
-    avatarColor: "var(--status-pending)",
+    avatarColor: "var(--status-pending-text)",
   },
 ];
 

@@ -27,12 +27,17 @@ export default function DashboardShell({
   actions,
 }: DashboardShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem(SIDEBAR_KEY) === "true";
+  const [collapsed, setCollapsed] = useState(false);
+
+  // Read the saved state after hydration so the first render matches the server.
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCollapsed(localStorage.getItem(SIDEBAR_KEY) === "true");
+    } catch {
+      /* storage denied: keep the sidebar open */
     }
-    return false;
-  });
+  }, []);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
