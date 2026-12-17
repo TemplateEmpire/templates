@@ -1,7 +1,7 @@
 # Installation
 
-This template ships as source code. Extract the ZIP, copy the env file, install
-dependencies, migrate the database, seed demo CRM data, and run the dev server.
+Copy the env file, install dependencies, migrate the database, seed the sample
+CRM data, and run the dev server.
 
 ## Prerequisites
 
@@ -109,4 +109,4 @@ Ensure `OAUTH_STATE_SECRET` is present in `.env` and restart the dev server.
 - `CUSTOMIZATION.md` - theme, brand name, colours, fonts, demo content, legal pages
 - `DEPLOYMENT.md` - production hosting, Docker, health checks, OAuth setup
 - `COMPLIANCE.md` - what the template covers and what you need to do
-- `LICENCE.md` - commercial licence terms
+- `LICENSE` - MIT licence

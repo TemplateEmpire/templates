@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# licence.json SHIPS with the template containing the placeholder key
+# `TE-XXXX-XXXX-XXXX`. Buyers replace it post-purchase with their real key.
+# The placeholder makes `pnpm dev` / `pnpm build` succeed out of the box
+# (validate-licence.mjs emits a warning and exits 0 on the placeholder).
+
+# Editors, OS and logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.pem
+.vercel/
+
+# Local data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# dev tooling (should not be in distribution)
+.claude/
+.serena/
+.docs/
+.remember/
+.te-review/
+
+# archives
+*.zip
+
+# Windows reserved device names
+nul
+
+# uploads (Phase 3.6 — local-driver target dir; ./uploads is per-deployment data)
+/uploads
+/public/avatars
+
+# DSAR manual exports
+/dsar-exports
+
+.env.production
