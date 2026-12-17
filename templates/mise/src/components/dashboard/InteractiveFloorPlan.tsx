@@ -264,7 +264,7 @@ export function InteractiveFloorPlan() {
 
           {/* ── Floor plan grid ─────────────────────────────────── */}
           <div
-            className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+            className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-3"
             role="group"
             aria-label="Floor plan tables"
           >
