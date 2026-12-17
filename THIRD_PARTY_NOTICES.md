@@ -38,7 +38,8 @@ Apache-2.0. One to know about:
 - Product videos and screenshots in Aria, PulseCare, ShieldOps and TerraLedger are
   recordings of the templates themselves.
 - The heartbeat videos in PulseCare (`heartbeat_pulse_*`) were generated with AI.
-- The building and room drawings in Leasemoor are original and covered by the MIT licence.
+- The building and room drawings in Leasemoor and the garment drawings in Noir are
+  original and covered by the MIT licence.
 - The bank card video in SpendArc (`card_hero.webm`) was generated with AI.
 
 All people, companies, quotes and figures in the templates are invented.
