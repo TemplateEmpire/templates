@@ -6,7 +6,7 @@ import { rateLimitResponse, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 
 export async function POST(request: NextRequest) {
   try {
-    const limited = await rateLimitResponse(request, RATE_LIMITS.auth, 'auth:refresh');
+    const limited = await rateLimitResponse(request, RATE_LIMITS.sessionRefresh, 'auth:refresh');
     if (limited) return limited;
 
     // Read refresh token exclusively from httpOnly cookie — never from the request body.

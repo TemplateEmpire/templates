@@ -1,0 +1,563 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+button, [role="button"], a, select, summary, [type="button"], [type="submit"], [type="reset"] {
+  cursor: pointer;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-display-family);
+  --color-terminal: var(--terminal);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --color-terminal-muted: var(--terminal-muted);
+  --color-terminal-prompt: var(--terminal-prompt);
+  --color-terminal-dot-muted: var(--terminal-dot-muted);
+  --color-terminal-dot-success: var(--terminal-dot-success);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-oauth-google: var(--oauth-google);
+  --color-oauth-google-foreground: var(--oauth-google-foreground);
+  --color-oauth-github: var(--oauth-github);
+  --color-oauth-github-foreground: var(--oauth-github-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Velora storefront semantic tokens */
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-vermillion: var(--primary);
+  --color-vermillion-hover: var(--primary-hover);
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-surface: var(--ew-surface);
+  --color-surface-dark: var(--surface-dark);
+  /* --color-accent: var(--accent) already mapped above (shadcn line 33). */
+}
+
+/* ─── Editorial Warmth — Light Mode ─────────────────────── */
+:root {
+  /* ── Editorial Warmth base tokens (OKLCH) ── */
+  --paper: #fff8f3;
+  --paper-alt: #f4edf8;
+  --ink: #24142e;
+  --ink-soft: #4a3855;
+  --muted-text: #75667d;
+  --rule: #e5d8eb;
+  --primary-hover: #6d28d9;
+  --vermillion: var(--primary);
+  --vermillion-hover: var(--primary-hover);
+  --forest: #0f766e;
+  --forest-light: #14b8a6;
+  --ew-surface: #ffffff;
+  --surface-dark: #17111f;
+
+  /* ── Theme brand accent — fallback; overridden by [data-preset] in globals.css ── */
+  --accent: oklch(0.68 0.18 285);
+
+  /* ── Display font family — overridden per preset; see globals.css ── */
+  --font-display-family: var(--font-brand), var(--font-sans); /* Velora default */
+
+  /* ── shadcn semantic bridge → Editorial Warmth ── */
+  --radius: 0.5rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--ew-surface);
+  --card-foreground: var(--ink);
+  --popover: var(--ew-surface);
+  --popover-foreground: var(--ink);
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --secondary: var(--forest);
+  --secondary-foreground: #ffffff;
+  --muted: var(--paper-alt);
+  --muted-foreground: var(--muted-text);
+  /* --accent: brand token set above — bg-accent = theme highlight, not UI hover surface.
+     UI hover surfaces use bg-muted; reserve bg-accent for intentional brand callouts
+     (hero pill, focus rings). */
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --warning: oklch(0.66 0.15 70);
+  --warning-foreground: oklch(0.24 0.08 55);
+  --oauth-google: oklch(0.52 0.18 30);
+  --oauth-google-foreground: oklch(1.00 0.00 0);
+  --oauth-github: oklch(0.18 0.01 60);
+  --oauth-github-foreground: oklch(1.00 0.00 0);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--forest);
+  --chart-3: var(--accent);
+  --chart-4: #b45309;
+  --chart-5: var(--ink-soft);
+  --sidebar: var(--surface-dark);
+  --sidebar-foreground: #fff8f3;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: color-mix(in oklch, #fff8f3 10%, transparent);
+  --sidebar-accent-foreground: #fff8f3;
+  --sidebar-border: #33263f;
+  --sidebar-ring: var(--primary);
+  --brand-glow: color-mix(in oklch, var(--primary) 30%, transparent);
+  --terminal: var(--sidebar);
+  --terminal-foreground: var(--sidebar-foreground);
+  --terminal-muted: var(--muted-foreground);
+  --terminal-prompt: var(--secondary);
+  --terminal-dot-muted: color-mix(in oklch, var(--muted-foreground) 40%, transparent);
+  --terminal-dot-success: color-mix(in oklch, var(--secondary) 70%, transparent);
+  --button-glow: color-mix(in oklch, var(--primary) 30%, transparent);
+  --button-glow-hover: color-mix(in oklch, var(--primary) 42%, transparent);
+  --velora-hero-glow:
+    radial-gradient(circle at 80% 12%, color-mix(in oklch, var(--accent) 28%, transparent), transparent 34%),
+    radial-gradient(circle at 12% 20%, color-mix(in oklch, var(--secondary) 18%, transparent), transparent 30%);
+  --velora-product-sheen:
+    linear-gradient(135deg, color-mix(in oklch, var(--primary) 22%, transparent), transparent 42%),
+    radial-gradient(circle at 72% 20%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 34%);
+  --commerce-paper: var(--paper);
+  --commerce-swatch-plum: color-mix(in oklch, var(--primary) 72%, var(--paper));
+  --commerce-swatch-blush: color-mix(in oklch, var(--accent) 32%, var(--paper));
+  --commerce-swatch-clay: color-mix(in oklch, #b45309 56%, var(--paper));
+  --commerce-swatch-cream: var(--paper);
+  --commerce-swatch-sage: color-mix(in oklch, var(--secondary) 45%, var(--paper));
+  --commerce-swatch-amber: color-mix(in oklch, #f59e0b 48%, var(--paper));
+  --commerce-swatch-indigo: color-mix(in oklch, #4f46e5 60%, var(--paper));
+  --commerce-swatch-charcoal: color-mix(in oklch, var(--foreground) 70%, var(--paper));
+}
+
+/* ─── Editorial Warmth — Dark Mode ──────────────────────── */
+[data-theme="dark"] {
+  --paper: #120d19;
+  --paper-alt: #1d1426;
+  --ink: #fff7ed;
+  --ink-soft: #e9d5ff;
+  --muted-text: #b7a8c5;
+  --rule: #3a2948;
+  --primary-hover: #d8b4fe;
+  --vermillion: var(--primary);
+  --vermillion-hover: var(--primary-hover);
+  --forest: #34d399;
+  --forest-light: #6ee7b7;
+  --ew-surface: #1a1223;
+  --surface-dark: #09060d;
+  --accent: #f0abfc;
+  /* --accent: not overridden here — [data-preset] sets it for both modes */
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--ew-surface);
+  --card-foreground: var(--ink);
+  --popover: var(--ew-surface);
+  --popover-foreground: var(--ink);
+  --primary: #c084fc;
+  --primary-foreground: #170922;
+  --secondary: var(--forest);
+  --secondary-foreground: #08130f;
+  --muted: var(--paper-alt);
+  --muted-foreground: var(--muted-text);
+  /* --accent: brand token — controlled by globals.css; see :root above */
+  --accent-foreground: #170922;
+  --destructive: #f87171;
+  --warning: oklch(0.74 0.16 72);
+  --warning-foreground: oklch(0.10 0.01 60);
+  --oauth-google: oklch(0.58 0.20 30);
+  --oauth-google-foreground: oklch(1.00 0.00 0);
+  --oauth-github: oklch(0.86 0.01 60);
+  --oauth-github-foreground: oklch(0.10 0.01 60);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--forest-light);
+  --chart-3: var(--accent);
+  --chart-4: #fbbf24;
+  --chart-5: var(--ink-soft);
+  --sidebar: var(--surface-dark);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #170922;
+  --sidebar-accent: color-mix(in oklch, #fff7ed 7%, transparent);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--primary);
+  --brand-glow: color-mix(in oklch, var(--primary) 25%, transparent);
+  --terminal: var(--sidebar);
+  --terminal-foreground: var(--sidebar-foreground);
+  --terminal-muted: var(--muted-foreground);
+  --terminal-prompt: var(--secondary);
+  --terminal-dot-muted: color-mix(in oklch, var(--muted-foreground) 40%, transparent);
+  --terminal-dot-success: color-mix(in oklch, var(--secondary) 70%, transparent);
+  --button-glow: color-mix(in oklch, var(--primary) 30%, transparent);
+  --button-glow-hover: color-mix(in oklch, var(--primary) 42%, transparent);
+  --velora-hero-glow:
+    radial-gradient(circle at 80% 12%, color-mix(in oklch, var(--accent) 26%, transparent), transparent 34%),
+    radial-gradient(circle at 12% 20%, color-mix(in oklch, var(--secondary) 18%, transparent), transparent 30%);
+  --velora-product-sheen:
+    linear-gradient(135deg, color-mix(in oklch, var(--primary) 24%, transparent), transparent 42%),
+    radial-gradient(circle at 72% 20%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 34%);
+  --commerce-paper: var(--paper);
+  --commerce-swatch-plum: color-mix(in oklch, var(--primary) 62%, var(--paper));
+  --commerce-swatch-blush: color-mix(in oklch, var(--accent) 28%, var(--paper));
+  --commerce-swatch-clay: color-mix(in oklch, #f59e0b 36%, var(--paper));
+  --commerce-swatch-cream: color-mix(in oklch, var(--foreground) 12%, var(--paper));
+  --commerce-swatch-sage: color-mix(in oklch, var(--secondary) 34%, var(--paper));
+  --commerce-swatch-amber: color-mix(in oklch, #fbbf24 35%, var(--paper));
+  --commerce-swatch-indigo: color-mix(in oklch, #818cf8 44%, var(--paper));
+  --commerce-swatch-charcoal: color-mix(in oklch, var(--foreground) 24%, var(--paper));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+ *  VISUAL POLISH — Dashboard Enhancement Layer
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  CUSTOMISATION GUIDE
+ *  ─────────────────────────────────────────────────────────────────
+ *  Brand colours:   Change --primary, --primary-foreground in :root
+ *                   and [data-theme="dark"] blocks above. Everything cascades.
+ *  Theme accent:    Override --accent in src/app/globals.css — 2-token swap.
+ *  Dark mode:       All dark tokens are in the [data-theme="dark"] { } block.
+ *  Motion:          Adjust --duration-* tokens below for faster/slower UI.
+ *  Scrollbar:       Modify ::-webkit-scrollbar section for width/colours.
+ *  ─────────────────────────────────────────────────────────────────
+ */
+
+/* ─── Fluid Type Scale ──────────────────────────────────────────────── */
+:root {
+  --text-step-0: clamp(1rem, 0.913rem + 0.435vi, 1.2rem);
+  --text-step-1: clamp(1.125rem, 1rem + 0.625vi, 1.44rem);
+  --text-step-2: clamp(1.266rem, 1.093rem + 0.862vi, 1.728rem);
+  --text-step-3: clamp(1.424rem, 1.188rem + 1.178vi, 2.074rem);
+  --text-step-4: clamp(1.602rem, 1.282rem + 1.598vi, 2.488rem);
+  --text-step-5: clamp(1.802rem, 1.370rem + 2.160vi, 2.986rem);
+}
+
+/* ─── Smooth Scrolling ────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Motion Tokens ───────────────────────────────────────────────── */
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.4, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ─── Font Smoothing ──────────────────────────────────────────────── */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* ─── Branded Selection ───────────────────────────────────────────── */
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--foreground);
+}
+
+@layer base {
+  /* Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible,
+    :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+      outline-color: Highlight;
+      box-shadow: none;
+    }
+  }
+}
+
+/* View-Transition Theme Toggle (circular reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 0.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+    to {
+      clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+  }
+}
+
+/* ─── Reduced Motion — Accessibility ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Marquee / Logo Ticker ───────────────────────────────────────── */
+.marquee-container {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── CSS Animations (replaces Framer Motion) ────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.5s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Scroll-triggered animations via Intersection Observer */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@layer components {
+  /* Legal/document typography fallback.
+     The templates intentionally avoid @tailwindcss/typography as a dependency,
+     but the legal pages use prose-style classes. Keep the readable document
+     rhythm here so headings, paragraphs, and numbered sections do not collapse
+     into a compact text block. */
+  .prose {
+    max-width: 70ch;
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose.max-w-none {
+    max-width: none;
+  }
+
+  .prose > :where(:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :where(h2) {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 5rem;
+    font-family: var(--font-display-family);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--foreground);
+  }
+
+  .prose :where(h3) {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-display-family);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--foreground);
+  }
+
+  .prose :where(p) {
+    margin-top: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .prose :where(ul, ol) {
+    margin-top: 0.9rem;
+    margin-bottom: 0;
+    padding-left: 1.35rem;
+  }
+
+  .prose :where(ul) {
+    list-style: disc;
+  }
+
+  .prose :where(ol) {
+    list-style: decimal;
+  }
+
+  .prose :where(li) {
+    padding-left: 0.15rem;
+  }
+
+  .prose :where(li + li) {
+    margin-top: 0.45rem;
+  }
+
+  .prose :where(li::marker) {
+    color: var(--muted-foreground);
+  }
+
+  .prose :where(a) {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .prose :where(a:hover) {
+    color: var(--foreground);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .prose :where(strong) {
+    color: var(--foreground);
+    font-weight: 700;
+  }
+
+  .prose :where(code) {
+    border-radius: 0.35rem;
+    background: var(--muted);
+    padding: 0.12rem 0.35rem;
+    color: var(--foreground);
+    font-family: var(--font-mono-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-size: 0.9em;
+  }
+}
