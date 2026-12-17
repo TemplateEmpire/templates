@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Tests
+/coverage/
+/test-results/
+/playwright-report/
+
+# Editors, OS and logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.pem
+.vercel/
+
+# Local data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/uploads/
+/public/avatars/
+/dsar-exports/

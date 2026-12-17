@@ -1,0 +1,553 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+button, [role="button"], a, select, summary, [type="button"], [type="submit"], [type="reset"] {
+  cursor: pointer;
+}
+
+/* Template visual customisation
+ * Promptfen
+ * Edit these values to reskin the landing and app chrome from this file.
+ */
+:root[data-preset="promptfen"] {
+  --accent: oklch(0.53 0.19 280);
+  --font-display-family: var(--font-brand), var(--font-sans);
+}
+
+[data-theme="dark"][data-preset="promptfen"] {
+  --accent: oklch(0.72 0.14 280);
+}
+
+@theme inline {
+  /* Text uses its own shades, so bright brand colours stay readable. */
+  --text-color-primary: var(--primary-text);
+  --text-color-accent: var(--primary-text);
+  --text-color-warning: var(--warning-text);
+  --text-color-destructive: var(--destructive-text);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Local-first font stacks: named families are preferences, not bundled files. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-display-family);
+  --color-terminal: var(--terminal);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --color-terminal-muted: var(--terminal-muted);
+  --color-terminal-prompt: var(--terminal-prompt);
+  --color-terminal-dot-muted: var(--terminal-dot-muted);
+  --color-terminal-dot-success: var(--terminal-dot-success);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-oauth-google: var(--oauth-google);
+  --color-oauth-google-foreground: var(--oauth-google-foreground);
+  --color-oauth-github: var(--oauth-github);
+  --color-oauth-github-foreground: var(--oauth-github-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Editorial Warmth semantic tokens */
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-vermillion: var(--vermillion);
+  --color-vermillion-hover: var(--vermillion-hover);
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-surface: var(--ew-surface);
+  --color-surface-dark: var(--surface-dark);
+  /* --color-accent: var(--accent) already mapped above (shadcn line 33);
+     --accent is now the theme brand token set by src/app/globals.css */
+}
+
+/* ─── Editorial Warmth — Light Mode ─────────────────────── */
+:root {
+  /* ── Editorial Warmth base tokens (OKLCH) ── */
+  --paper:            oklch(0.955 0.020 285);
+  --paper-alt:        oklch(0.925 0.030 285);
+  --ink:              oklch(0.155 0.030 280);
+  --ink-soft:         oklch(0.30 0.035 280);
+  --muted-text:       oklch(0.48 0.045 280);
+  --rule:             oklch(0.82 0.035 285);
+  --vermillion:       oklch(0.52 0.18 30);
+  --vermillion-hover: oklch(0.46 0.16 28);
+  --forest:           oklch(0.42 0.08 165);
+  --forest-light:     oklch(0.50 0.10 165);
+  --ew-surface:       oklch(0.985 0.014 285);
+  --surface-dark:     oklch(0.095 0.040 280);
+
+  /* ── Theme brand accent — fallback; overridden by [data-preset] in src/app/globals.css ── */
+  --accent: oklch(0.53 0.19 280); /* Promptfen indigo */
+
+  /* Local-first catalogue preference; see the [data-preset] override above. */
+  --font-display-family: var(--font-brand), var(--font-sans);
+
+  /* ── shadcn semantic bridge → Editorial Warmth ── */
+  --radius: 0.5rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--ew-surface);
+  --card-foreground: var(--ink);
+  --popover: var(--ew-surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: oklch(1.00 0.00 0);
+  /* The brand colour when it is used for text, dark enough to read on the page. */
+  --primary-text: oklch(0.49 0.19 280);
+  --secondary: oklch(0.42 0.08 165);
+  --secondary-foreground: oklch(1.00 0.00 0);
+  --muted: var(--paper-alt);
+  --muted-foreground: var(--muted-text);
+  /* --accent: brand token set above — bg-accent = theme highlight, not UI hover surface.
+     UI hover surfaces use bg-muted; reserve bg-accent for intentional brand callouts
+     (hero pill, focus rings). */
+  --accent-foreground: oklch(1.00 0.00 0);
+  --destructive: oklch(0.52 0.18 30);
+  --warning: oklch(0.66 0.15 70);
+  --warning-foreground: oklch(0.24 0.08 55);
+  --warning-text: oklch(0.47 0.11 60);
+  --destructive-text: var(--destructive);
+  --oauth-google: oklch(0.52 0.18 30);
+  --oauth-google-foreground: oklch(1.00 0.00 0);
+  --oauth-github: oklch(0.18 0.01 60);
+  --oauth-github-foreground: oklch(1.00 0.00 0);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--accent);
+  --chart-1: var(--accent);
+  --chart-2: oklch(0.42 0.08 165);
+  --chart-3: oklch(0.28 0.01 55);
+  --chart-4: oklch(0.64 0.03 70);
+  --chart-5: oklch(0.84 0.02 75);
+  --sidebar: oklch(0.135 0.045 280);
+  --sidebar-foreground: oklch(0.955 0.020 285);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: oklch(0.09 0.01 60);
+  --sidebar-accent: oklch(1.00 0.00 0 / 0.10);
+  --sidebar-accent-foreground: oklch(0.95 0.02 80);
+  --sidebar-border: oklch(0.24 0.045 280);
+  --sidebar-ring: oklch(0.52 0.18 30);
+  --brand-glow: color-mix(in oklch, var(--primary) 30%, transparent);
+  --terminal: var(--sidebar);
+  --terminal-foreground: var(--sidebar-foreground);
+  --terminal-muted: var(--muted-foreground);
+  --terminal-prompt: var(--secondary);
+  --terminal-dot-muted: color-mix(in oklch, var(--muted-foreground) 40%, transparent);
+  --terminal-dot-success: color-mix(in oklch, var(--secondary) 70%, transparent);
+}
+
+/* ─── Editorial Warmth — Dark Mode ──────────────────────── */
+[data-theme="dark"] {
+  --paper:            oklch(0.075 0.040 280);
+  --paper-alt:        oklch(0.110 0.042 280);
+  --ink:              oklch(0.955 0.020 285);
+  --ink-soft:         oklch(0.78 0.035 285);
+  --muted-text:       oklch(0.68 0.040 280);
+  --rule:             oklch(0.22 0.040 280);
+  --vermillion:       oklch(0.58 0.20 30);
+  --vermillion-hover: oklch(0.52 0.18 30);
+  --forest:           oklch(0.62 0.14 160);
+  --forest-light:     oklch(0.70 0.16 158);
+  --ew-surface:       oklch(0.115 0.040 280);
+  --surface-dark:     oklch(0.060 0.038 280);
+  /* --accent: not overridden here — [data-preset] sets it for both modes */
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--ew-surface);
+  --card-foreground: var(--ink);
+  --popover: var(--ew-surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: oklch(0.09 0.01 60);
+  --primary-text: var(--primary);
+  --secondary: oklch(0.62 0.14 160);
+  --secondary-foreground: oklch(0.09 0.01 60);
+  --muted: var(--paper-alt);
+  --muted-foreground: var(--muted-text);
+  /* --accent: brand token — controlled by src/app/globals.css; see :root above */
+  --accent-foreground: oklch(0.09 0.01 60);
+  --destructive: oklch(0.58 0.20 30);
+  --warning: oklch(0.74 0.16 72);
+  --warning-foreground: oklch(0.10 0.01 60);
+  --warning-text: var(--warning);
+  --destructive-text: oklch(0.70 0.17 28);
+  --oauth-google: oklch(0.58 0.20 30);
+  --oauth-google-foreground: oklch(1.00 0.00 0);
+  --oauth-github: oklch(0.86 0.01 60);
+  --oauth-github-foreground: oklch(0.10 0.01 60);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--accent);
+  --chart-1: var(--accent);
+  --chart-2: oklch(0.62 0.14 160);
+  --chart-3: oklch(0.78 0.02 70);
+  --chart-4: oklch(0.46 0.02 65);
+  --chart-5: oklch(0.19 0.01 55);
+  --sidebar: var(--surface-dark);
+  --sidebar-foreground: oklch(0.95 0.02 80);
+  --sidebar-primary: oklch(0.70 0.12 200);
+  --sidebar-primary-foreground: oklch(0.09 0.01 60);
+  --sidebar-accent: oklch(1.00 0.00 0 / 0.05);
+  --sidebar-accent-foreground: oklch(0.95 0.02 80);
+  --sidebar-border: var(--paper-alt);
+  --sidebar-ring: oklch(0.58 0.20 30);
+  --brand-glow: color-mix(in oklch, var(--primary) 25%, transparent);
+  --terminal: var(--sidebar);
+  --terminal-foreground: var(--sidebar-foreground);
+  --terminal-muted: var(--muted-foreground);
+  --terminal-prompt: var(--secondary);
+  --terminal-dot-muted: color-mix(in oklch, var(--muted-foreground) 40%, transparent);
+  --terminal-dot-success: color-mix(in oklch, var(--secondary) 70%, transparent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+ *  VISUAL POLISH — Dashboard Enhancement Layer
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  CUSTOMISATION GUIDE
+ *  ─────────────────────────────────────────────────────────────────
+ *  Brand colours:   Change --primary, --primary-foreground in :root
+ *                   and [data-theme="dark"] blocks above. Everything cascades.
+ *  Theme accent:    Override --accent in src/app/globals.css — 2-token swap.
+ *  Dark mode:       All dark tokens are in the [data-theme="dark"] { } block.
+ *  Motion:          Adjust --duration-* tokens below for faster/slower UI.
+ *  Scrollbar:       Modify ::-webkit-scrollbar section for width/colours.
+ *  ─────────────────────────────────────────────────────────────────
+ */
+
+/* ─── Fluid Type Scale ──────────────────────────────────────────────── */
+:root {
+  --text-step-0: clamp(1rem, 0.913rem + 0.435vi, 1.2rem);
+  --text-step-1: clamp(1.125rem, 1rem + 0.625vi, 1.44rem);
+  --text-step-2: clamp(1.266rem, 1.093rem + 0.862vi, 1.728rem);
+  --text-step-3: clamp(1.424rem, 1.188rem + 1.178vi, 2.074rem);
+  --text-step-4: clamp(1.602rem, 1.282rem + 1.598vi, 2.488rem);
+  --text-step-5: clamp(1.802rem, 1.370rem + 2.160vi, 2.986rem);
+}
+
+/* ─── Smooth Scrolling ────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Motion Tokens ───────────────────────────────────────────────── */
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.4, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ─── Font Smoothing ──────────────────────────────────────────────── */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* ─── Branded Selection ───────────────────────────────────────────── */
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--foreground);
+}
+
+@layer base {
+  /* Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 1px var(--ring);
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible,
+    :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+      outline-color: Highlight;
+      box-shadow: none;
+    }
+  }
+}
+
+/* View-Transition Theme Toggle (circular reveal) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 0.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0% at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+    to {
+      clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+  }
+}
+
+/* ─── Reduced Motion — Accessibility ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Marquee / Logo Ticker ───────────────────────────────────────── */
+.marquee-container {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── CSS Animations (replaces Framer Motion) ────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.5s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Scroll-triggered animations via Intersection Observer */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@layer components {
+  /* Legal/document typography fallback.
+     The templates intentionally avoid @tailwindcss/typography as a dependency,
+     but the legal pages use prose-style classes. Keep the readable document
+     rhythm here so headings, paragraphs, and numbered sections do not collapse
+     into a compact text block. */
+  .prose {
+    max-width: 70ch;
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose.max-w-none {
+    max-width: none;
+  }
+
+  .prose > :where(:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :where(h2) {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 5rem;
+    font-family: var(--font-display-family);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--foreground);
+  }
+
+  .prose :where(h3) {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-display-family);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--foreground);
+  }
+
+  .prose :where(p) {
+    margin-top: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .prose :where(ul, ol) {
+    margin-top: 0.9rem;
+    margin-bottom: 0;
+    padding-left: 1.35rem;
+  }
+
+  .prose :where(ul) {
+    list-style: disc;
+  }
+
+  .prose :where(ol) {
+    list-style: decimal;
+  }
+
+  .prose :where(li) {
+    padding-left: 0.15rem;
+  }
+
+  .prose :where(li + li) {
+    margin-top: 0.45rem;
+  }
+
+  .prose :where(li::marker) {
+    color: var(--muted-foreground);
+  }
+
+  .prose :where(a) {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .prose :where(a:hover) {
+    color: var(--foreground);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .prose :where(strong) {
+    color: var(--foreground);
+    font-weight: 700;
+  }
+
+  .prose :where(code) {
+    border-radius: 0.35rem;
+    background: var(--muted);
+    padding: 0.12rem 0.35rem;
+    color: var(--foreground);
+    font-family: var(--font-mono-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-size: 0.9em;
+  }
+}

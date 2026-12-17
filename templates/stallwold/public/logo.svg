@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="Logo">
+  <!-- Placeholder logo. Replace public/logo.svg with your own artwork. -->
+  <rect x="0" y="6" width="20" height="20" rx="4" fill="currentColor" />
+  <text x="28" y="22" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="currentColor">Logo</text>
+</svg>
