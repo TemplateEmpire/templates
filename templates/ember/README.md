@@ -2,6 +2,8 @@
 
 A marketing site and console for an email, automation and attribution product.
 
+**Live demo:** [ui07.njs.demo.templateempire.io](https://ui07.njs.demo.templateempire.io)
+
 ![Ember home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

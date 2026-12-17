@@ -2,6 +2,8 @@
 
 A marketing site and operator dashboard for short-stay hosts and property managers.
 
+**Live demo:** [ui18.njs.demo.templateempire.io](https://ui18.njs.demo.templateempire.io)
+
 ![Locale home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

@@ -2,6 +2,8 @@
 
 A marketing site, documentation shell and developer dashboard for an API platform.
 
+**Live demo:** [ui02.njs.demo.templateempire.io](https://ui02.njs.demo.templateempire.io)
+
 ![Forge home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.
