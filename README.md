@@ -44,10 +44,10 @@ Complete applications with PostgreSQL, authentication and email.
 | [Velora](templates/velora) | A full-stack online shop with products, cart, guest checkout, stock, orders and discount codes. | [Open](https://tl04.njs.demo.templateempire.io) |
 | [Slotfen](templates/slotfen) | A full-stack booking app with services, opening hours, a public booking page and reminders. | [Open](https://tl05.njs.demo.templateempire.io) |
 | [Dealfen](templates/dealfen) | A full-stack CRM with a deal board, contacts, companies, activity and a weighted forecast. | [Open](https://tl09.njs.demo.templateempire.io) |
-| [Boardwold](templates/boardwold) | A full-stack project tool with boards, tasks, comments, files and live updates. | Run it locally |
-| [Commonfen](templates/commonfen) | A full-stack community app with posts, follows, replies, notifications and moderation. | Run it locally |
-| [Promptfen](templates/promptfen) | A full-stack AI chat app with saved conversations, prompt templates and usage tracking. | Run it locally |
-| [Stallwold](templates/stallwold) | A full-stack marketplace where many sellers list products and shoppers buy from them. | Run it locally |
+| [Boardwold](templates/boardwold) | A full-stack project tool with boards, tasks, comments, files and live updates. | [Open](https://tl06.njs.demo.templateempire.io) |
+| [Commonfen](templates/commonfen) | A full-stack community app with posts, follows, replies, notifications and moderation. | [Open](https://tl07.njs.demo.templateempire.io) |
+| [Promptfen](templates/promptfen) | A full-stack AI chat app with saved conversations, prompt templates and usage tracking. | [Open](https://tl08.njs.demo.templateempire.io) |
+| [Stallwold](templates/stallwold) | A full-stack marketplace where many sellers list products and shoppers buy from them. | [Open](https://tl10.njs.demo.templateempire.io) |
 
 ## Use one
 

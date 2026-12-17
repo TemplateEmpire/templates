@@ -2,6 +2,8 @@
 
 A full-stack AI chat app with saved conversations, prompt templates and usage tracking.
 
+**Live demo:** [tl08.njs.demo.templateempire.io](https://tl08.njs.demo.templateempire.io)
+
 ![Promptfen home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

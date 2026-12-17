@@ -84,7 +84,7 @@ async function seedPendingOrder(opts: { reserved?: boolean } = {}) {
   await db.insert(schema.marketplaceOrders).values({
     id: 'order-1',
     buyerUserId: 'buyer-1',
-    orderNumber: 'AGO-100',
+    orderNumber: 'STW-100',
     status: 'pending',
     paymentStatus: 'unpaid',
     subtotalCents: 10000,

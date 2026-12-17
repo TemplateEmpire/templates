@@ -2,6 +2,8 @@
 
 A full-stack marketplace where many sellers list products and shoppers buy from them.
 
+**Live demo:** [tl10.njs.demo.templateempire.io](https://tl10.njs.demo.templateempire.io)
+
 ![Stallwold home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

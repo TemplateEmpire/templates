@@ -274,7 +274,7 @@ async function seedStarterProductsForSeller(seller: SellerRow): Promise<void> {
       id: uuidv4(),
       productId: product.id,
       name: index === 0 ? 'Core edition' : 'Compact edition',
-      sku: `AGO-${seller.id.slice(0, 6).toUpperCase()}-${index + 1}`,
+      sku: `STW-${seller.id.slice(0, 6).toUpperCase()}-${index + 1}`,
       priceCents: product.priceCents,
       stockQuantity: product.stockQuantity,
       active: true,
@@ -523,7 +523,7 @@ export async function createSellerPayoutBatch(userId: string) {
     };
   }
 
-  const payoutReference = `AGO-PAY-${Date.now().toString(36).toUpperCase()}`;
+  const payoutReference = `STW-PAY-${Date.now().toString(36).toUpperCase()}`;
   const paidAt = nowIso();
   const paidAmount = pending.reduce((sum, commission) => sum + commission.amountCents, 0);
 
@@ -1025,7 +1025,7 @@ export async function createOrder(userId: string | null, input: MarketplaceOrder
   }, 0);
   const createdAt = nowIso();
   const orderId = uuidv4();
-  const orderNumber = `AGO-${Date.now().toString(36).toUpperCase()}`;
+  const orderNumber = `STW-${Date.now().toString(36).toUpperCase()}`;
 
   await db.transaction(async (tx) => {
     await tx.insert(marketplaceOrders).values({
@@ -1466,7 +1466,7 @@ async function replaceProductVariants(
     ? variants
     : [{
         name: 'Default option',
-        sku: `AGO-${defaults.seller.id.slice(0, 6).toUpperCase()}-${slugify(defaults.title).slice(0, 12).toUpperCase()}`,
+        sku: `STW-${defaults.seller.id.slice(0, 6).toUpperCase()}-${slugify(defaults.title).slice(0, 12).toUpperCase()}`,
         priceCents: defaults.priceCents,
         stockQuantity: defaults.stockQuantity,
         active: true,
@@ -1477,7 +1477,7 @@ async function replaceProductVariants(
     id: uuidv4(),
     productId,
     name: variant.name,
-    sku: variant.sku ?? `AGO-${productId.slice(0, 6).toUpperCase()}-${index + 1}`,
+    sku: variant.sku ?? `STW-${productId.slice(0, 6).toUpperCase()}-${index + 1}`,
     priceCents: variant.priceCents ?? null,
     stockQuantity: variant.stockQuantity ?? defaults.stockQuantity,
     active: variant.active ?? true,
