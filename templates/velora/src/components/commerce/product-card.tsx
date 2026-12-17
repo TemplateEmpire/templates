@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group overflow-hidden rounded-lg border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link
         href={`/shop/${product.slug}`}
-        aria-label={[product.name, ...product.badges.map((badge) => badge.replace('_', ' '))].join(', ')}
+        aria-label={[product.name, ...product.badges.map((badge) => badge.replace('_', ' '))].join(' ')}
         className="block"
       >
         <div className={`relative flex aspect-[4/3] items-end overflow-hidden bg-gradient-to-br ${product.imageTone} p-4`}>
