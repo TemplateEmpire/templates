@@ -27,7 +27,7 @@ export function LearnerStats({ member, className }: LearnerStatsProps) {
             </span>
           </div>
           <span className="text-xs text-(--text-tertiary)">
-            {member.xp.toLocaleString()} XP
+            {member.xp.toLocaleString("en-US")} XP
           </span>
         </div>
         <Progress

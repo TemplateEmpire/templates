@@ -26,36 +26,36 @@ const BENEFITS = [
   },
   {
     Icon: CalendarCheck,
-    title: "38% Fewer No-Shows",
-    desc: "Online scheduling with automated SMS and email reminders reduces missed appointments by 38% on average.",
+    title: "Fewer no-shows",
+    desc: "Online scheduling with automated SMS and email reminders helps patients remember their appointments.",
   },
   {
     Icon: PhoneOff,
-    title: "60% Fewer Inbound Calls",
+    title: "Fewer inbound calls",
     desc: "Patient portal handles appointment requests, prescription refills, and messaging, eliminating phone tag.",
   },
   {
     Icon: MonitorSmartphone,
-    title: "Built-In Telehealth",
-    desc: "No separate platform license needed. Save $200-400/mo per provider with integrated HD video visits.",
+    title: "Built-in telehealth",
+    desc: "HD video visits are part of the same workspace, so there is no second tool to run.",
   },
   {
     Icon: CreditCard,
-    title: "97%+ Clean Claim Rate",
+    title: "Cleaner claims",
     desc: "Revenue cycle management with automated eligibility checks, claim scrubbing, and denial tracking.",
   },
   {
     Icon: TrendingUp,
-    title: "45 Min Saved Per Day",
-    desc: "Medical assistants save an average of 45 minutes per day on administrative tasks through smart automation.",
+    title: "Less time on admin",
+    desc: "Smart automation takes routine admin off your medical assistants.",
   },
 ];
 
 const STATS = [
   { value: "$149/mo", label: "Starting price (up to 5 providers)" },
   { value: "30 days", label: "Implementation timeline" },
-  { value: "38%", label: "Reduction in no-shows" },
-  { value: "97%+", label: "Clean claim rate" },
+  { value: "24/7", label: "Online booking" },
+  { value: "14 days", label: "Free trial" },
 ];
 
 /* ── Page ─────────────────────────────────────────────────────────── */

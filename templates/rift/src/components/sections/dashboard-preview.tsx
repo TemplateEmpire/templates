@@ -64,7 +64,7 @@ function LeaderboardPane() {
                 </div>
               </div>
               <span className="font-display text-sm font-bold tabular-nums text-(--brand-accent-text)">
-                {player.score.toLocaleString()}
+                {player.score.toLocaleString("en-US")}
               </span>
             </li>
           );

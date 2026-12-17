@@ -201,10 +201,10 @@ export default function LoginPage() {
             <span>Continue with SSO</span>
           </button>
 
-          {/* HIPAA notice */}
+          {/* Security notice */}
           <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <Shield className="h-3 w-3 shrink-0" aria-hidden="true" />
-            Protected by HIPAA-compliant encryption
+            Your connection is encrypted
           </p>
 
           {/* Register link */}

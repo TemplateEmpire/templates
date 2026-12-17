@@ -25,11 +25,11 @@ const STEPS: Step[] = [
     icon: Plug,
     title: "Connect your EHR",
     description:
-      "Integrate with any HL7 FHIR-compatible EHR system in under 30 minutes using our certified connectors.",
-    badge: "< 30 min setup",
+      "Integrate with any HL7 FHIR-compatible EHR system with the built-in connectors.",
+    badge: "Connect",
     details: [
-      { label: "HL7 FHIR R4 certified" },
-      { label: "HL7 FHIR R4 compliant" },
+      { label: "HL7 FHIR R4" },
+      { label: "Test before you go live" },
       { label: "No IT department needed" },
       { label: "Zero-downtime migration" },
     ],

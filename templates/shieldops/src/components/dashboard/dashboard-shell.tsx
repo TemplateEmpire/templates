@@ -13,7 +13,8 @@ import { NotificationDropdown } from "@/components/dashboard/notification-dropdo
 import { AvatarDropdown } from "@/components/dashboard/avatar-dropdown";
 import { DashboardTransition } from "@/lib/animations/dashboard-transition";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/providers";
 import { SITE_CONFIG } from "@/config/site";

@@ -45,23 +45,19 @@ function buildLegalLinks() {
 
 const FOOTER_LINKS = {
   Product: [
-    { label: "Features", href: "/#features" },
-    { label: "How it works", href: "/#how-it-works" },
+    { label: "Features", href: "/features/" },
+    { label: "Solutions", href: "/solutions/" },
     { label: "Pricing", href: "/pricing/" },
-    { label: "Changelog", href: "/changelog/" },
-    { label: "Integrations", href: "/integrations/" },
   ],
   Company: [
     { label: "About", href: "/about/" },
     { label: "Blog", href: "/blog/" },
     { label: "Contact", href: "/contact/" },
-    { label: "Careers", href: "/careers/" },
   ],
-  Resources: [
-    { label: "Documentation", href: "/docs/" },
-    { label: "API Reference", href: "/api-reference/" },
-    { label: "Status", href: "/status/" },
-    { label: "Community", href: "/community/" },
+  "Get started": [
+    { label: "Open the dashboard", href: "/dashboard/" },
+    { label: "Sign in", href: "/login/" },
+    { label: "Create an account", href: "/register/" },
   ],
   Legal: buildLegalLinks(),
 };

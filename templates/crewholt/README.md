@@ -2,6 +2,8 @@
 
 A marketing site and people dashboard for an HR, onboarding or payroll product.
 
+**Live demo:** [ui10.njs.demo.templateempire.io](https://ui10.njs.demo.templateempire.io)
+
 ![Crewholt home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

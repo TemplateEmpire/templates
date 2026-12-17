@@ -180,7 +180,7 @@ export function Footer() {
         {/* Bottom row */}
         <div className="border-t border-[var(--border-subtle)] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <p className="text-xs text-[var(--text-tertiary)]">
-            © {COPYRIGHT_YEAR} {copyrightName}. All rights reserved.
+            © {COPYRIGHT_YEAR} {copyrightName.replace(/\.$/, "")}. All rights reserved.
           </p>
           <ManageCookiesButton />
           <p className="text-xs text-[var(--text-tertiary)]">

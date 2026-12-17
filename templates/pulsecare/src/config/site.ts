@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
   name: "PulseCare",
   tagline: "The clinical portal your patients will trust",
   description:
-    "PulseCare delivers HIPAA-compliant telehealth infrastructure, from patient portals to provider scheduling and health analytics. Built for modern care teams.",
+    "PulseCare brings the patient portal, scheduling, telehealth and health analytics into one place for care teams.",
   domain: "pulsecare.example",
   url: "https://pulsecare.example",
   email: {

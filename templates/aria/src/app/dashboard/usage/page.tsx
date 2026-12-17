@@ -135,8 +135,8 @@ export default function UsagePage() {
             />
           </div>
           <div className="flex justify-between text-xs text-(--text-tertiary)">
-            <span>{RATE_LIMIT.current.toLocaleString()} req/min current</span>
-            <span>{RATE_LIMIT.max.toLocaleString()} req/min max</span>
+            <span>{RATE_LIMIT.current.toLocaleString("en-US")} req/min current</span>
+            <span>{RATE_LIMIT.max.toLocaleString("en-US")} req/min max</span>
           </div>
         </div>
       </div>

@@ -162,7 +162,7 @@ export function Hero() {
                   </div>
                   <p className="text-base font-bold text-(--text-primary)">
                     <TextScramble charset="numbers" speed={30}>
-                      {`${value.toLocaleString()}${suffix}`}
+                      {`${value.toLocaleString("en-US")}${suffix}`}
                     </TextScramble>
                   </p>
                   <p className="text-[10px] text-(--text-tertiary) leading-tight">

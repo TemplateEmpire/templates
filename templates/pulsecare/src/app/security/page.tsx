@@ -91,7 +91,7 @@ const CERTIFICATIONS = [
   {
     Icon: ShieldCheck,
     name: "HIPAA controls",
-    desc: "Audit-ready reporting aligned to HIPAA Privacy and Security Rules. BAA available with qualifying plans.",
+    desc: "Access, audit and masking controls to help you meet the HIPAA Privacy and Security Rules.",
     color: "text-teal-600 dark:text-teal-400",
     bg: "bg-teal-50 dark:bg-teal-900/20",
     border: "border-teal-200 dark:border-teal-800",
@@ -99,7 +99,7 @@ const CERTIFICATIONS = [
   {
     Icon: Award,
     name: "Continuous monitoring",
-    desc: "Control coverage across security, availability, and confidentiality, mapped to SOC 2 Type II.",
+    desc: "Control coverage across security, availability and confidentiality.",
     color: "text-blue-600 dark:text-blue-400",
     bg: "bg-blue-50 dark:bg-blue-900/20",
     border: "border-blue-200 dark:border-blue-800",
@@ -107,7 +107,7 @@ const CERTIFICATIONS = [
   {
     Icon: FileCheck,
     name: "Evidence collection",
-    desc: "Continuous evidence collection mapped to HITRUST CSF and ISO 27001 frameworks.",
+    desc: "Logs and reports you can export when an auditor asks for them.",
     color: "text-purple-600 dark:text-purple-400",
     bg: "bg-purple-50 dark:bg-purple-900/20",
     border: "border-purple-200 dark:border-purple-800",

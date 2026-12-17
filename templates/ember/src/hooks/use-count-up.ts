@@ -104,7 +104,7 @@ export function useCountUp(options: CountUpOptions) {
   const format = (n: number) => {
     const fixed = n.toFixed(decimals);
     if (useLocale && decimals === 0) {
-      return Number(fixed).toLocaleString();
+      return Number(fixed).toLocaleString("en-US");
     }
     return fixed;
   };

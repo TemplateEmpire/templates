@@ -77,7 +77,7 @@ export default function PhiMaskingPage() {
         <div className="flex items-start gap-3 rounded-xl border border-[color:var(--vital-spo2)]/30 bg-[color:var(--vital-spo2)]/5 p-4">
           <Shield className="h-5 w-5 text-[color:var(--vital-spo2)] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-sm text-foreground">
-            <span className="font-semibold">HIPAA-compliant PHI masking demo.</span>{' '}
+            <span className="font-semibold">PHI masking demo.</span>{' '}
             This demonstrates how {SITE_CONFIG.name} protects Protected Health Information. In production, role-based access controls determine visibility. Individual fields can be temporarily revealed for authorized review.
           </p>
         </div>

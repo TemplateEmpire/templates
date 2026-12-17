@@ -2,6 +2,8 @@
 
 A marketing site and bookings dashboard for salons, therapists, trainers and other appointment-based businesses.
 
+**Live demo:** [ui17.njs.demo.templateempire.io](https://ui17.njs.demo.templateempire.io)
+
 ![Tendholt home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

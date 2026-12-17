@@ -35,7 +35,7 @@ export function TimelineView({ tasks, startDate, endDate }: TimelineViewProps) {
   for (let d = 0; d < totalDays; d += 7) {
     const date = new Date(start.getTime() + d * 86400000);
     weekLabels.push({
-      label: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      label: date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }),
       offset: (d / totalDays) * 100,
     });
   }

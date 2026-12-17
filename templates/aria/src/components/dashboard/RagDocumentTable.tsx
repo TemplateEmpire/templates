@@ -99,7 +99,7 @@ function MobileDocCard({ doc, selected, onToggleSelect, menuOpen, onToggleMenu }
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-(--text-tertiary)">
             <span>{doc.type}</span>
             <span>{doc.size}</span>
-            {doc.chunks > 0 && <span className="font-mono">{doc.chunks.toLocaleString()} chunks</span>}
+            {doc.chunks > 0 && <span className="font-mono">{doc.chunks.toLocaleString("en-US")} chunks</span>}
             <span>{doc.date}</span>
           </div>
           <div className="flex items-center justify-between">
@@ -180,7 +180,7 @@ export function RagDocumentTable({
                 {expandedDoc === doc.id && (
                   <tr id={`rag-document-details-${doc.id}`} className="border-b border-(--glass-5) bg-(--bg-elevated)">
                     <td colSpan={9} className="px-4 py-3 text-xs text-(--text-tertiary)">
-                      {doc.name} has {doc.chunks.toLocaleString()} chunks and a {Math.round(doc.similarity * 100)}% similarity score in this demo index.
+                      {doc.name} has {doc.chunks.toLocaleString("en-US")} chunks and a {Math.round(doc.similarity * 100)}% similarity score in this demo index.
                     </td>
                   </tr>
                 )}

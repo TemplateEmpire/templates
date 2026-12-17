@@ -5,14 +5,8 @@
    company reference with your real data before publishing. */
 
 import { useRef, useEffect } from "react";
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-  useMotionValue,
-  useTransform,
-  animate,
-} from "motion/react";
+import { motion, useInView, useMotionValue, useTransform, animate } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 import dynamic from "next/dynamic";
 import { KpiCard } from "@/components/dashboard/kpi-card";
@@ -110,9 +104,9 @@ function ReductionTarget() {
         <p className="text-sm text-muted-foreground">
           Current · target is{" "}
           <span className="font-semibold text-[color:var(--positive-text)]">
-            {TARGET.toLocaleString()} tCO₂e
+            {TARGET.toLocaleString("en-US")} tCO₂e
           </span>{" "}
-          ({(((BASELINE - TARGET) / BASELINE) * 100).toFixed(0)}% below {BASELINE.toLocaleString()} baseline)
+          ({(((BASELINE - TARGET) / BASELINE) * 100).toFixed(0)}% below {BASELINE.toLocaleString("en-US")} baseline)
         </p>
         <div className="mt-4 h-2 rounded-full bg-accent overflow-hidden w-full">
           <motion.div
@@ -122,7 +116,7 @@ function ReductionTarget() {
           />
         </div>
         <p className="text-xs text-muted-foreground mt-2">
-          {(BASELINE - CURRENT).toLocaleString()} tCO₂e reduced · {(CURRENT - TARGET).toLocaleString()} remaining
+          {(BASELINE - CURRENT).toLocaleString("en-US")} tCO₂e reduced · {(CURRENT - TARGET).toLocaleString("en-US")} remaining
         </p>
       </div>
       </div>
@@ -257,7 +251,7 @@ export default function DashboardOverviewPage() {
                 <span className="text-xs text-muted-foreground w-28 shrink-0">{item.label}</span>
                 <div className="flex-1 h-6 rounded relative overflow-hidden">
                   <div className="h-full rounded" style={{ width: `${Math.abs(item.value) / PCT_DIVISOR}%`, backgroundColor: item.color, opacity: 0.7 }} />
-                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-foreground">{item.value.toLocaleString()}</span>
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-foreground">{item.value.toLocaleString("en-US")}</span>
                 </div>
               </div>
             ))}

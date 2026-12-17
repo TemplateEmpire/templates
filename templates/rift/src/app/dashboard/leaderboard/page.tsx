@@ -103,7 +103,7 @@ export default function LeaderboardPage() {
                   </span>
                 </td>
                 <td className="px-4 py-3 font-mono text-sm font-bold tabular-nums text-(--text-primary)">
-                  {p.score.toLocaleString()}
+                  {p.score.toLocaleString("en-US")}
                 </td>
                 <td className="px-4 py-3">
                   <RankDelta delta={p.delta} />

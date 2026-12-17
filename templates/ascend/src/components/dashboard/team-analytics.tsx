@@ -97,7 +97,7 @@ export function TeamAnalytics() {
               {topLearner.role} · {topLearner.department}
             </p>
             <p className="text-xs text-(--brand-xp) font-semibold mt-0.5">
-              {topLearner.xp.toLocaleString()} XP · {topLearner.streak}-day streak
+              {topLearner.xp.toLocaleString("en-US")} XP · {topLearner.streak}-day streak
             </p>
           </div>
         </div>

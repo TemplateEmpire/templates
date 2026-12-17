@@ -2,6 +2,8 @@
 
 A marketing site, admin dashboard and learner portal for an online learning or staff training product.
 
+**Live demo:** [ui11.njs.demo.templateempire.io](https://ui11.njs.demo.templateempire.io)
+
 ![Ascend home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

@@ -183,7 +183,7 @@ export default function BillingPage() {
                   </div>
                   <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span>Issued {inv.issued.replace(", 2026", "")} · Due {inv.due.replace(", 2026", "")}</span>
-                    <span className="shrink-0 font-semibold text-(--text-primary) tabular-nums">${inv.amount.toLocaleString()}</span>
+                    <span className="shrink-0 font-semibold text-(--text-primary) tabular-nums">${inv.amount.toLocaleString("en-US")}</span>
                   </div>
                 </button>
               );
@@ -229,7 +229,7 @@ export default function BillingPage() {
                       <td className="px-5 py-3.5 text-xs text-muted-foreground truncate max-w-0">{inv.client}</td>
                       <td className="px-5 py-3.5 text-xs text-muted-foreground whitespace-nowrap">{inv.issued.replace(", 2026", "")}</td>
                       <td className="px-5 py-3.5 text-xs text-muted-foreground whitespace-nowrap">{inv.due.replace(", 2026", "")}</td>
-                      <td className="px-5 py-3.5 text-right text-xs font-semibold text-(--text-primary)">${inv.amount.toLocaleString()}</td>
+                      <td className="px-5 py-3.5 text-right text-xs font-semibold text-(--text-primary)">${inv.amount.toLocaleString("en-US")}</td>
                       <td className="px-5 py-3.5 text-right">
                         <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${STATUS_STYLES[inv.status]}`}>
                           <Icon className="h-2.5 w-2.5" aria-hidden="true" />

@@ -154,7 +154,7 @@ export default function ApiKeysPage() {
         {[
           { label: "Total keys", value: keys.length, icon: Key, color: "text-[var(--model-violet)] bg-[var(--model-violet)]/10" },
           { label: "Active keys", value: activeCount, icon: Activity, color: "text-severity-success bg-severity-success/10" },
-          { label: "Total requests", value: totalRequests.toLocaleString(), icon: Clock, color: "text-severity-info bg-severity-info/10" },
+          { label: "Total requests", value: totalRequests.toLocaleString("en-US"), icon: Clock, color: "text-severity-info bg-severity-info/10" },
         ].map(({ label, value, icon: Icon, color }) => (
           <div key={label} className="rounded-xl border border-(--glass-5) bg-(--bg-surface) shadow-[var(--card-shadow)] p-4">
             <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg ${color}`}><Icon className="h-4 w-4" /></div>

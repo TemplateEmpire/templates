@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Activity, Clock, AlertCircle, Globe } from "lucide-react";
 import { HOURLY, LABELS, HOURLY_MAX, TOP_ENDPOINTS, REGIONS } from "@/components/sections/analytics-charts";
 import { AnalyticsStatGrid } from "@/app/dashboard/analytics/analytics-stat-grid";

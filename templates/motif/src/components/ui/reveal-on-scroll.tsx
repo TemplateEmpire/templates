@@ -30,7 +30,8 @@
  * so the component-level reduced check is belt-and-braces.
  */
 
-import { motion, useReducedMotion, type Transition } from 'motion/react';
+import { motion, type Transition } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { useIsMobile } from '@/hooks/use-is-mobile';
 import { useEffect, useState, type CSSProperties, type ElementType, type ReactNode } from 'react';
 

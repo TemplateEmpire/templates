@@ -67,7 +67,7 @@ function ArTooltip({ active, payload, label }: { active?: boolean; payload?: Arr
     <div className="rounded-lg border border-border bg-card px-3 py-2 shadow-lg">
       <p className="text-xs font-medium text-foreground">{label}</p>
       <p className="text-sm font-bold text-foreground num">
-        ${payload[0].value.toLocaleString()}
+        ${payload[0].value.toLocaleString("en-US")}
       </p>
     </div>
   );
@@ -207,7 +207,7 @@ export default function BillingPage() {
                     <td className="px-5 py-3 font-medium text-foreground whitespace-nowrap">{claim.patient}</td>
                     <td className="px-5 py-3 text-muted-foreground num whitespace-nowrap">{claim.serviceDate}</td>
                     <td className="px-5 py-3 text-foreground font-mono num text-right whitespace-nowrap">
-                      ${claim.amount.toLocaleString()}
+                      ${claim.amount.toLocaleString("en-US")}
                     </td>
                     <td className="px-5 py-3 whitespace-nowrap">
                       <span className={cn(

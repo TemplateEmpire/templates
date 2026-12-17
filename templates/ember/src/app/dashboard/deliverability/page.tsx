@@ -173,7 +173,7 @@ export default function DeliverabilityPage() {
                   <span className="text-sm font-medium text-(--fg)">{b.label}</span>
                   <div className="flex items-center gap-2">
                     <span className={`text-sm font-bold ${b.color}`}>{b.value}</span>
-                    <span className="text-xs text-(--muted-fg)">({b.count.toLocaleString()})</span>
+                    <span className="text-xs text-(--muted-fg)">({b.count.toLocaleString("en-US")})</span>
                   </div>
                 </div>
                 <div className="h-2 rounded-full bg-(--muted)">

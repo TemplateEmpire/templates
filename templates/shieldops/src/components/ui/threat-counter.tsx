@@ -53,7 +53,7 @@ export function ThreatCounter() {
       </span>
       <span className="font-mono text-sm text-foreground">
         <span className="text-primary font-semibold">
-          {count.toLocaleString()}
+          {count.toLocaleString("en-US")}
         </span>{" "}
         threats blocked today
       </span>

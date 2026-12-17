@@ -32,7 +32,7 @@ function BrandedTooltip({ active, payload, label, valuePrefix = "", valueSuffix 
   if (!datum || datum.value == null || Array.isArray(datum.value)) return null;
   const num = typeof datum.value === "number" ? datum.value : Number(datum.value);
   if (isNaN(num)) return null;
-  const formatted = valueFormat ? valueFormat(num) : `${valuePrefix}${num.toLocaleString()}${valueSuffix}`;
+  const formatted = valueFormat ? valueFormat(num) : `${valuePrefix}${num.toLocaleString("en-US")}${valueSuffix}`;
   return (
     <div className="rounded-lg border border-tint/10 bg-(--bg-surface) px-3 py-2 shadow-2xl">
       <p className="text-[10px] font-semibold uppercase tracking-widest text-(--text-tertiary)">
@@ -228,7 +228,7 @@ export function HorizontalBar({
       </div>
       <span className="col-span-2 text-right text-sm font-semibold text-(--text-primary) tabular-nums">
         {valuePrefix}
-        {value.toLocaleString()}
+        {value.toLocaleString("en-US")}
         {valueSuffix}
       </span>
     </div>

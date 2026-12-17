@@ -4,7 +4,8 @@
    Replace all numeric values and labels before production use. */
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 interface Counter {
   id: string;

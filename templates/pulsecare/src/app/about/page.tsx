@@ -5,7 +5,6 @@
 import {
   Award,
   Heart,
-  Microscope,
   ShieldCheck,
   Stethoscope,
   Target,
@@ -73,13 +72,6 @@ const CERTIFICATIONS_BASE = [
       }
     : null,
   {
-    Icon: Microscope,
-    name: "HITRUST (in progress)",
-    sub: "Common Security Framework certification",
-    color: "text-primary",
-    bg: "bg-primary/10 dark:bg-primary/20",
-  },
-  {
     Icon: TrendingUp,
     name: "HL7 FHIR R4",
     sub: "Native interoperability standard support",
@@ -91,10 +83,10 @@ const CERTIFICATIONS_BASE = [
 const CERTIFICATIONS = CERTIFICATIONS_BASE.filter(Boolean) as Exclude<typeof CERTIFICATIONS_BASE[number], null>[];
 
 const STATS = [
-  { value: "2,400+", label: "Care teams" },
-  { value: "1.2M", label: "Patients served" },
-  { value: "99.9%", label: "Uptime SLA" },
-  { value: "4.8/5", label: "Satisfaction score" },
+  { value: "2", label: "Portals: clinic and patient" },
+  { value: "14 days", label: "Free trial" },
+  { value: "24/7", label: "Online booking" },
+  { value: "1", label: "Shared patient record" },
 ];
 
 const VALUES = [
@@ -111,7 +103,7 @@ const VALUES = [
   {
     Icon: Target,
     name: "Trust by Design",
-    desc: "Privacy and security are architectural principles, not features. HIPAA compliance, end-to-end encryption, and transparent data practices are baked in from day one.",
+    desc: "Privacy and security are architectural principles, not features. Access controls, audit logs and clear data practices are part of the product from day one.",
   },
 ];
 

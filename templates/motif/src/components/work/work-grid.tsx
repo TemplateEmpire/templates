@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CaseStudyCard } from "./case-study-card";
 import { CASE_STUDIES, type CaseStudyCategory } from "@/lib/site";
 import { cn } from "@/lib/utils";

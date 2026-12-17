@@ -2,6 +2,8 @@
 
 A marketing site, agent dashboard, tenant portal and public listings for a property or lettings product.
 
+**Live demo:** [ui12.njs.demo.templateempire.io](https://ui12.njs.demo.templateempire.io)
+
 ![Leasemoor home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

@@ -47,7 +47,7 @@ const RECENT_READINGS = [
 const HOW_IT_WORKS = [
   { icon: Lock, text: 'Your device data is encrypted and shared only with your care team' },
   { icon: Bell, text: 'Abnormal readings trigger automatic alerts to your provider' },
-  { icon: ShieldCheck, text: 'All data is HIPAA-compliant and stored securely' },
+  { icon: ShieldCheck, text: 'Your data is encrypted and stored securely' },
 ];
 
 export default function ConnectedDevicesPage() {

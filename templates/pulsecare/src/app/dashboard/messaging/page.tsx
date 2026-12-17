@@ -352,7 +352,7 @@ export default function MessagingPage() {
               <p className="text-sm font-semibold text-foreground truncate">{active.patientName}</p>
               <div className="flex items-center gap-1.5">
                 <Shield className="h-3 w-3 text-severity-success" aria-hidden="true" />
-                <span className="text-[10px] font-medium text-severity-success">HIPAA Secured</span>
+                <span className="text-[10px] font-medium text-severity-success">Encrypted</span>
               </div>
             </div>
             {active.urgent && (
@@ -397,7 +397,7 @@ export default function MessagingPage() {
           <div className="px-4 py-2 border-t border-border bg-muted/30">
             <p className="text-[10px] text-muted-foreground text-center">
               <Shield className="inline h-3 w-3 mr-1 -mt-0.5" aria-hidden="true" />
-              All messages are encrypted and HIPAA-compliant. Messages are retained for 7 years per policy.
+              Messages are encrypted and retained for 7 years per policy.
             </p>
           </div>
 

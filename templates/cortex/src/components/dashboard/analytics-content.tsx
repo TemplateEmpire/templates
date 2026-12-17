@@ -86,7 +86,7 @@ export function AnalyticsContent() {
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-mono text-(--text-primary)">{model}</span>
                   <span className="text-[10px] text-(--text-tertiary)">
-                    {runs.toLocaleString()} runs / ${cost.toFixed(2)}
+                    {runs.toLocaleString("en-US")} runs / ${cost.toFixed(2)}
                   </span>
                 </div>
                 <div className="h-2 bg-(--bg-elevated) rounded-full overflow-hidden">

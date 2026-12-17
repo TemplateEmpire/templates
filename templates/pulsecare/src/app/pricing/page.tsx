@@ -276,7 +276,7 @@ export default function PricingPage() {
                   </div>
                   {tier.monthly !== null && annual && (
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Billed annually · ${(tier.annual! * 12).toLocaleString()}/yr
+                      Billed annually · ${(tier.annual! * 12).toLocaleString("en-US")}/yr
                     </p>
                   )}
                 </div>

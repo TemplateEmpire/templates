@@ -135,7 +135,7 @@ function PlayerCard({ player: p, index }: { player: Player; index: number }) {
             <p className="font-display text-[9px] font-semibold uppercase tracking-[0.16em] text-(--text-tertiary)">
               Score
             </p>
-            <p className="font-mono text-base font-bold text-(--text-primary)">{p.score.toLocaleString()}</p>
+            <p className="font-mono text-base font-bold text-(--text-primary)">{p.score.toLocaleString("en-US")}</p>
           </div>
           <div>
             <p className="font-display text-[9px] font-semibold uppercase tracking-[0.16em] text-(--text-tertiary)">

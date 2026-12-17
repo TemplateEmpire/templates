@@ -1,12 +1,8 @@
 "use client";
 
 import { useState, useEffect, type ReactNode, useContext, useRef } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  usePresence
-} from "motion/react";
+import { AnimatePresence, motion, usePresence } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { usePathname } from "next/navigation";
 import { LayoutRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 

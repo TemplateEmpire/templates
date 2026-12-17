@@ -2,7 +2,8 @@
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CheckCircle2, X as XIcon, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";

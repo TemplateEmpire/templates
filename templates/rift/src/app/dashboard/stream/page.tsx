@@ -105,7 +105,7 @@ export default function StreamPage() {
                 <div className="absolute right-3 top-3 flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 backdrop-blur-md">
                   <Eye className="h-3 w-3 text-white" aria-hidden="true" />
                   <span className="font-mono text-[10px] font-semibold text-white">
-                    {s.viewers.toLocaleString()}
+                    {s.viewers.toLocaleString("en-US")}
                   </span>
                 </div>
                 <div className="absolute bottom-3 left-3 rounded-md bg-black/70 px-2 py-1 backdrop-blur-md">
@@ -183,7 +183,7 @@ export default function StreamPage() {
                   <p className="mt-0.5 text-[10px] text-(--text-tertiary)">{v.caster}</p>
                   <div className="mt-auto flex items-center gap-1 text-[10px] text-(--text-tertiary)">
                     <Eye className="h-3 w-3" aria-hidden="true" />
-                    <span className="font-mono">{v.views.toLocaleString()}</span>
+                    <span className="font-mono">{v.views.toLocaleString("en-US")}</span>
                     <span>·</span>
                     <span className="truncate">{v.game}</span>
                   </div>

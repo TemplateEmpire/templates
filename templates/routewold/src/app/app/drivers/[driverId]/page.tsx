@@ -348,7 +348,7 @@ export default async function DriverDetailPage({
               />
               <Row
                 label="Distance"
-                value={`${scorecard.distanceWeekKm.toLocaleString()} km`}
+                value={`${scorecard.distanceWeekKm.toLocaleString("en-US")} km`}
               />
               <Row label="On-time POD" value={`${scorecard.pod}%`} />
               <Row
@@ -439,6 +439,7 @@ export default async function DriverDetailPage({
                       weekday: "short",
                       hour: "2-digit",
                       minute: "2-digit",
+                      timeZone: "UTC",
                     })}{" "}
                     · {event.location}
                   </p>

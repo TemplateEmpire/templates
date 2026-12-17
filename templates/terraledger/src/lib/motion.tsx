@@ -25,13 +25,8 @@
  *      never to swap element type.
  */
 
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-  type MotionProps,
-  type AnimatePresenceProps,
-} from "motion/react";
+import { motion, AnimatePresence, type MotionProps, type AnimatePresenceProps } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { type HTMLAttributes, type ReactNode } from "react";
 export { useIsMobile } from "@/lib/use-is-mobile";
 

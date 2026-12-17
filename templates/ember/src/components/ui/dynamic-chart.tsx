@@ -39,7 +39,7 @@ function CustomTooltip({
   return (
     <div className="rounded-xl bg-(--card) border border-(--border) px-3 py-2 card-shadow text-xs">
       <p className="text-(--muted-fg) mb-0.5">{label}</p>
-      <p className="font-semibold text-(--fg)">{payload[0].value.toLocaleString()}</p>
+      <p className="font-semibold text-(--fg)">{payload[0].value.toLocaleString("en-US")}</p>
     </div>
   );
 }

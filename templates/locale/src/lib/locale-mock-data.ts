@@ -152,6 +152,10 @@ export interface LeadTimeBucket {
  *  KPI block is deterministic across builds and test runs. */
 export const DEMO_TODAY = "2026-05-07";
 
+/** Demo "now", used for "12m ago" labels. Swap for a live clock, read in an
+ *  effect, once the dashboard shows real data. */
+export const DEMO_NOW = "2026-05-07T12:00:00Z";
+
 // ── Properties (12) ──────────────────────────────────────────────
 
 export const PROPERTIES: Property[] = [

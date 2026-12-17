@@ -202,6 +202,7 @@ export default async function ShipmentDetailPage({
                                 month: "short",
                                 hour: "2-digit",
                                 minute: "2-digit",
+                                timeZone: "UTC",
                               },
                             )}
                             <span className="text-[var(--text-tertiary)]">·</span>
@@ -347,6 +348,7 @@ export default async function ShipmentDetailPage({
                       month: "short",
                       hour: "2-digit",
                       minute: "2-digit",
+                      timeZone: "UTC",
                     })}
                   </span>
                   <Badge variant="blue" className="text-[10px]">

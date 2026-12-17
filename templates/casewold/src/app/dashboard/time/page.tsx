@@ -183,14 +183,14 @@ export default function TimePage() {
                     <span className="text-(--text-tertiary)">·</span>
                     <span className="font-semibold text-(--text-primary) tabular-nums">{entry.hours}h</span>
                     <span className="text-(--text-tertiary)">·</span>
-                    <span className="font-semibold text-[var(--severity-success)] tabular-nums">${(entry.hours * entry.rate).toLocaleString()}</span>
+                    <span className="font-semibold text-[var(--severity-success)] tabular-nums">${(entry.hours * entry.rate).toLocaleString("en-US")}</span>
                   </div>
                 </div>
                 {/* Desktop right column */}
                 <div className="hidden sm:flex items-center gap-4 shrink-0 text-xs text-muted-foreground">
                   <span className="font-mono">{entry.taskCode}</span>
                   <span className="font-semibold text-(--text-primary)">{entry.hours}h</span>
-                  <span className="text-[var(--severity-success)]">${(entry.hours * entry.rate).toLocaleString()}</span>
+                  <span className="text-[var(--severity-success)]">${(entry.hours * entry.rate).toLocaleString("en-US")}</span>
                 </div>
               </button>
             )) : (
@@ -223,7 +223,7 @@ export default function TimePage() {
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-sm font-medium text-(--text-primary) line-clamp-2">{entry.description}</p>
                   <span className="shrink-0 text-xs font-semibold text-[var(--severity-success)] tabular-nums">
-                    ${(entry.hours * entry.rate).toLocaleString()}
+                    ${(entry.hours * entry.rate).toLocaleString("en-US")}
                   </span>
                 </div>
                 <p className="truncate text-xs text-muted-foreground">{entry.matterName}</p>
@@ -238,7 +238,7 @@ export default function TimePage() {
             ))}
             <div className="flex items-center justify-between bg-tint/3 px-4 py-3">
               <span className="text-sm font-semibold">Total unbilled</span>
-              <span className="text-sm font-bold text-[var(--severity-success)] tabular-nums">${unbilledValue.toLocaleString()}</span>
+              <span className="text-sm font-bold text-[var(--severity-success)] tabular-nums">${unbilledValue.toLocaleString("en-US")}</span>
             </div>
           </div>
 
@@ -275,14 +275,14 @@ export default function TimePage() {
                     <td className="px-5 py-3.5 text-xs text-muted-foreground truncate max-w-0">{entry.matterName}</td>
                     <td className="px-5 py-3.5 text-right font-mono text-xs text-muted-foreground">{entry.taskCode}</td>
                     <td className="px-5 py-3.5 text-right text-xs font-semibold text-(--text-primary)">{entry.hours}h</td>
-                    <td className="px-5 py-3.5 text-right text-xs font-semibold text-[var(--severity-success)]">${(entry.hours * entry.rate).toLocaleString()}</td>
+                    <td className="px-5 py-3.5 text-right text-xs font-semibold text-[var(--severity-success)]">${(entry.hours * entry.rate).toLocaleString("en-US")}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr className="border-t border-(--border-subtle) bg-tint/3">
                   <td colSpan={5} className="px-5 py-4 text-sm font-semibold">Total unbilled</td>
-                  <td className="px-5 py-4 text-right text-sm font-bold text-[var(--severity-success)]">${unbilledValue.toLocaleString()}</td>
+                  <td className="px-5 py-4 text-right text-sm font-bold text-[var(--severity-success)]">${unbilledValue.toLocaleString("en-US")}</td>
                 </tr>
               </tfoot>
             </table>

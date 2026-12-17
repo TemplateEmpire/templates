@@ -2,7 +2,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, animate, useReducedMotion } from "motion/react";
+import { motion, animate } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { STATUS, CHART } from "@/lib/tokens";
 

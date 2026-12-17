@@ -14,7 +14,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   Area,
   AreaChart,
@@ -127,7 +127,7 @@ export function OccupancyTrendArea({ data, height = 220 }: OccupancyTrendAreaPro
   const formattedData = useMemo(
     () =>
       data.map((d) => ({
-        date: new Date(`${d.date}T00:00:00Z`).toLocaleDateString(undefined, {
+        date: new Date(`${d.date}T00:00:00Z`).toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
           timeZone: "UTC",
@@ -314,7 +314,7 @@ export function TopPropertiesTable({
                 <td className="px-4 py-3 text-[var(--text-primary)]">{name}</td>
                 <td className="px-4 py-3 text-right font-medium tabular-nums text-[var(--text-primary)]">
                   {currencySymbol}
-                  {row.revenue.toLocaleString()}
+                  {row.revenue.toLocaleString("en-US")}
                 </td>
                 <td className="px-4 py-3 text-right">
                   <span

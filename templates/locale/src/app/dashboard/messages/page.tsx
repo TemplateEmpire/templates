@@ -201,11 +201,12 @@ export default function MessagesPage() {
                         className="mt-1 block text-[10px] text-[var(--text-tertiary)]"
                         dateTime={m.timestamp}
                       >
-                        {new Date(m.timestamp).toLocaleString(undefined, {
+                        {new Date(m.timestamp).toLocaleString("en-US", {
                           month: "short",
                           day: "numeric",
                           hour: "2-digit",
                           minute: "2-digit",
+                          timeZone: "UTC",
                         })}
                       </time>
                     </div>

@@ -65,7 +65,7 @@ export function CtaBanner() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-lg text-white dark:text-primary">
-            Join 2,400+ care teams. 14-day free trial, no credit card required.
+            Try it free for 14 days. No credit card required.
           </p>
           {(SITE_CONFIG.compliance.hipaaEnabled || SITE_CONFIG.compliance.soc2Enabled) && (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

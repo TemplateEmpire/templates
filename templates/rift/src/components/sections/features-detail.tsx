@@ -210,7 +210,7 @@ export function RosterTableVisual() {
                 </span>
               </td>
               <td className="py-2.5 text-right font-mono text-sm font-semibold text-(--text-primary) tabular-nums">
-                {p.elo.toLocaleString()}
+                {p.elo.toLocaleString("en-US")}
               </td>
             </tr>
           ))}
@@ -416,7 +416,7 @@ export function StreamHubVisual() {
                 </span>
               )}
               <p className="font-mono text-[10px] text-(--text-tertiary) tabular-nums">
-                {s.viewers.toLocaleString()}
+                {s.viewers.toLocaleString("en-US")}
               </p>
             </div>
           </div>

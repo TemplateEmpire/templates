@@ -55,7 +55,7 @@ const KPI_CARDS: KpiCard[] = [
     value: unbilledHours,
     suffix: "h",
     decimals: 1,
-    change: `$${unbilledPotential.toLocaleString()} potential`,
+    change: `$${unbilledPotential.toLocaleString("en-US")} potential`,
     positive: true,
     icon: Clock,
     href: "/dashboard/time/",

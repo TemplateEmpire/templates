@@ -61,11 +61,11 @@ export function KnowledgeBaseContent() {
 
               <div className="grid grid-cols-4 gap-3 mb-3">
                 <div>
-                  <p className="text-sm font-bold text-(--text-primary)">{documents.toLocaleString()}</p>
+                  <p className="text-sm font-bold text-(--text-primary)">{documents.toLocaleString("en-US")}</p>
                   <p className="text-[10px] text-(--text-tertiary)">Documents</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-(--text-primary)">{totalChunks.toLocaleString()}</p>
+                  <p className="text-sm font-bold text-(--text-primary)">{totalChunks.toLocaleString("en-US")}</p>
                   <p className="text-[10px] text-(--text-tertiary)">Chunks</p>
                 </div>
                 <div>

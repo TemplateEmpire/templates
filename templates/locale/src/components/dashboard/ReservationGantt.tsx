@@ -58,7 +58,7 @@ function addDays(iso: string, days: number): string {
 }
 
 function formatDay(iso: string, opts?: Intl.DateTimeFormatOptions): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(undefined, {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -159,7 +159,7 @@ export function ReservationGantt({
         </div>
         {dayLabels.map((iso, i) => {
           const date = new Date(`${iso}T00:00:00Z`);
-          const dow = date.toLocaleDateString(undefined, { weekday: "short", timeZone: "UTC" });
+          const dow = date.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
           const day = date.getUTCDate();
           const isWeekend = date.getUTCDay() === 0 || date.getUTCDay() === 6;
           return (

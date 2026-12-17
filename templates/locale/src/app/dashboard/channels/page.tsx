@@ -33,7 +33,7 @@ export default function ChannelsPage() {
             Channels
           </h1>
           <p className="mt-1 text-sm text-[var(--text-tertiary)]">
-            {CHANNELS.length} connected · {totals.bookings} bookings MTD · ${totals.revenue.toLocaleString()} revenue MTD
+            {CHANNELS.length} connected · {totals.bookings} bookings MTD · ${totals.revenue.toLocaleString("en-US")} revenue MTD
           </p>
         </div>
         <button

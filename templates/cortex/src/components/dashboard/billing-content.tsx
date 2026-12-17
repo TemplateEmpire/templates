@@ -9,7 +9,7 @@ function UsageBar({ label, used, limit, unit }: { label: string; used: number; l
       <div className="flex items-center justify-between mb-1">
         <span className="text-xs text-(--text-secondary)">{label}</span>
         <span className="text-xs font-mono text-(--text-primary)">
-          {used.toLocaleString()} / {limit.toLocaleString()} {unit}
+          {used.toLocaleString("en-US")} / {limit.toLocaleString("en-US")} {unit}
         </span>
       </div>
       <div className="h-2 bg-(--bg-elevated) rounded-full overflow-hidden">

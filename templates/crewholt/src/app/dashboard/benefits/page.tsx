@@ -76,7 +76,7 @@ export default function BenefitsPage() {
             Total Enrollments
           </p>
           <p className="text-2xl font-bold text-(--text-primary)">
-            {totalEnrolled.toLocaleString()}
+            {totalEnrolled.toLocaleString("en-US")}
           </p>
         </div>
         <div className="panel p-5">

@@ -6,7 +6,8 @@
    terms before publishing. */
 
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -165,7 +166,7 @@ export function PricingPlans() {
                     </div>
                     {billing === 'annual' && plan.annual !== null && (
                       <p className="text-xs text-muted-foreground mt-1">
-                        Billed annually: ${(plan.annual * 12).toLocaleString()}/yr
+                        Billed annually: ${(plan.annual * 12).toLocaleString("en-US")}/yr
                       </p>
                     )}
                   </>

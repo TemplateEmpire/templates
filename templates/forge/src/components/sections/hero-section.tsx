@@ -72,7 +72,7 @@ export function HeroSection() {
 
     void import("@/lib/gsap").then(({ gsap, SplitText }) => {
       if (cancelled || !heroHeadlineRef.current) return;
-      const split = SplitText.create(el, { type: "chars" });
+      const split = SplitText.create(el, { type: "words,chars" });
       splitCleanupRef.current = split;
       gsap.set(el, { perspective: 600 });
       gsap.from(split.chars, { y: 40, rotateX: 0, stagger: 0.02, duration: 0.6, ease: "power2.out" });

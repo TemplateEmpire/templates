@@ -278,7 +278,7 @@ export function BentoHero() {
           </div>
 
           {/* Bottom-centre — Health Analytics (inner div holds botCentreRef for ring positioning) */}
-          {/* Bottom-centre — HIPAA Compliance (text card, accommodates heart mask) */}
+          {/* Bottom-centre — Patient privacy (text card, accommodates heart mask) */}
           <div
             data-bento-card
             style={{
@@ -302,12 +302,14 @@ export function BentoHero() {
                   <div className="mb-1 flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)]">
                     <Lock className="h-4 w-4" style={{ color: "var(--p-accent-400)" }} aria-hidden="true" />
                   </div>
-                  <h3 className="text-sm font-semibold text-card-foreground">HIPAA Compliance</h3>
+                  <h3 className="text-sm font-semibold text-card-foreground">Patient privacy</h3>
                   <p className="mt-0.5 text-[11px] text-muted-foreground">Audit logs, granular access, click-to-reveal PHI.</p>
                   <ComplianceBadges />
-                  <p className="mt-1 text-[10px] text-muted-foreground">
-                    <span className="font-semibold text-foreground">BAA included</span> on all plans
-                  </p>
+                  {SITE_CONFIG.compliance.hipaaEnabled && (
+                    <p className="mt-1 text-[10px] text-muted-foreground">
+                      <span className="font-semibold text-foreground">BAA included</span> on all plans
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -402,10 +404,10 @@ export function BentoHero() {
           </div>
 
           {[
-            { icon: Calendar, title: "Smart Scheduling", desc: "AI calendar with conflict detection. 38% fewer no-shows." },
+            { icon: Calendar, title: "Smart Scheduling", desc: "AI calendar with conflict detection and automatic reminders." },
             { icon: TrendingUp, title: "Health Analytics", desc: "Vitals and outcomes trending across 12 months." },
             { icon: Shield, title: "99.9% Uptime SLA", desc: "Sub-150ms response time, zero-downtime deploys." },
-            { icon: Lock, title: "HIPAA Compliance", desc: "Audit logs, granular access, BAA included on all plans." },
+            { icon: Lock, title: "Patient privacy", desc: "Audit logs, granular access and click-to-reveal patient details." },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="glass-card rounded-xl overflow-hidden p-5">
               <div className="flex items-center gap-3">

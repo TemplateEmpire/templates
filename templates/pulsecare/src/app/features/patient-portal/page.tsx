@@ -22,7 +22,7 @@ const FEATURES = [
   {
     Icon: MessageSquareLock,
     title: "Secure Messaging",
-    desc: "HIPAA-compliant, end-to-end encrypted messaging with your care team. Patients ask questions, share photos, and get answers without a phone call.",
+    desc: "Encrypted messaging with your care team. Patients ask questions, share photos, and get answers without a phone call.",
   },
   {
     Icon: TestTubes,
@@ -57,7 +57,7 @@ const FEATURES = [
   {
     Icon: Smartphone,
     title: "Mobile-First Design",
-    desc: "78% of patient portal interactions happen on mobile. Every screen, every workflow, and every interaction is optimized for touch-first use.",
+    desc: "Most patients reach for their phone first. Every screen, every workflow, and every interaction is optimized for touch-first use.",
   },
   {
     Icon: Fingerprint,
