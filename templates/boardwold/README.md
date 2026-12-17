@@ -2,6 +2,8 @@
 
 A full-stack project tool with boards, tasks, comments, files and live updates.
 
+**Live demo:** [tl06.njs.demo.templateempire.io](https://tl06.njs.demo.templateempire.io)
+
 ![Boardwold home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

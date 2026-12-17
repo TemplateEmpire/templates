@@ -209,7 +209,7 @@ describe('account deletion', () => {
     await db.insert(schema.marketplaceOrders).values({
       id: 'order-delete',
       buyerUserId: userId,
-      orderNumber: 'AGO-DELETE',
+      orderNumber: 'STW-DELETE',
       status: 'pending',
       paymentStatus: 'unpaid',
       subtotalCents: 1000,

@@ -264,12 +264,12 @@ export async function seedDatabase(db: AppDatabase): Promise<void> {
     ]);
 
     await tx.insert(schema.marketplaceProductVariants).values([
-      { id: uuidv4(), productId: productIds.lamp, name: 'Walnut', sku: 'AGO-LAMP-WALNUT', priceCents: 12900, stockQuantity: 18, active: true, createdAt: now, updatedAt: now },
-      { id: uuidv4(), productId: productIds.lamp, name: 'Graphite', sku: 'AGO-LAMP-GRAPHITE', priceCents: 12900, stockQuantity: 16, active: true, createdAt: now, updatedAt: now },
-      { id: uuidv4(), productId: productIds.tote, name: 'Natural', sku: 'AGO-TOTE-NATURAL', priceCents: 6200, stockQuantity: 7, active: true, createdAt: now, updatedAt: now },
-      { id: uuidv4(), productId: productIds.shelf, name: 'Oak', sku: 'AGO-SHELF-OAK', priceCents: 9800, stockQuantity: 18, active: true, createdAt: now, updatedAt: now },
-      { id: uuidv4(), productId: productIds.kit, name: 'Field', sku: 'AGO-KIT-FIELD', priceCents: 14900, stockQuantity: 24, active: true, createdAt: now, updatedAt: now },
-      { id: uuidv4(), productId: productIds.cards, name: 'Core deck', sku: 'AGO-CARDS-CORE', priceCents: 3900, stockQuantity: 5, active: true, createdAt: now, updatedAt: now },
+      { id: uuidv4(), productId: productIds.lamp, name: 'Walnut', sku: 'STW-LAMP-WALNUT', priceCents: 12900, stockQuantity: 18, active: true, createdAt: now, updatedAt: now },
+      { id: uuidv4(), productId: productIds.lamp, name: 'Graphite', sku: 'STW-LAMP-GRAPHITE', priceCents: 12900, stockQuantity: 16, active: true, createdAt: now, updatedAt: now },
+      { id: uuidv4(), productId: productIds.tote, name: 'Natural', sku: 'STW-TOTE-NATURAL', priceCents: 6200, stockQuantity: 7, active: true, createdAt: now, updatedAt: now },
+      { id: uuidv4(), productId: productIds.shelf, name: 'Oak', sku: 'STW-SHELF-OAK', priceCents: 9800, stockQuantity: 18, active: true, createdAt: now, updatedAt: now },
+      { id: uuidv4(), productId: productIds.kit, name: 'Field', sku: 'STW-KIT-FIELD', priceCents: 14900, stockQuantity: 24, active: true, createdAt: now, updatedAt: now },
+      { id: uuidv4(), productId: productIds.cards, name: 'Core deck', sku: 'STW-CARDS-CORE', priceCents: 3900, stockQuantity: 5, active: true, createdAt: now, updatedAt: now },
     ]);
 
     await tx.insert(schema.marketplaceProductImages).values(
@@ -285,10 +285,10 @@ export async function seedDatabase(db: AppDatabase): Promise<void> {
 
     const orderIds = [uuidv4(), uuidv4(), uuidv4(), uuidv4()];
     await tx.insert(schema.marketplaceOrders).values([
-      { id: orderIds[0]!, buyerUserId: adminId, orderNumber: 'AGO-10041', status: 'paid', paymentStatus: 'paid', subtotalCents: 19100, platformFeeCents: 2292, totalCents: 19100, buyerEmail: 'ops@example.com', buyerName: 'Ops Buyer', shippingCity: 'Austin', createdAt: daysAgo(1), updatedAt: daysAgo(1) },
-      { id: orderIds[1]!, buyerUserId: null, orderNumber: 'AGO-10040', status: 'paid', paymentStatus: 'paid', subtotalCents: 9800, platformFeeCents: 1176, totalCents: 9800, buyerEmail: 'buyer@example.com', buyerName: 'Marketplace Buyer', shippingCity: 'London', createdAt: daysAgo(3), updatedAt: daysAgo(3) },
-      { id: orderIds[2]!, buyerUserId: userId, orderNumber: 'AGO-10039', status: 'fulfilled', paymentStatus: 'paid', subtotalCents: 14900, platformFeeCents: 1788, totalCents: 14900, buyerEmail: 'demo@example.com', buyerName: 'Demo User', shippingCity: 'Berlin', createdAt: daysAgo(5), updatedAt: daysAgo(4) },
-      { id: orderIds[3]!, buyerUserId: null, orderNumber: 'AGO-10038', status: 'paid', paymentStatus: 'paid', subtotalCents: 3900, platformFeeCents: 468, totalCents: 3900, buyerEmail: 'founder@example.com', buyerName: 'Founder Buyer', shippingCity: 'New York', createdAt: daysAgo(8), updatedAt: daysAgo(8) },
+      { id: orderIds[0]!, buyerUserId: adminId, orderNumber: 'STW-10041', status: 'paid', paymentStatus: 'paid', subtotalCents: 19100, platformFeeCents: 2292, totalCents: 19100, buyerEmail: 'ops@example.com', buyerName: 'Ops Buyer', shippingCity: 'Austin', createdAt: daysAgo(1), updatedAt: daysAgo(1) },
+      { id: orderIds[1]!, buyerUserId: null, orderNumber: 'STW-10040', status: 'paid', paymentStatus: 'paid', subtotalCents: 9800, platformFeeCents: 1176, totalCents: 9800, buyerEmail: 'buyer@example.com', buyerName: 'Marketplace Buyer', shippingCity: 'London', createdAt: daysAgo(3), updatedAt: daysAgo(3) },
+      { id: orderIds[2]!, buyerUserId: userId, orderNumber: 'STW-10039', status: 'fulfilled', paymentStatus: 'paid', subtotalCents: 14900, platformFeeCents: 1788, totalCents: 14900, buyerEmail: 'demo@example.com', buyerName: 'Demo User', shippingCity: 'Berlin', createdAt: daysAgo(5), updatedAt: daysAgo(4) },
+      { id: orderIds[3]!, buyerUserId: null, orderNumber: 'STW-10038', status: 'paid', paymentStatus: 'paid', subtotalCents: 3900, platformFeeCents: 468, totalCents: 3900, buyerEmail: 'founder@example.com', buyerName: 'Founder Buyer', shippingCity: 'New York', createdAt: daysAgo(8), updatedAt: daysAgo(8) },
     ]);
 
     const orderItemIds = [uuidv4(), uuidv4(), uuidv4(), uuidv4(), uuidv4()];

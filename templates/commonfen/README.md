@@ -2,6 +2,8 @@
 
 A full-stack community app with posts, follows, replies, notifications and moderation.
 
+**Live demo:** [tl07.njs.demo.templateempire.io](https://tl07.njs.demo.templateempire.io)
+
 ![Commonfen home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

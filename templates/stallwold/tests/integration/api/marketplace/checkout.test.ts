@@ -123,7 +123,7 @@ async function seedVendorOrder(options: {
   await db.insert(schema.marketplaceOrders).values({
     id: 'order-1',
     buyerUserId: 'user-1',
-    orderNumber: 'AGO-ORDER-1',
+    orderNumber: 'STW-ORDER-1',
     status: 'pending',
     paymentStatus: 'unpaid',
     subtotalCents: 10000,

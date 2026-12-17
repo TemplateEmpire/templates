@@ -81,7 +81,7 @@ describe('dashboard service', () => {
     await db.insert(schema.marketplaceOrders).values({
       id: 'order-1',
       buyerUserId: 'user-1',
-      orderNumber: 'AGO-TEST',
+      orderNumber: 'STW-TEST',
       status: 'paid',
       paymentStatus: 'paid',
       subtotalCents: 10000,
