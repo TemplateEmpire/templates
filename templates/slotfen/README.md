@@ -2,6 +2,8 @@
 
 A full-stack booking app with services, opening hours, live slots and reminders.
 
+**Live demo:** [tl05.njs.demo.templateempire.io](https://tl05.njs.demo.templateempire.io)
+
 ![Slotfen home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

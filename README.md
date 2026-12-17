@@ -41,9 +41,9 @@ Complete applications with PostgreSQL, authentication and email.
 | [Kiln](templates/kiln) | A full-stack SaaS starter with authentication, Stripe billing, analytics and a customer dashboard. | [Open](https://tl01.njs.demo.templateempire.io) |
 | [Nexus](templates/nexus) | A full-stack, invite-only admin dashboard with roles, audit logging and data tools. | [Open](https://tl02.njs.demo.templateempire.io) |
 | [Inkwell](templates/inkwell) | A full-stack blog with an editorial admin area, comments and content analytics. | Run it locally |
-| [Velora](templates/velora) | A full-stack online shop with products, cart, guest checkout, stock, orders and discount codes. | Run it locally |
-| [Slotfen](templates/slotfen) | A full-stack booking app with services, opening hours, a public booking page and reminders. | Run it locally |
-| [Dealfen](templates/dealfen) | A full-stack CRM with a deal board, contacts, companies, activity and a weighted forecast. | Run it locally |
+| [Velora](templates/velora) | A full-stack online shop with products, cart, guest checkout, stock, orders and discount codes. | [Open](https://tl04.njs.demo.templateempire.io) |
+| [Slotfen](templates/slotfen) | A full-stack booking app with services, opening hours, a public booking page and reminders. | [Open](https://tl05.njs.demo.templateempire.io) |
+| [Dealfen](templates/dealfen) | A full-stack CRM with a deal board, contacts, companies, activity and a weighted forecast. | [Open](https://tl09.njs.demo.templateempire.io) |
 
 ## Use one
 

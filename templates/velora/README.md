@@ -2,6 +2,8 @@
 
 A full-stack online shop with a storefront, checkout, orders and stock control.
 
+**Live demo:** [tl04.njs.demo.templateempire.io](https://tl04.njs.demo.templateempire.io)
+
 ![Velora home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

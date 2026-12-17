@@ -2,6 +2,8 @@
 
 A full-stack CRM with a deal board, contacts, companies, follow-ups and reports.
 
+**Live demo:** [tl09.njs.demo.templateempire.io](https://tl09.njs.demo.templateempire.io)
+
 ![Dealfen home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.

@@ -86,7 +86,7 @@ export function NotificationBell() {
       <button
         onClick={() => setOpen(!open)}
         className="relative rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        aria-label="Notifications"
+        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount > 9 ? '9+' : unreadCount} unread` : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="dialog"
       >
