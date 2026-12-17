@@ -1,0 +1,710 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Tailwind v4 Token Bindings ────────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-geist-sans);
+  --font-body: var(--font-inter);
+
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-muted: var(--bg-elevated);
+  --color-muted-foreground: var(--text-secondary);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-primary: var(--brand-indigo);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--bg-elevated);
+  --color-secondary-foreground: var(--text-primary);
+  --color-accent: var(--brand-indigo-muted);
+  --color-accent-foreground: var(--brand-indigo);
+  --color-destructive: var(--status-error);
+  --color-ring: var(--brand-indigo);
+
+  /* Severity bindings. */
+  --color-severity-success: var(--severity-success);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-error: var(--severity-error);
+  --color-severity-info: var(--severity-info);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 9999px;
+}
+
+/* ─── Light Mode (default) ──────────────────────────────────────── */
+:root {
+  /* ── Rebrand knob ──────────────────────────────────────────────
+   * Single hue dial for the whole accent identity. Change this one
+   * value to re-hue the accent ramp, every brand-indigo token, and
+   * every accent-derived ambient glow below in one move. Indigo = 270°.
+   */
+  --p-accent-hue: 270;
+
+  /* ── Accent ramp (Indigo, hue 270°) ────────────────────────── */
+  --p-accent-400: oklch(0.70 0.16 var(--p-accent-hue));
+  --p-accent-500: oklch(0.58 0.18 var(--p-accent-hue));
+  --p-accent-600: oklch(0.46 0.16 var(--p-accent-hue));
+  --p-accent-700: oklch(0.36 0.14 var(--p-accent-hue));
+
+  /* Brand — Indigo: 4.7:1 on white ✅ AA | Blue: 5.2:1 ✅ AA */
+  --brand-indigo: var(--p-accent-600);
+  --brand-indigo-hover: oklch(0.40 0.15 var(--p-accent-hue));
+  --brand-indigo-muted: oklch(0.46 0.16 var(--p-accent-hue) / 0.10);
+  --brand-indigo-glow: oklch(0.46 0.16 var(--p-accent-hue) / 0.20);
+  --brand-blue: oklch(0.48 0.17 245);
+  --brand-blue-hover: oklch(0.48 0.19 245);
+  --brand-blue-muted: oklch(0.54 0.20 245 / 0.10);
+  /* XP / streak — amber gold */
+  --brand-xp: oklch(0.49 0.12 75);
+  --brand-xp-hover: oklch(0.50 0.14 78);
+  --brand-xp-muted: oklch(0.55 0.14 78 / 0.12);
+
+  /* Skill level colours */
+  --skill-none: oklch(0.90 0.005 var(--p-accent-hue));
+  --skill-beginner: oklch(0.87 0.08 var(--p-accent-hue));
+  --skill-intermediate: oklch(0.75 0.12 var(--p-accent-hue));
+  --skill-advanced: oklch(0.55 0.16 var(--p-accent-hue));
+  --skill-expert: oklch(0.46 0.16 var(--p-accent-hue));
+
+  /* Backgrounds (ink hue 255° = accent minus 15) */
+  --bg-base: oklch(0.98 0.004 255);
+  --bg-surface: oklch(1.00 0.00 0);
+  --bg-elevated: oklch(0.96 0.005 255);
+  --bg-panel: oklch(0.97 0.005 255);
+  --bg-sidebar: oklch(0.99 0.003 255);
+
+  /* Text */
+  --text-primary: oklch(0.18 0.020 255);
+  --text-secondary: oklch(0.42 0.015 255);
+  --text-tertiary: oklch(0.50 0.012 255);
+
+  /* Borders */
+  --border-subtle: oklch(0 0 0 / 0.06);
+  --border-default: oklch(0 0 0 / 0.08);
+  --border-strong: oklch(0 0 0 / 0.16);
+  --border-hover: oklch(0 0 0 / 0.20);
+  --border-accent: oklch(0.46 0.16 var(--p-accent-hue) / 0.24);
+
+  /* Status */
+  --status-active: oklch(0.50 0.17 145);     /* green */
+  --status-away: oklch(0.49 0.12 75);        /* amber */
+  --status-info: oklch(0.54 0.20 245);       /* blue */
+  --status-offline: oklch(0.60 0.010 255);   /* gray */
+  --status-pending: oklch(0.46 0.16 var(--p-accent-hue));    /* indigo */
+  --status-error: oklch(0.48 0.17 22);       /* red */
+
+  /* Motion */
+  --ease-default: cubic-bezier(0.25, 1, 0.5, 1);   /* outQuart */
+  --ease-progress: cubic-bezier(0.65, 0, 0.35, 1);  /* inOutCubic — progress bars */
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-base: 350ms;
+  --duration-normal: 400ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.37, 0, 0.63, 1);
+
+  /* Fluid type scale */
+  --step--1: clamp(0.78rem, 0.72rem + 0.22vw, 0.88rem);
+  --step-0: clamp(0.9rem, 0.84rem + 0.22vw, 1rem);
+  --step-1: clamp(1.08rem, 0.96rem + 0.44vw, 1.28rem);
+  --step-2: clamp(1.3rem, 1.12rem + 0.72vw, 1.64rem);
+  --step-3: clamp(1.56rem, 1.28rem + 1.12vw, 2.1rem);
+  --step-4: clamp(1.87rem, 1.48rem + 1.74vw, 2.7rem);
+  --step-5: clamp(2.24rem, 1.72rem + 2.6vw, 3.46rem);
+
+  /* ── Semantic severity colours (brand-independent) ── */
+  /* Light-mode defaults — darkened for AA contrast on white-ish
+     surfaces. Dark-mode override appears in html.dark below. */
+  --severity-success: oklch(0.45 0.13 155);
+  --severity-warning: oklch(0.49 0.12 70);
+  --severity-error: oklch(0.50 0.22 27);
+  --severity-info: oklch(0.49 0.20 250);
+
+  /* ── Aliases ───────────────────────────────────────── */
+  --brand-accent:        var(--brand-indigo);
+  --brand-accent-text:   var(--p-accent-700);          /* 5.2:1 on white — AA */
+  --hover-bg:            oklch(0 0 0 / 0.06);
+  --bg-deep:             var(--bg-base);                /* base page bg */
+  --bg-glass:            oklch(1 0 0 / 0.85);           /* translucent white */
+  --border-primary:      var(--border-default);         /* default border */
+  --brand-teal:          oklch(0.65 0.12 200);          /* Python ring — cool teal, analogous to indigo 270° */
+
+  color-scheme: light;
+}
+
+/* ─── Dark Mode ─────────────────────────────────────────────────── */
+html.dark {
+  /* Indigo for dark bg — darkened for white-text button contrast */
+  --brand-indigo: oklch(0.55 0.18 var(--p-accent-hue));
+  --brand-indigo-hover: oklch(0.76 0.14 var(--p-accent-hue));
+  --brand-indigo-muted: oklch(0.70 0.16 var(--p-accent-hue) / 0.14);
+  --brand-indigo-glow: oklch(0.70 0.16 var(--p-accent-hue) / 0.24);
+  --brand-blue: oklch(0.71 0.17 245);
+  --brand-blue-hover: oklch(0.77 0.15 245);
+  --brand-blue-muted: oklch(0.71 0.17 245 / 0.14);
+  --brand-xp: oklch(0.78 0.14 78);
+  --brand-xp-hover: oklch(0.83 0.12 78);
+  --brand-xp-muted: oklch(0.78 0.14 78 / 0.14);
+
+  --skill-none: oklch(0.24 0.010 var(--p-accent-hue));
+  --skill-beginner: oklch(0.28 0.06 var(--p-accent-hue));
+  --skill-intermediate: oklch(0.38 0.10 var(--p-accent-hue));
+  --skill-advanced: oklch(0.52 0.14 var(--p-accent-hue));
+  --skill-expert: oklch(0.66 0.16 var(--p-accent-hue));
+
+  /* Ink backgrounds (hue 255° = accent minus 15) */
+  --bg-base: oklch(0.11 0.012 255);
+  --bg-surface: oklch(0.14 0.012 255);
+  --bg-elevated: oklch(0.18 0.010 255);
+  --bg-panel: oklch(0.12 0.010 255);
+  --bg-sidebar: oklch(0.13 0.011 255);
+
+  --text-primary: oklch(0.94 0.006 255);
+  --text-secondary: oklch(0.74 0.010 255);
+  --text-tertiary: oklch(0.63 0.010 255);
+
+  --border-subtle: oklch(1 0 0 / 0.07);
+  --border-default: oklch(1 0 0 / 0.08);
+  --border-strong: oklch(1 0 0 / 0.16);
+  --border-hover: oklch(1 0 0 / 0.24);
+  --border-accent: oklch(0.70 0.16 var(--p-accent-hue) / 0.28);
+
+  --status-active: oklch(0.70 0.17 145);
+  --status-away: oklch(0.78 0.14 78);
+  --status-info: oklch(0.71 0.17 245);
+  --status-offline: oklch(0.46 0.008 255);
+  --status-pending: oklch(0.70 0.16 var(--p-accent-hue));
+  --status-error: oklch(0.65 0.18 22);
+
+  /* Brighten severity tokens for AA contrast on dark surfaces. */
+  --severity-success: oklch(0.72 0.17 155);
+  --severity-warning: oklch(0.75 0.18 85);
+  --severity-error: oklch(0.63 0.24 27);
+  --severity-info: oklch(0.65 0.15 250);
+
+  /* ── Aliases (dark) ───────────────────────────────── */
+  --brand-accent:        var(--brand-indigo);          /* already dark-tuned above */
+  --brand-accent-text:   var(--p-accent-400);           /* 7.2:1 contrast on dark */
+  --hover-bg:            oklch(1 0 0 / 0.06);
+  --bg-deep:             var(--bg-base);
+  --bg-glass:            oklch(0.14 0.012 255 / 0.80);  /* translucent ink-surface */
+  --border-primary:      var(--border-default);
+  --brand-teal:          oklch(0.72 0.13 200);          /* lighter teal for dark bg */
+
+  color-scheme: dark;
+}
+
+/* ─── Base Resets ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "calt" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+::selection {
+  background: var(--brand-indigo-muted);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-indigo);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+/* ─── Content Visibility ────────────────────────────────────────── */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
+
+/* ─── Panel utility ─────────────────────────────────────────────── */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.panel-filled {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+/* ─── Glow / ring effect ────────────────────────────────────────── */
+.ring-accent {
+  box-shadow: 0 0 0 1px var(--border-accent), 0 4px 20px var(--brand-indigo-glow);
+}
+
+/* ─── Skill level cell ──────────────────────────────────────────── */
+.skill-none         { background: var(--skill-none); }
+.skill-beginner     { background: var(--skill-beginner); }
+.skill-intermediate { background: var(--skill-intermediate); }
+.skill-advanced     { background: var(--skill-advanced); }
+.skill-expert       { background: var(--skill-expert); }
+
+/* ─── XP progress bar ───────────────────────────────────────────── */
+.xp-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--brand-indigo), var(--brand-blue));
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+/* ─── CSS-first entry animations ─────────────────────────────────── */
+/*
+ * Use Motion / GSAP only when an animation responds to runtime state (drag,
+ * scroll position with feedback, gesture, route transition). For declarative
+ * entry / hover / scroll-snap effects, use these `.animate-*` utility classes —
+ * they ship zero JS and don't block React hydration on the critical path.
+ */
+
+/* Cascade rule: use Transform Level 2 `translate` / `scale` longhands here
+   (NOT the `transform` shorthand). Tailwind v4's `scale-*` / `translate-*`
+   utilities also write to these longhands. If we used `transform: ...` the
+   shorthand would clobber Tailwind's `scale-105` / `hover:translate-y-1`
+   utilities on the same element. Longhands compose cleanly.
+
+   Browser baseline: Transform Level 2 longhands (`translate`, `scale`,
+   `rotate`) are universally supported across this kit's target baseline —
+   Chrome 111+, Safari 16.2+, Firefox 113+ (same baseline as `color-mix()`
+   documented on `.shiny-text` below, and OKLCH colour tokens). No
+   `@supports (translate: 0)` fallback needed. */
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; scale: 0.9; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* `backwards` fill-mode applies the `from` state during any `animation-delay`
+   (so staggered elements don't FOUC) but releases longhand props once the
+   animation ends — so hover / active transforms on the element work. `both`
+   would pin the final `to` state and lock the element out of subsequent
+   utility-driven transforms. */
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out backwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none;
+  }
+}
+
+/* ─── Shiny text shimmer ─────────────────────────────────────────── */
+/* Continuous gradient sweep across text. Custom-property hooks let the
+   consumer tune the angle (`--shiny-spread`) and cycle duration
+   (`--shiny-speed`) per instance without bespoke classes. The color-mix
+   stop adapts to the parent text colour so the shimmer fits any surface.
+   Reduced-motion override below disables the sweep and falls back to
+   flat text in the inherited colour. */
+
+@keyframes shiny-sweep {
+  0%   { background-position: 150% center; }
+  100% { background-position: -50% center; }
+}
+
+/* @supports gate: the gradient + background-clip:text effect relies on
+   color-mix(), which is unavailable in older engines (Chrome <111,
+   Safari <16.2, Firefox <113). Engines that don't support color-mix()
+   fall through with the consumer's text colour intact (no shimmer, no
+   transparency). No base `color` declaration on `.shiny-text` itself —
+   that would shadow any `text-*` Tailwind utility on the same element. */
+
+@supports (color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .shiny-text {
+    background-image: linear-gradient(
+      var(--shiny-spread, 100deg),
+      currentColor 0%,
+      currentColor 35%,
+      color-mix(in srgb, currentColor 20%, transparent) 50%,
+      currentColor 65%,
+      currentColor 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* `-webkit-text-fill-color: transparent` is the only correct way to
+       make the text fill transparent: it does NOT affect `currentColor`
+       resolution, so the gradient stops above keep the consumer's text
+       colour. Cross-engine support: Chrome/Edge/Safari/Firefox 49+. A
+       previous version of this rule also set `color: transparent`, which
+       made every `currentColor` stop resolve to transparent and erased
+       the gradient entirely — the text rendered invisible. */
+    -webkit-text-fill-color: transparent;
+    animation: shiny-sweep var(--shiny-speed, 2.5s) linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text {
+    animation: none;
+    background-image: none;
+    /* Revert only the text-fill transparency. `color` is untouched in
+       the base rule so reverting here would clobber any `text-*`
+       utility on the element. */
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ─── Progress Fill Animation ──────────────────────────────────────────────── */
+
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.progress-fill {
+  animation: progress-fill 1s var(--ease-progress) both;
+}
+
+/* ─── Level-Up Celebration ─────────────────────────────────────────────────── */
+
+@keyframes level-up {
+  from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+  50%  { transform: scale(1.1) rotate(2deg); }
+  to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.level-up {
+  animation: level-up 0.5s var(--ease-default) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill { animation: none; }
+  .level-up      { animation: none; }
+}
+
+/* ─── Card Highlighter ─────────────────────────────────────────── */
+.card-highlighter-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-highlighter-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    oklch(1 0 0 / 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  transition: background 150ms;
+}
+
+  /* ─── Skill Ring Animations ──────────────────────────────────── */
+
+  @keyframes ring-reveal {
+    from { stroke-dashoffset: var(--ring-circumference); }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  @keyframes count-up-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes skill-label-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Ring pct counters — initially hidden, revealed by GSAP */
+  .ring-pct { display: inline-block; min-width: 1.5ch; text-align: right; }
+
+  /* Badge glow for active skills */
+  .skill-active-glow {
+    box-shadow: 0 0 8px oklch(0.65 0.18 145 / 0.4);
+  }
+
+  /* Smooth progress bar transitions */
+  .progress-bar-track {
+    overflow: hidden;
+    border-radius: var(--radius-full);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring-pct { opacity: 1; }
+  }
+
+/* ─── View Transitions (theme change) ──────────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ─── Accessibility: respect user motion preference ─────────────── */
+/* Global safety net for all CSS animations / transitions (including the
+   `.animate-*` utilities and any future animation that ships without a
+   per-utility reduce override). The per-utility `animation: none` blocks
+   above are still kept for semantic clarity, but this catches any
+   animation/transition declaration we forgot to gate.
+
+   NB: also zeros out animation-delay / transition-delay. Without this,
+   utilities that combine a non-trivial delay with `animation-fill-mode:
+   backwards|both` (most stagger / entry utilities) would leave reduced-
+   motion users staring at hidden content until the (now near-zero)
+   animation finally ticks — defeating the entire safety net. Forcing
+   delay to 0 guarantees the animation reaches its final state on the
+   first frame. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Semantic colour tokens (de-obfuscated, theme-invariant) ──────
+ * These tokens carry their own fixed hues by intent and do NOT cascade
+ * from --p-accent-hue:
+ *   • Accent glow that DOES cascade is --glow-spotlight-accent below.
+ *   • Status glows (success / danger) stay on their semantic hue so
+ *     they read as green/red regardless of the brand accent.
+ *   • --viz-* are categorical data-viz hues for avatars / skill rings /
+ *     progress gradients — kept distinct on purpose so categories stay
+ *     distinguishable; intentionally NOT brand-derived.
+ *   • --mask-fill is an opaque white used only as a CSS mask source.
+ *   • --glow-cursor-fallback is the cursor-glow radial fallback colour.
+ *   • --glow-spotlight is the warm default spotlight-card tint.
+ * Solid accent / brand-blue / brand-xp literals were folded back onto the
+ * existing --brand-indigo / --brand-blue(-muted) / --brand-xp tokens at
+ * their call sites — no alias needed here.
+ */
+:root {
+  /* Accent-cascaded ambient glow (spotlight border tint) */
+  --glow-spotlight-accent: oklch(0.46 0.16 var(--p-accent-hue) / 0.12);
+
+  /* Status glows — fixed semantic hues */
+  --glow-danger-soft: oklch(0.48 0.17 22 / 0.10);   /* red — error badge fill */
+  --glow-success: oklch(0.74 0.19 142 / 0.30);      /* green — dramatic pulse */
+  --glow-success-strong: oklch(0.74 0.19 142 / 0.60);
+
+  /* Warm default spotlight tint (theme-invariant) */
+  --glow-spotlight: oklch(0.70 0.15 75 / 0.15);
+
+  /* Cursor-glow radial fallback (used when --color-primary is unset) */
+  --glow-cursor-fallback: oklch(0.74 0.19 142);
+
+  /* Categorical data-viz hues (avatars, skill rings, progress gradients) */
+  --viz-green: oklch(0.52 0.17 145);
+  --viz-cyan: oklch(0.52 0.17 195);
+  --viz-orange: oklch(0.62 0.16 56);
+  --viz-magenta: oklch(0.65 0.18 340);
+  --viz-indigo: oklch(0.68 0.18 264);
+  /* Fixed avatar/initials fills — theme-invariant so white initials clear
+     WCAG AA (≥4.5:1) in BOTH modes. Do NOT use theme-split --brand-blue /
+     --brand-xp for white-text fills: those lighten in dark mode (L0.71/0.78)
+     and drop white-on-fill to ~2.6:1 / ~2.0:1. */
+  --viz-blue: oklch(0.54 0.20 245);
+  --viz-amber: oklch(0.55 0.14 78);
+  --viz-green-bright: oklch(0.70 0.15 145);
+
+  /* Opaque white CSS mask source */
+  --mask-fill: oklch(1 0 0);
+}
+
+/* ─── Skeleton shimmer (accent-tinted loading state) ────────────────
+   Skeleton block ships from src/components/ui/skeleton.tsx. The block
+   itself is the rounded surface; the ::before sweep is a brand-tinted
+   gradient that translates from -100% to 100% across the block. Both
+   keyframe endpoints are defined explicitly so the sweep is independent
+   of any inherited `translate` / `transform` longhand on the element.
+   Gated by prefers-reduced-motion: no-preference so reduced-motion
+   users get a static, accent-tinted placeholder — no sweep, no pulse —
+   matching the kit's global reduced-motion strategy (true alternative,
+   not blanket suppression). */
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.skeleton-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--brand-accent) 18%, transparent),
+    transparent
+  );
+  transform: translateX(0%);
+}
+
+@keyframes skeleton-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block::before {
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/*
+ * ─── Form autofill colour override ──────────────────────────────────
+ * Chrome / Edge / Safari paint a yellow background and dark text on autofilled
+ * inputs by default. The inset box-shadow hack is the only reliable way to
+ * override autofill bg in WebKit/Blink (autofill bypasses `background-color`).
+ * `-webkit-text-fill-color` forces text to the kit's text token. `transition:
+ * background-color 9999s` defers the browser's animated autofill swap so the
+ * box-shadow trick wins visually. Applies to <input>, <textarea>, and <select>.
+ *
+ * Firefox uses `:-moz-autofill` (legacy) and the standardised `:autofill`
+ * pseudo-class (Firefox 86+); covering both ensures parity. Firefox does not
+ * paint a yellow background so the box-shadow trick is moot there — the colour
+ * fixes are still useful as belt-and-braces.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-elevated) inset;
+  caret-color: var(--text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill,
+input:autofill,
+textarea:autofill,
+select:autofill {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+
+/* aria-invalid override — when the field is in error state, the global
+   focus rules would mask the Input primitive's severity-error styling.
+   This selector wins by specificity (aria-invalid="true" is more specific
+   than the bare focus rule) and keeps the validation signal visible
+   during focus. */
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus,
+input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--severity-error);
+}
+
+/* Text and icons on top of --brand-accent fills */
+:root {
+  --on-accent: oklch(1 0 0);
+}
+
+/* Skill level labels: text colour follows the fill in each theme */
+.skill-none,
+.skill-beginner,
+.skill-intermediate { color: var(--text-primary); }
+.skill-advanced { color: oklch(1 0 0); }
+.skill-expert { color: oklch(1 0 0); }
+html.dark .skill-expert { color: oklch(0.16 0.02 255); }

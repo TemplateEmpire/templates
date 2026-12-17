@@ -1,7 +1,7 @@
 # Template Empire
 
-Fifteen production Next.js templates, now open source: twelve UI kits and three
-full-stack starters. Most were sold at templateempire.io until December 2026.
+Twenty production Next.js templates, now open source: seventeen UI kits and three
+full-stack starters. Eleven of them were sold at templateempire.io until December 2026.
 Everything here is free to use under the MIT licence.
 
 ## UI kits
@@ -23,6 +23,11 @@ static files. They run on sample data and have no backend.
 | [SpendArc](templates/spendarc) | A marketing site and finance dashboard for a company card and spend control product. | [Open](https://ui05.njs.demo.templateempire.io) |
 | [Orbit](templates/orbit) | A marketing site and project workspace with boards, timelines and sprints. | [Open](https://ui13.njs.demo.templateempire.io) |
 | [Motif](templates/motif) | A portfolio site for a design studio or agency, with case studies. | [Open](https://ui15.njs.demo.templateempire.io) |
+| [Ascend](templates/ascend) | A marketing site, admin dashboard and learner portal for an online learning or staff training product. | Run it locally |
+| [Leasemoor](templates/leasemoor) | A marketing site, agent dashboard, tenant portal and public listings for a property or lettings product. | Run it locally |
+| [Routewold](templates/routewold) | A marketing site, operations console, driver portal and customer tracking page for a fleet or delivery product. | Run it locally |
+| [Casewold](templates/casewold) | A marketing site and practice management dashboard for law firms. | Run it locally |
+| [Tendholt](templates/tendholt) | A marketing site and bookings dashboard for salons, therapists, trainers and other appointment-based businesses. | Run it locally |
 
 ## Full-stack templates
 

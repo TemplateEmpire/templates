@@ -20,7 +20,8 @@ None of those fonts are stored in this repository.
 
 - Base components in `src/components/ui` started from
   [shadcn/ui](https://github.com/shadcn-ui/ui), MIT, Copyright (c) 2023 shadcn.
-  `src/app/shadcn.css` in Aria, Locale, Mise and Rift is taken from the same
+  `src/app/shadcn.css` in Aria, Casewold, Locale, Mise, Rift and
+  Tendholt is taken from the same
   project.
 
 ## Packages
@@ -37,6 +38,7 @@ Apache-2.0. One to know about:
 - Product videos and screenshots in Aria, PulseCare, ShieldOps and TerraLedger are
   recordings of the templates themselves.
 - The heartbeat videos in PulseCare (`heartbeat_pulse_*`) were generated with AI.
+- The building and room drawings in Leasemoor are original and covered by the MIT licence.
 - The bank card video in SpendArc (`card_hero.webm`) was generated with AI.
 
 All people, companies, quotes and figures in the templates are invented.

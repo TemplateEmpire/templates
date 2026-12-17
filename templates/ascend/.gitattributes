@@ -1,0 +1,29 @@
+# Normalize all text files to LF in the repo and the working tree.
+# Added after a line-ending sweep (de-obfuscation work flipped many files);
+# LF everywhere eliminates CRLF/LF churn and matches prettier / ESLint / Linux CI.
+* text=auto eol=lf
+
+# Binary assets — never normalize or diff as text.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+*.pdf   binary
+*.zip   binary
+*.mp4   binary
+*.webm  binary
+*.mov   binary
+*.glb   binary
+*.gltf  binary
+*.hdr   binary
+*.exr   binary
+*.bin   binary
+*.ktx2  binary
