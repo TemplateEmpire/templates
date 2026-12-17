@@ -166,15 +166,16 @@ export function PortalShell({ children }: PortalShellProps) {
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                 )}
                 aria-expanded={avatarMenuOpen}
-                aria-label="Account menu"
+               
               >
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-foreground font-semibold text-xs">
+                <div aria-hidden="true" className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-foreground font-semibold text-xs">
                   EH
                 </div>
                 <span className="text-sm font-medium text-foreground hidden xl:inline">
                   Eleanor
                 </span>
                 <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', avatarMenuOpen && 'rotate-180')} />
+                <span className="sr-only">Account menu</span>
               </button>
 
               <AnimatePresence>

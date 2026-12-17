@@ -153,7 +153,7 @@ export function Features() {
             }}
           >
             Built for hosts who run{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               more than one place
             </span>
           </h2>

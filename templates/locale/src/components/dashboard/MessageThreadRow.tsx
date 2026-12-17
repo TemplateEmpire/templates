@@ -65,7 +65,6 @@ export function MessageThreadRow({
       type="button"
       onClick={onClick}
       aria-pressed={isActive}
-      aria-label={`Message thread with ${guestName} via ${channelLabel}, ${propertyName}${unread ? ", unread" : ""}`}
       className={cn(
         "group flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors",
         isActive
@@ -80,7 +79,7 @@ export function MessageThreadRow({
           className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-semibold"
           style={{
             background: "color-mix(in oklch, var(--brand-accent) 18%, transparent)",
-            color: "var(--brand-accent)",
+            color: "var(--brand-accent-text)",
             border: "1px solid color-mix(in oklch, var(--brand-accent) 30%, transparent)",
           }}
           aria-hidden="true"
@@ -132,6 +131,7 @@ export function MessageThreadRow({
         >
           {message.snippet}
         </p>
+        {unread && <span className="sr-only">Unread</span>}
       </div>
     </button>
   );

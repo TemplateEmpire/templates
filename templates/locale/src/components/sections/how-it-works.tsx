@@ -160,7 +160,7 @@ function ReviewVisual() {
             <Star
               key={i}
               className="h-2.5 w-2.5 fill-current"
-              style={{ color: "var(--brand-accent)" }}
+              style={{ color: "var(--brand-accent-text)" }}
               aria-hidden="true"
             />
           ))}
@@ -237,7 +237,7 @@ export function HowItWorks() {
             }}
           >
             From listing to{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               five-star review
             </span>
           </h2>

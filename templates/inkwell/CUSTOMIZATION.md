@@ -55,21 +55,17 @@ Hue reference:
 
 ## 3. Fonts
 
-Display font (headings) is exposed through `--font-display-family` in `src/app/globals.css`.
-The template does not fetch Google Fonts at runtime and do not bundle Lora, Inter, or
-Fira Code by default. The named families are local-first preference tokens with system
-fallbacks, so the browser uses them only when you self-host the files or the user has
-the fonts installed locally.
+Inter (body text) and Lora (headings) ship with the template in `src/app/fonts`, each with its SIL Open Font License. They load through `next/font/local` in `src/app/layout.tsx`, so nothing is fetched from Google Fonts or any other outside service.
+
+The display font is exposed through `--font-display-family` in `src/app/globals.css`:
 
 ```css
 :root {
-  --font-display-family: "Lora", var(--font-sans);
+  --font-display-family: var(--font-lora), Georgia, serif;
 }
 ```
 
-If you need to guarantee a specific typeface, self-host the font files in `public/fonts`,
-add an `@font-face` block in `src/app/globals.css`, then point `--font-display-family`
-at that family name.
+To use another typeface, add its `.woff2` file (and licence) to `src/app/fonts`, load it with `localFont` in `src/app/layout.tsx` under a new CSS variable, then point `--font-display-family` or `--font-sans` at that variable.
 
 ## 4. Logo
 

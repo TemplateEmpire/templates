@@ -79,7 +79,7 @@ export function MenuItemCard({
     <article
       className={`relative rounded-xl border p-4 transition-all ${
         item.is86d
-          ? "border-[var(--severity-error)]/30 bg-(--bg-elevated)/50 opacity-65"
+          ? "border-[var(--severity-error)]/30 bg-(--bg-elevated)/50"
           : "border-white/8 bg-(--bg-elevated)"
       }`}
     >

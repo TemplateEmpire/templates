@@ -138,7 +138,7 @@ export function OccupancyTrendArea({ data, height = 220 }: OccupancyTrendAreaPro
   );
 
   return (
-    <div style={{ width: "100%", height }} aria-label="Occupancy trend over the last 30 days">
+    <div style={{ width: "100%", height }} role="img" aria-label="Occupancy trend over the last 30 days">
       <ResponsiveContainer>
         <AreaChart data={formattedData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
@@ -198,7 +198,7 @@ export function BookingSourceDonut({ data, height = 220 }: BookingSourceDonutPro
   }));
 
   return (
-    <div style={{ width: "100%", height }} className="relative" aria-label="Booking source breakdown by channel">
+    <div style={{ width: "100%", height }} className="relative" role="img" aria-label="Booking source breakdown by channel">
       <ResponsiveContainer>
         <PieChart>
           <Pie
@@ -242,7 +242,7 @@ interface LeadTimeBarProps {
 export function LeadTimeBar({ data, height = 220 }: LeadTimeBarProps) {
   const reduce = useReducedMotion();
   return (
-    <div style={{ width: "100%", height }} aria-label="Booking distribution by lead time">
+    <div style={{ width: "100%", height }} role="img" aria-label="Booking distribution by lead time">
       <ResponsiveContainer>
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <XAxis
@@ -320,7 +320,7 @@ export function TopPropertiesTable({
                   <span
                     className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold"
                     style={{
-                      color: "var(--brand-accent)",
+                      color: "var(--brand-accent-text)",
                       background: "color-mix(in srgb, var(--brand-accent) 10%, transparent)",
                     }}
                   >

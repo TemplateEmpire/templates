@@ -38,8 +38,8 @@ const AVAILABLE_DEVICES = [
 const RECENT_READINGS = [
   { id: 'R-001', label: 'Heart Rate', value: '72 bpm', source: 'Apple Watch', time: '2 hrs ago', icon: Heart, color: 'text-[color:var(--vital-hr)]', bg: 'bg-[color:var(--vital-hr)]/10' },
   { id: 'R-002', label: 'Blood Pressure', value: '118/74 mmHg', source: 'Omron', time: 'Yesterday', icon: Droplets, color: 'text-[color:var(--vital-bp)]', bg: 'bg-[color:var(--vital-bp)]/10' },
-  { id: 'R-003', label: 'Steps', value: '8,432', source: 'Apple Watch', time: 'Today', icon: Footprints, color: 'text-[color:var(--vital-spo2)]', bg: 'bg-[color:var(--vital-spo2)]/10' },
-  { id: 'R-004', label: 'Sleep', value: '7h 23m', source: 'Apple Watch', time: 'Last night', icon: MoonIcon, color: 'text-[color:var(--vital-weight)]', bg: 'bg-[color:var(--vital-weight)]/10' },
+  { id: 'R-003', label: 'Steps', value: '8,432', source: 'Apple Watch', time: 'Today', icon: Footprints, color: 'text-[color:var(--vital-spo2-text)]', bg: 'bg-[color:var(--vital-spo2)]/10' },
+  { id: 'R-004', label: 'Sleep', value: '7h 23m', source: 'Apple Watch', time: 'Last night', icon: MoonIcon, color: 'text-[color:var(--vital-weight-text)]', bg: 'bg-[color:var(--vital-weight)]/10' },
   { id: 'R-005', label: 'Resting HR', value: '64 bpm', source: 'Apple Watch', time: 'This morning', icon: Heart, color: 'text-[color:var(--vital-hr)]', bg: 'bg-[color:var(--vital-hr)]/10' },
 ];
 

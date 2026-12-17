@@ -172,7 +172,7 @@ export function DashboardHeaderActions() {
         <button
           ref={profileTriggerRef}
           type="button"
-          aria-label="Account menu"
+         
           aria-controls="dashboard-account-menu"
           aria-expanded={profileOpen}
           aria-haspopup="dialog"
@@ -184,7 +184,7 @@ export function DashboardHeaderActions() {
           className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)] lg:min-w-0 lg:justify-start"
         >
           {/* DEMO_CONTENT */}
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-accent)] text-[10px] font-bold text-[var(--bg-deep)]">
+          <div aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-accent)] text-[10px] font-bold text-[var(--bg-deep)]">
             S
           </div>
           <div className="hidden text-left lg:block">
@@ -194,6 +194,7 @@ export function DashboardHeaderActions() {
           <ChevronDown
             className={`hidden h-3 w-3 text-[var(--text-tertiary)] transition-transform duration-150 lg:block ${profileOpen ? "rotate-180" : ""}`}
           />
+          <span className="sr-only">Account menu</span>
         </button>
         {profileOpen && (
           <div

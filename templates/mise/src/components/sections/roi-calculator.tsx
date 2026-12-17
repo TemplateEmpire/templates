@@ -73,7 +73,7 @@ export function RoiCalculator() {
             style={{ fontSize: "clamp(1.8rem, 3vw + 0.5rem, 3rem)" }}
           >
             See what your service{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               recovers
             </span>
           </h2>
@@ -108,7 +108,7 @@ export function RoiCalculator() {
                   </label>
                   <span
                     className="font-display text-2xl font-normal"
-                    style={{ color: "var(--brand-accent)" }}
+                    style={{ color: "var(--brand-accent-text)" }}
                     aria-live="polite"
                     aria-atomic="true"
                   >
@@ -147,7 +147,7 @@ export function RoiCalculator() {
                   </label>
                   <span
                     className="font-display text-2xl font-normal"
-                    style={{ color: "var(--brand-accent)" }}
+                    style={{ color: "var(--brand-accent-text)" }}
                     aria-live="polite"
                     aria-atomic="true"
                   >
@@ -194,7 +194,7 @@ export function RoiCalculator() {
                 className="mb-1 font-display font-normal leading-none tracking-tight"
                 style={{
                   fontSize: "clamp(3rem, 6vw + 1rem, 5rem)",
-                  color: "var(--brand-accent)",
+                  color: "var(--brand-accent-text)",
                   textShadow: "0 0 60px color-mix(in oklch, var(--brand-accent) 30%, transparent)",
                 }}
                 aria-live="polite"

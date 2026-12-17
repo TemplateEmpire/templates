@@ -218,12 +218,8 @@ export function LiveActivityRail({
         ) : null}
       </header>
 
-      <ol
-        role="log"
-        aria-live="polite"
-        aria-relevant="additions"
-        className="flex flex-col gap-2.5"
-      >
+      <div role="log" aria-live="polite" aria-relevant="additions">
+      <ol className="flex flex-col gap-2.5">
         <AnimatePresence initial={false}>
           {feed.map((event) => {
             const Icon = event.iconName ? ICON_MAP[event.iconName] : null;
@@ -270,6 +266,7 @@ export function LiveActivityRail({
           })}
         </AnimatePresence>
       </ol>
+      </div>
     </section>
   );
 }

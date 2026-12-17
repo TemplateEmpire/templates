@@ -63,7 +63,7 @@ export function Cta() {
                 style={{ fontSize: "clamp(2rem, 3.5vw + 0.5rem, 3.4rem)", fontWeight: 400, lineHeight: "1.05" }}
               >
                 Every cover. Every shift.{" "}
-                <span className="italic" style={{ color: "var(--brand-accent)" }}>
+                <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
                   One workspace.
                 </span>
               </h2>
@@ -114,7 +114,7 @@ function CtaOrnament({ className = "" }: { className?: string }) {
       viewBox="0 0 220 14"
       className={className}
       aria-hidden="true"
-      style={{ color: "var(--brand-accent)", opacity: 0.55 }}
+      style={{ color: "var(--brand-accent-text)", opacity: 0.55 }}
     >
       <line x1="0" y1="7" x2="84" y2="7" stroke="currentColor" strokeWidth="1" />
       <circle cx="92" cy="7" r="1.5" fill="currentColor" />

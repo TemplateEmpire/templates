@@ -131,7 +131,7 @@ export function PricingPreview() {
             }}
           >
             Per-host pricing,{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               not per-booking
             </span>
           </h2>

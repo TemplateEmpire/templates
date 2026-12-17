@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import { headers } from 'next/headers';
 import { Toaster } from '@/components/ui/sonner';
 import { ThemeProvider } from '@/components/layout/theme-provider';
@@ -9,6 +10,19 @@ import './globals.css';
 
 /** Demo mode keeps the site out of search engines. See .env.example. */
 const IS_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const lora = localFont({
+  src: './fonts/lora-latin-wght-normal.woff2',
+  variable: '--font-lora',
+  weight: '400 700',
+  display: 'swap',
+});
 export const metadata: Metadata = {
   title: SITE_CONFIG.productTagline
     ? `${SITE_CONFIG.productName} | ${SITE_CONFIG.productTagline}`
@@ -33,7 +47,7 @@ export default async function RootLayout({
   const nonce = requestHeaders.get('x-nonce') ?? undefined;
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" data-preset="inkwell" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${lora.variable}`} data-scroll-behavior="smooth" data-preset="inkwell" suppressHydrationWarning>
       <head>
         <ThemeScript nonce={nonce} />
       </head>

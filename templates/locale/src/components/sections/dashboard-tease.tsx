@@ -308,7 +308,7 @@ function HousekeepingPane() {
             >
               <Icon className="h-2.5 w-2.5" aria-hidden="true" />
               {cfg.label}
-              <span className="tabular-nums opacity-80">{counts[status]}</span>
+              <span className="tabular-nums">{counts[status]}</span>
             </span>
           );
         })}
@@ -524,7 +524,7 @@ export function DashboardTease() {
             }}
           >
             One screen for{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               every property, every channel
             </span>
           </h2>

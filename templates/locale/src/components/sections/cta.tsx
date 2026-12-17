@@ -66,7 +66,7 @@ export function Cta() {
               >
                 <Home
                   className="h-7 w-7"
-                  style={{ color: "var(--brand-accent)" }}
+                  style={{ color: "var(--brand-accent-text)" }}
                   strokeWidth={2}
                 />
               </div>

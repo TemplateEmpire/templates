@@ -51,12 +51,12 @@ export function DashboardHeaderLeading({
         <div className="flex-1" />
         <button
           type="button"
-          aria-label="Search"
           onClick={() => globalThis.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))}
           className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-[var(--border-primary)] bg-[var(--bg-elevated)] px-3 text-xs text-[var(--text-tertiary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)] sm:min-w-0 sm:justify-start sm:px-3"
         >
           <span className="hidden sm:inline">Search...</span>
-          <kbd className="font-mono text-[10px]">Cmd K</kbd>
+          <span className="sr-only sm:hidden">Search</span>
+          <kbd aria-hidden="true" className="font-mono text-[10px]">Cmd K</kbd>
         </button>
       </div>
     </>

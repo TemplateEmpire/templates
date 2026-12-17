@@ -23,7 +23,7 @@ const BOARD_MEMBERS = [
     name: "Dr. Priya Nair, MD",
     role: "Chief Medical Advisor",
     credential: "Former VP Digital Health, academic medical centre",
-    color: "bg-primary/10 text-primary dark:bg-primary/40 dark:text-primary",
+    color: "bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary",
     bio: `Dr. Nair spent 12 years leading digital health transformation at an academic medical centre before joining ${SITE_CONFIG.name}'s board. Her work pioneered the clinical validation frameworks now used across our platform.`,
   },
   {
@@ -31,7 +31,7 @@ const BOARD_MEMBERS = [
     name: "Dr. Michael Torres, MD, MBA",
     role: "Clinical Operations Advisor",
     credential: "20+ years Emergency Medicine",
-    color: "bg-primary/10 text-primary dark:bg-primary/40 dark:text-primary",
+    color: "bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary",
     bio: "With two decades in emergency medicine and healthcare administration, Dr. Torres brings ground-level clinical insight to every product decision. He chairs our clinical workflow safety committee.",
   },
   {
@@ -39,7 +39,7 @@ const BOARD_MEMBERS = [
     name: "Dr. Yuki Tanaka, PhD",
     role: "Health Informatics Advisor",
     credential: "Health standards working group contributor",
-    color: "bg-primary/10 text-primary dark:bg-primary/40 dark:text-primary",
+    color: "bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary",
     bio: `Dr. Tanaka is a core contributor to health data interoperability specifications and serves on multiple standards bodies. Her expertise ensures ${SITE_CONFIG.name} stays at the cutting edge of health data exchange.`,
   },
   {

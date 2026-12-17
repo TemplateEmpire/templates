@@ -87,7 +87,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         />
 
         {/* Page content — overlay transition clipped to content area (header + sidebar stay static) */}
-        <main id="main-content" className="relative flex-1 overflow-y-auto p-6" data-lenis-prevent>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scroll container: focusable so the keyboard can scroll it */}
+        <main id="main-content" tabIndex={0} className="relative flex-1 overflow-y-auto p-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--brand-accent)" data-lenis-prevent>
           <DashboardTransition>
             {children}
           </DashboardTransition>

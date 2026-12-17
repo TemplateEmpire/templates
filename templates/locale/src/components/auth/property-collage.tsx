@@ -65,7 +65,7 @@ export function PropertyCollage() {
               <p className="truncate text-sm font-medium text-[var(--text-primary)]">{p.name}</p>
               <p className="truncate text-xs text-[var(--text-tertiary)]">{p.city}</p>
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-xs font-semibold" style={{ color: "var(--brand-accent)" }}>
+                <span className="text-xs font-semibold" style={{ color: "var(--brand-accent-text)" }}>
                   {p.occupancy}%
                 </span>
                 <span className="text-[10px] uppercase tracking-wider text-[var(--text-tertiary)]">

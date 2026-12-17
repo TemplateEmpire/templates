@@ -183,7 +183,7 @@ export function Hero() {
               </span>
               <span
                 className="animate-fade-up inline-block italic"
-                style={{ ...staggerDelay(280), color: "var(--brand-accent)" }}
+                style={{ ...staggerDelay(280), color: "var(--brand-accent-text)" }}
               >
                 seamlessly
               </span>
@@ -232,7 +232,7 @@ export function Hero() {
               {CHANNEL_BADGES.map((name, i) => (
                 <span
                   key={name}
-                  className="animate-fade-up text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--text-primary)] opacity-55"
+                  className="animate-fade-up text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--text-secondary)]"
                   style={staggerDelay(780 + i * 40)}
                 >
                   {name}

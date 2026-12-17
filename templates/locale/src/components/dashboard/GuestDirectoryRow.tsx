@@ -50,7 +50,7 @@ export function GuestDirectoryRow({
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
         style={{
           background: "color-mix(in oklch, var(--brand-accent) 18%, transparent)",
-          color: "var(--brand-accent)",
+          color: "var(--brand-accent-text)",
           border: "1px solid color-mix(in oklch, var(--brand-accent) 30%, transparent)",
         }}
         aria-hidden="true"
@@ -111,6 +111,7 @@ export function GuestDirectoryRow({
         ) : (
           <span
             className="inline-flex h-11 w-11 items-center justify-center text-[var(--text-tertiary)] opacity-40"
+            role="img"
             aria-label="No message thread yet"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />

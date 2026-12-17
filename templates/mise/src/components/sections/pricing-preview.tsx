@@ -121,7 +121,7 @@ export function PricingPreview() {
             style={{ fontSize: "clamp(2rem, 3.2vw + 0.5rem, 3.4rem)", lineHeight: "1.08", fontWeight: 400 }}
           >
             Per-venue pricing,{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               not per-cover
             </span>
           </h2>

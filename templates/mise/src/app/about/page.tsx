@@ -68,7 +68,7 @@ export default function AboutPage() {
           </p>
           <h1 className="mb-5 font-display text-4xl font-normal tracking-tight md:text-5xl">
             Hospitality software that{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               thinks like a chef
             </span>
           </h1>
@@ -145,7 +145,7 @@ export default function AboutPage() {
                 className="rounded-2xl border border-white/6 bg-(--bg-surface) p-6 transition-colors hover:border-(--brand-accent)/20"
               >
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-(--brand-accent)/10 border border-(--brand-accent)/15">
-                  <v.icon className="h-5 w-5" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+                  <v.icon className="h-5 w-5" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 text-base font-semibold text-(--text-primary)">{v.title}</h3>
                 <p className="text-sm text-(--text-secondary) leading-relaxed">{v.description}</p>
@@ -169,7 +169,7 @@ export default function AboutPage() {
               <div key={t.year} className="grid grid-cols-[80px_1fr] gap-6 border-l-2 border-(--brand-accent)/30 pl-6 -ml-6">
                 <p
                   className="font-display font-normal"
-                  style={{ fontSize: "1.5rem", color: "var(--brand-accent)" }}
+                  style={{ fontSize: "1.5rem", color: "var(--brand-accent-text)" }}
                 >
                   {t.year}
                 </p>
@@ -201,7 +201,7 @@ export default function AboutPage() {
                 className="rounded-2xl border border-white/6 bg-(--bg-surface) p-6"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full text-base font-bold"
-                  style={{ background: "color-mix(in oklch, var(--brand-accent) 15%, transparent)", color: "var(--brand-accent)" }}>
+                  style={{ background: "color-mix(in oklch, var(--brand-accent) 15%, transparent)", color: "var(--brand-accent-text)" }}>
                   {m.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <p className="text-sm font-semibold text-(--text-primary)">{m.name}</p>

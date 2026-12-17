@@ -277,9 +277,9 @@ export function DashboardShell({ children, title }: DashboardShellProps) {
                 userMenuOpen ? "bg-accent" : "hover:bg-muted",
               )}
               aria-expanded={userMenuOpen}
-              aria-label="Account menu"
+             
             >
-              <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-foreground font-semibold text-xs shrink-0">
+              <div aria-hidden="true" className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-foreground font-semibold text-xs shrink-0">
                 SC
               </div>
               <div className="hidden sm:block text-left">
@@ -287,6 +287,7 @@ export function DashboardShell({ children, title }: DashboardShellProps) {
                 <p className="text-[11px] text-muted-foreground leading-tight">Internal Medicine</p>
               </div>
               <ChevronDown className={cn("h-3.5 w-3.5 text-muted-foreground transition-transform hidden sm:block", userMenuOpen && "rotate-180")} />
+              <span className="sr-only">Account menu</span>
             </button>
 
             <AnimatePresence>

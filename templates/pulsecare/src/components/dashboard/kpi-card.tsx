@@ -18,11 +18,11 @@ export interface KpiCardProps {
 }
 
 const COLOR_MAP: Record<KpiColor, { bg: string; text: string; badge: string }> = {
-  teal:   { bg: 'bg-primary/10',                            text: 'text-primary',                       badge: 'bg-primary/10 text-primary' },
-  red:    { bg: 'bg-[color:var(--vital-hr)]/10',            text: 'text-[color:var(--vital-hr)]',       badge: 'bg-[color:var(--vital-hr)]/10 text-[color:var(--vital-hr)]' },
-  purple: { bg: 'bg-[color:var(--vital-bp)]/10',            text: 'text-[color:var(--vital-bp)]',       badge: 'bg-[color:var(--vital-bp)]/10 text-[color:var(--vital-bp)]' },
-  blue:   { bg: 'bg-[color:var(--vital-spo2)]/10',          text: 'text-[color:var(--vital-spo2)]',     badge: 'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2)]' },
-  amber:  { bg: 'bg-[color:var(--vital-weight)]/10',        text: 'text-[color:var(--vital-weight)]',   badge: 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight)]' },
+  teal:   { bg: 'bg-primary/10',                            text: 'text-primary',                       badge: 'bg-primary/10 text-foreground' },
+  red:    { bg: 'bg-[color:var(--vital-hr)]/10',            text: 'text-[color:var(--vital-hr)]',       badge: 'bg-[color:var(--vital-hr)]/10 text-foreground' },
+  purple: { bg: 'bg-[color:var(--vital-bp)]/10',            text: 'text-[color:var(--vital-bp)]',       badge: 'bg-[color:var(--vital-bp)]/10 text-foreground' },
+  blue:   { bg: 'bg-[color:var(--vital-spo2)]/10',          text: 'text-[color:var(--vital-spo2-text)]',     badge: 'bg-[color:var(--vital-spo2)]/10 text-foreground' },
+  amber:  { bg: 'bg-[color:var(--vital-weight)]/10',        text: 'text-[color:var(--vital-weight-text)]',   badge: 'bg-[color:var(--vital-weight)]/10 text-foreground' },
 };
 
 export function KpiCard({ title, value, unit, trend, trendLabel, icon, color = 'teal' }: KpiCardProps) {

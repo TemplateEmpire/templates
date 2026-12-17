@@ -182,7 +182,7 @@ export function Features() {
             style={{ fontSize: "clamp(2rem, 3.2vw + 0.5rem, 3.4rem)", lineHeight: "1.08", fontWeight: 400 }}
           >
             Eight courses,{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               one service.
             </span>
           </h2>
@@ -343,7 +343,7 @@ function CourseOrnament({ className = "" }: { className?: string }) {
       viewBox="0 0 84 14"
       className={className}
       aria-hidden="true"
-      style={{ color: "var(--brand-accent)", opacity: 0.55 }}
+      style={{ color: "var(--brand-accent-text)", opacity: 0.55 }}
     >
       <line x1="0" y1="7" x2="32" y2="7" stroke="currentColor" strokeWidth="1" />
       <circle cx="42" cy="7" r="3" fill="none" stroke="currentColor" strokeWidth="1" />

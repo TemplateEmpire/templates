@@ -352,7 +352,6 @@ function WalkInChip({ walkIn, dimmed }: { walkIn: WalkIn; dimmed: boolean }) {
           ? "opacity-30"
           : "hover:border-(--brand-accent)/35 hover:bg-(--bg-surface) hover:shadow-[0_0_18px_var(--brand-glow)]"
       } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-accent)`}
-      aria-label={`${walkIn.guest}, party of ${walkIn.party}, waiting ${walkIn.waitMinutes} minutes${walkIn.note ? `. ${walkIn.note}` : ""}. Press Space to start dragging.`}
     >
       <div className="mb-1 flex items-start justify-between">
         <p className="font-display text-(--text-primary)" style={{ fontSize: "0.85rem", fontWeight: 500 }}>
@@ -366,17 +365,22 @@ function WalkInChip({ walkIn, dimmed }: { walkIn: WalkIn; dimmed: boolean }) {
       <div className="flex items-center gap-2 text-[10px] text-(--text-tertiary)">
         <span className="inline-flex items-center gap-1">
           <Users className="h-2.5 w-2.5" aria-hidden="true" />
+          <span className="sr-only">Party of </span>
           {walkIn.party}
         </span>
         <span aria-hidden="true">·</span>
         <span className="inline-flex items-center gap-1">
           <Clock className="h-2.5 w-2.5" aria-hidden="true" />
-          {walkIn.waitMinutes}m
+          <span className="sr-only">, waiting </span>
+          {walkIn.waitMinutes}
+          <span aria-hidden="true">m</span>
+          <span className="sr-only"> minutes</span>
         </span>
       </div>
       {walkIn.note && (
         <p className="mt-1 text-[10px] italic text-(--text-tertiary) leading-tight">{walkIn.note}</p>
       )}
+      <span className="sr-only">. Press Space to start dragging.</span>
     </div>
   );
 }
@@ -459,9 +463,6 @@ function FloorTableTile({
         type="button"
         onClick={onSelect}
         aria-pressed={selected}
-        aria-label={`Table ${table.label}, ${stateLabel}, ${
-          table.party ? `party of ${table.party}` : "open"
-        }, ${table.meta}${isDroppable && draggingActive ? ". Drop target available." : ""}`}
         className={`relative z-10 flex w-full flex-col items-start gap-1 rounded-2xl border p-4 text-left transition-all ${
           selected
             ? "border-(--brand-accent) shadow-[0_0_18px_var(--brand-glow)]"
@@ -477,11 +478,12 @@ function FloorTableTile({
             : `color-mix(in srgb, var(--severity-${sev}) 6%, var(--bg-elevated))`,
         }}
       >
-        <div className="flex w-full items-center justify-between">
+        <div className="flex w-full flex-wrap items-baseline justify-between gap-x-1.5">
           <span
             className="font-display text-base font-bold tracking-wider"
             style={{ color: `var(--severity-${sev})` }}
           >
+            <span className="sr-only">Table </span>
             {table.label}
           </span>
           <span className="text-[10px] uppercase tracking-[0.18em] text-(--text-tertiary)">
@@ -502,6 +504,7 @@ function FloorTableTile({
         >
           {stateLabel}
         </span>
+        {isDroppable && draggingActive && <span className="sr-only">Drop target available.</span>}
       </button>
     </div>
   );

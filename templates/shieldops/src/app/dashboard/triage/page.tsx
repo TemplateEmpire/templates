@@ -132,7 +132,6 @@ export default function TriagePage() {
                   draggable
                   role="button"
                   tabIndex={0}
-                  aria-label={`${alert.sev} alert: ${alert.title}. Press Enter to open details. Drag, or use the Status selector inside the drawer, to move between columns.`}
                   onDragStart={() => setDragging({ alert, from: colId })}
                   onDragEnd={() => setDragging(null)}
                   onClick={() => setSelectedAlert(alert)}
@@ -148,6 +147,7 @@ export default function TriagePage() {
                     <span className={`${SEV_BADGE[alert.sev]} text-[10px] rounded px-1.5 py-0.5 font-mono font-semibold`}>
                       {alert.sev}
                     </span>
+                    <span className="sr-only"> alert, </span>
                     <span className="text-[10px] font-mono text-muted-foreground">{alert.time} ago</span>
                   </div>
                   <p className="text-xs text-foreground/85 leading-snug mb-2">{alert.title}</p>
@@ -158,6 +158,7 @@ export default function TriagePage() {
                   {alert.iocs > 0 && (
                     <div className="mt-2 text-[10px] text-critical font-mono">{alert.iocs} IOCs</div>
                   )}
+                  <span className="sr-only">. Press Enter to open details. Drag, or use the Status selector inside the drawer, to move between columns.</span>
                 </MotionDiv>
               ))}
 

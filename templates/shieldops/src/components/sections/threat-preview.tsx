@@ -112,7 +112,7 @@ function ThreatFeedTerminal({
       ref={containerRef}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateX(0)" : "translateX(24px)",
+        transform: visible ? "translateY(0)" : "translateY(16px)",
         transition: "opacity 0.55s ease 0.1s, transform 0.55s ease 0.1s",
       }}
       className="scan-line relative rounded-xl border border-border bg-card overflow-hidden"

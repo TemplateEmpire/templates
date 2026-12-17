@@ -87,7 +87,6 @@ export default function BrandVoicePage() {
                   <button
                     type="button"
                     aria-current={isActive ? "true" : undefined}
-                    aria-label={`${profile.name}, ${status.label}, ${profile.matchScore > 0 ? `${profile.matchScore}% match` : "no match score yet"}`}
                     onClick={() => setSelectedId(profile.id)}
                     className={`w-full rounded-2xl border bg-(--bg-surface) px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-accent) ${
                       isActive

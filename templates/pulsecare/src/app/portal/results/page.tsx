@@ -135,7 +135,7 @@ export default function ResultsPage() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[color:var(--vital-spo2)]/10 shrink-0">
-                    <FlaskConical className="h-4 w-4 text-[color:var(--vital-spo2)]" aria-hidden="true" />
+                    <FlaskConical className="h-4 w-4 text-[color:var(--vital-spo2-text)]" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">{result.test}</h3>

@@ -229,7 +229,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-(--text-tertiary)">
           Don&apos;t have an account?{" "}
-          <Link href="/register/" prefetch={false} className="text-(--brand-accent-text) hover:text-(--brand-accent-text)">
+          <Link href="/register/" prefetch={false} className="text-(--brand-accent-text) underline underline-offset-4 hover:text-(--brand-accent-text)">
             Create one
           </Link>
         </p>

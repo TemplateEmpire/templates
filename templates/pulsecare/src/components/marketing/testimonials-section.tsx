@@ -139,7 +139,7 @@ function TestimonialCard({ quote, name, role, org, initials, avatarColor, rating
         <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
           <div
             className={cn(
-              "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white",
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-primary-foreground",
               avatarColor,
             )}
             aria-hidden="true"

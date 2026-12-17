@@ -73,7 +73,7 @@ export function ChannelStatusCard({
             }}
             aria-hidden="true"
           >
-            <Wifi className="h-4 w-4" style={{ color: "var(--brand-accent)" }} />
+            <Wifi className="h-4 w-4" style={{ color: "var(--brand-accent-text)" }} />
           </div>
           <div className="min-w-0">
             <h3 id={`${channel.id}-name`} className="truncate text-base font-semibold text-[var(--text-primary)]">

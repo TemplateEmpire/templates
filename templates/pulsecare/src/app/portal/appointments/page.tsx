@@ -87,7 +87,7 @@ export default function AppointmentsPage() {
                         'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full',
                         appt.mode === 'telehealth'
                           ? 'bg-primary/10 text-primary'
-                          : 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight)]',
+                          : 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight-text)]',
                       )}>
                         {appt.mode === 'telehealth' ? (
                           <Video className="h-3 w-3" aria-hidden="true" />

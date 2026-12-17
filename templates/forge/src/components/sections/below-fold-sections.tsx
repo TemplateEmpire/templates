@@ -135,7 +135,8 @@ function PlaygroundTease() {
               <div className="border-b border-[var(--border-primary)] px-4 py-3">
                 <p className="text-xs font-medium text-[var(--text-primary)]">Request body</p>
               </div>
-              <pre className="max-h-[300px] overflow-auto p-4 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+              {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scroll container: focusable so the keyboard can scroll it */}
+              <pre tabIndex={0} className="max-h-[300px] overflow-auto p-4 font-mono text-xs leading-relaxed text-[var(--text-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)]">
                 <code>{PLAYGROUND_PREVIEW.body}</code>
               </pre>
             </div>
@@ -144,7 +145,8 @@ function PlaygroundTease() {
               <div className="border-b border-[var(--border-primary)] px-4 py-3">
                 <p className="text-xs font-medium text-[var(--text-primary)]">Response body</p>
               </div>
-              <pre className="max-h-[300px] overflow-auto p-4 font-mono text-xs leading-relaxed text-[var(--status-success)]/80">
+              {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scroll container: focusable so the keyboard can scroll it */}
+              <pre tabIndex={0} className="max-h-[300px] overflow-auto p-4 font-mono text-xs leading-relaxed text-[var(--status-success)]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)]">
                 <code>{PLAYGROUND_PREVIEW.response}</code>
               </pre>
             </div>

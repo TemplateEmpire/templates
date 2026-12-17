@@ -292,7 +292,7 @@ export default function LoginPage() {
         {/* Footer */}
         <p className="mt-6 text-center text-sm text-(--text-tertiary)">
           Don&apos;t have an account?{" "}
-          <Link href="/register/" className="text-(--brand-accent) hover:text-(--brand-accent-hover)">
+          <Link href="/register/" className="text-(--brand-accent) underline underline-offset-4 hover:text-(--brand-accent-hover)">
             Create one
           </Link>
         </p>

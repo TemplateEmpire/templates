@@ -181,7 +181,7 @@ const SkeletonObservability = () => (
             "rounded px-1 font-mono text-[9px] font-bold",
             log.level === "INFO"
               ? "bg-[var(--accent-green)]/10 text-[var(--accent-green)]"
-              : "bg-[var(--p-amber-400)]/10 text-[var(--p-amber-400)]",
+              : "bg-[var(--accent-amber)]/10 text-[var(--accent-amber)]",
           )}
         >
           {log.level}

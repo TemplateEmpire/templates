@@ -111,7 +111,7 @@ export function DashboardTease() {
             style={{ fontSize: "clamp(2rem, 3.2vw + 0.5rem, 3.4rem)", lineHeight: "1.08", fontWeight: 400 }}
           >
             One workspace,{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               every service
             </span>
           </h2>
@@ -149,7 +149,7 @@ export function DashboardTease() {
                   style={{ fontSize: "1.25rem", fontWeight: 500, lineHeight: "1.15" }}
                 >
                   {pane.title}{" "}
-                  <span className="italic" style={{ color: "var(--brand-accent)" }}>
+                  <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
                     {pane.italic}
                   </span>
                 </h3>
@@ -323,7 +323,7 @@ function OrdersPane() {
               <div className="flex items-center gap-2 min-w-0">
                 <span
                   className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
-                  style={{ background: "color-mix(in srgb, var(--brand-accent) 16%, transparent)", color: "var(--brand-accent)" }}
+                  style={{ background: "color-mix(in srgb, var(--brand-accent) 16%, transparent)", color: "var(--brand-accent-text)" }}
                 >
                   <Icon className="h-3 w-3" aria-hidden="true" />
                 </span>

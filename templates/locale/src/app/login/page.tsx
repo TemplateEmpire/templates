@@ -277,7 +277,7 @@ export default function LoginPage() {
             Don&apos;t have an account?{" "}
             <Link
               href="/register/"
-              className="text-[var(--brand-accent)] hover:text-[var(--brand-accent-hover)]"
+              className="text-[var(--brand-accent)] underline underline-offset-4 hover:text-[var(--brand-accent-hover)]"
             >
               Create one
             </Link>

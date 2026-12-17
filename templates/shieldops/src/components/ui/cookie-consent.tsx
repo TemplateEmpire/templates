@@ -222,7 +222,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={saveCustom}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-(--brand-accent) px-4 text-sm font-medium text-brand-accent-foreground transition-colors hover:bg-(--brand-accent)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-surface) focus-visible:ring-(--brand-accent)"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-(--brand-accent) px-4 text-sm font-medium text-(--brand-accent-foreground) transition-colors hover:bg-(--brand-accent)/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-surface) focus-visible:ring-(--brand-accent)"
               >
                 Save preferences
               </button>

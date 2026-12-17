@@ -129,21 +129,24 @@
   --vital-bp:     oklch(0.55 0.20 293);   /* Blood pressure — purple */
   --vital-spo2:   oklch(0.58 0.20 255);   /* SpO2 — blue            */
   --vital-weight: oklch(0.70 0.17 75);    /* Weight — amber         */
+  /* Text versions of the two lightest vitals: dark enough for 4.5:1 on light tints. */
+  --vital-spo2-text:   oklch(0.50 0.19 255);
+  --vital-weight-text: oklch(0.50 0.12 70);
   --vital-temp:   oklch(0.66 0.19 45);    /* Temperature — orange   */
   --vital-resp:   oklch(0.68 0.17 150);   /* Respiration rate — sage green */
   --status-solid-foreground: oklch(0.10 0.014 200);
   --color-vital-resp: var(--vital-resp);
 
   /* Clinical status — always paired with icon + label (never colour-only) */
-  --status-normal:   oklch(0.52 0.17 145); /* Within normal range — green  */
-  --status-warning:  oklch(0.60 0.16 75);  /* Borderline / monitor — amber */
+  --status-normal:   oklch(0.48 0.15 145); /* Within normal range — green, 4.5:1 on its tints */
+  --status-warning:  oklch(0.50 0.12 70);  /* Borderline / monitor — amber, 4.5:1 on its tints */
   --status-critical: oklch(0.50 0.22 25);  /* Out of range / urgent — red  */
 
   /* ── Semantic severity colours (brand-independent, canonical) ── */
   /* Light-mode defaults — darkened for AA contrast on white-ish
      surfaces. Mirrors the kit's --status-* light/dark pattern below. */
-  --severity-success: oklch(0.51 0.17 155);
-  --severity-warning: oklch(0.55 0.16 75);
+  --severity-success: oklch(0.47 0.15 155);
+  --severity-warning: oklch(0.50 0.12 70);
   --severity-error: oklch(0.50 0.22 27);
   --severity-info: oklch(0.49 0.20 250);
 
@@ -165,7 +168,7 @@
   --card-foreground:        oklch(0.129 0.022 200);
   --popover:                oklch(1.00 0 0);
   --popover-foreground:     oklch(0.129 0.022 200);
-  --primary:                oklch(0.52 0.11 197);    /* cyan 600 — primary    */
+  --primary:                oklch(0.47 0.10 197);    /* cyan 700 — 4.5:1 on its own light tints */
   --primary-foreground:     oklch(0.97 0.03 197);    /* cyan-tinted white     */
   --secondary:              oklch(0.94 0.05 200);    /* light cyan-blue       */
   --secondary-foreground:   oklch(0.42 0.10 197);    /* dark cyan             */
@@ -222,6 +225,13 @@
   --popover:                oklch(0.15 0.016 200);
   --popover-foreground:     oklch(0.94 0.02 197);
   --primary:                oklch(0.78 0.12 197);    /* bright cyan on dark   */
+  /* Lighter vital colours so they read as text on the dark surfaces. */
+  --vital-hr:               oklch(0.70 0.19 25);
+  --vital-bp:               oklch(0.72 0.15 293);
+  --vital-spo2:             oklch(0.72 0.14 255);
+  --vital-weight:           oklch(0.80 0.14 75);
+  --vital-spo2-text:        var(--vital-spo2);
+  --vital-weight-text:      var(--vital-weight);
   --primary-foreground:     oklch(0.12 0.014 200);   /* bg — on primary       */
   --secondary:              oklch(0.18 0.018 200);   /* elevated              */
   --secondary-foreground:   oklch(0.78 0.12 197);    /* cyan 400             */

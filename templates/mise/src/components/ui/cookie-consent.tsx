@@ -209,7 +209,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={saveCustom}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-(--brand-accent) px-4 text-sm font-medium text-brand-accent-foreground transition-colors hover:bg-(--brand-accent)/90"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-(--brand-accent) px-4 text-sm font-medium text-(--on-accent) transition-colors hover:bg-(--brand-accent)/90"
               >
                 Save preferences
               </button>
