@@ -32,7 +32,7 @@ export default function MaintenancePage() {
           { label: "Total Records", value: MAINTENANCE_RECORDS.length },
           { label: "In Progress", value: inProgress },
           { label: "Scheduled", value: scheduled },
-          { label: "Total Cost", value: `£${totalCost.toLocaleString()}` },
+          { label: "Total Cost", value: `£${totalCost.toLocaleString("en-US")}` },
         ].map(({ label, value }) => (
           <div key={label} className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
             <p className="text-xs text-[var(--text-tertiary)] mb-1">{label}</p>

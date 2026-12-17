@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useCallback } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const C = {
   elec:  "var(--scope-2)",
@@ -79,7 +80,7 @@ function NodeCard({ node }: { node: FlowNode }) {
       <text x={node.x + 12} y={node.y + 20} fontSize={10.5} fontWeight={600}
         fill="var(--foreground)">{node.label}</text>
       <text x={node.x + 12} y={node.y + 36} fontSize={9.5}
-        fill="var(--muted-foreground)">{node.amount.toLocaleString()} tCO₂e</text>
+        fill="var(--muted-foreground)">{node.amount.toLocaleString("en-US")} tCO₂e</text>
     </g>
   );
 }
@@ -201,7 +202,7 @@ export default function EnergyFlowPage() {
           >
             <p className="font-medium text-foreground">{hpFrom.label} → {hpTo.label}</p>
             <p className="font-mono text-foreground mt-0.5">
-              {hp.tco2e.toLocaleString()} <span className="text-muted-foreground">tCO₂e</span>
+              {hp.tco2e.toLocaleString("en-US")} <span className="text-muted-foreground">tCO₂e</span>
             </p>
           </div>
         )}

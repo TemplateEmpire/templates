@@ -116,7 +116,7 @@ export default function AbTestingPage() {
                           </div>
                           <div>
                             <p className="text-xs text-(--muted-fg)">Sends</p>
-                            <p className="text-lg font-bold text-(--fg)">{v.sends.toLocaleString()}</p>
+                            <p className="text-lg font-bold text-(--fg)">{v.sends.toLocaleString("en-US")}</p>
                           </div>
                         </div>
                       ) : (

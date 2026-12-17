@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { MONTHLY_EMISSIONS } from "@/lib/emissions-data";
 import {
   AreaChart,
@@ -28,7 +29,7 @@ const tooltipStyle = {
 };
 
 function formatValue(v: unknown): string {
-  return `${Number(v).toLocaleString()} tCO₂e`;
+  return `${Number(v).toLocaleString("en-US")} tCO₂e`;
 }
 
 export function EmissionsChart() {
@@ -131,10 +132,10 @@ export function EmissionsChart() {
           {MONTHLY_EMISSIONS.map((row) => (
             <tr key={row.month}>
               <th scope="row">{row.month}</th>
-              <td>{row.scope1.toLocaleString()}</td>
-              <td>{row.scope2.toLocaleString()}</td>
-              <td>{row.scope3.toLocaleString()}</td>
-              <td>{(row.scope1 + row.scope2 + row.scope3).toLocaleString()}</td>
+              <td>{row.scope1.toLocaleString("en-US")}</td>
+              <td>{row.scope2.toLocaleString("en-US")}</td>
+              <td>{row.scope3.toLocaleString("en-US")}</td>
+              <td>{(row.scope1 + row.scope2 + row.scope3).toLocaleString("en-US")}</td>
             </tr>
           ))}
         </tbody>

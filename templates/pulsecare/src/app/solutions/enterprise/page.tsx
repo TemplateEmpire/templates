@@ -65,7 +65,7 @@ const CAPABILITIES = [
   {
     Icon: ShieldCheck,
     title: "Compliance & Audit Support",
-    desc: "Dedicated compliance liaison assists with HIPAA, HITRUST, and SOC 2 audit prep, plus state-specific regulatory requirements. Pre-built audit report templates.",
+    desc: "A named contact helps your team prepare for audits, with ready-made report templates.",
   },
   {
     Icon: HeadphonesIcon,

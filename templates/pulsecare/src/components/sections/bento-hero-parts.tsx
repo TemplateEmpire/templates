@@ -139,7 +139,7 @@ export function ComplianceBadges() {
     SITE_CONFIG.compliance.hipaaEnabled ? "HIPAA" : null,
     SITE_CONFIG.compliance.soc2Enabled ? "SOC 2" : null,
     SITE_CONFIG.compliance.hipaaEnabled ? "BAA-ready" : null,
-    "GDPR",
+    "Audit logs",
   ].filter(Boolean) as string[];
 
   return (

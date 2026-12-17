@@ -60,7 +60,7 @@ const DOC_CARDS = [
   {
     title: "Compliance & Privacy",
     description:
-      "HIPAA safeguards, PHI masking, audit logs, SOC 2 Type II reporting, and BAA management.",
+      "PHI masking, audit logs, access controls and reporting.",
     icon: ShieldCheck,
     href: "/dashboard/phi-masking/",
     color: "text-[color:var(--status-normal)]",

@@ -59,7 +59,7 @@ const FEATURES = [
   {
     Icon: Users,
     title: "Group Visits (Up to 8)",
-    desc: "Therapy sessions, support groups, and family conferences with up to 8 participants. Full HIPAA-compliant recording consent management.",
+    desc: "Therapy sessions, support groups, and family conferences with up to 8 participants. Recording consent is captured for every participant.",
   },
   {
     Icon: ShieldCheck,
@@ -94,7 +94,7 @@ export default function TelehealthPage() {
             <div className="animate-fade-up">
               <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
                 <Video className="h-3.5 w-3.5" aria-hidden="true" />
-                HIPAA-compliant video visits
+                Encrypted video visits
               </span>
               <h1 className="mb-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                 Telehealth That Feels Like
@@ -103,7 +103,7 @@ export default function TelehealthPage() {
               </h1>
               <p className="mx-auto max-w-xl text-lg text-muted-foreground">
                 HD video, chart overlays, e-prescribing, and group visits, all in the
-                browser, all HIPAA-compliant, all without asking patients to download
+                browser, all without asking patients to download
                 another app.
               </p>
             </div>
@@ -214,7 +214,7 @@ export default function TelehealthPage() {
               {[
                 "End-to-end encryption for every session",
                 "BAA available with qualifying plans",
-                "Infrastructure aligned to SOC 2 Type II",
+                "Encrypted in transit and at rest",
                 "State-by-state recording consent",
                 "Audit logs for every session",
                 "Automatic session timeout controls",

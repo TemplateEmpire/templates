@@ -83,10 +83,10 @@ export default function PhiSecurityPage() {
                 Security &amp; Compliance
               </span>
               <h1 className="mb-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                HIPAA Security
+                Patient data security
                 <br />
                 <span className="text-primary">
-                  Your Compliance Team Will Love
+                  your compliance team will love
                 </span>
               </h1>
               <p className="mx-auto max-w-xl text-lg text-muted-foreground">
@@ -136,7 +136,8 @@ export default function PhiSecurityPage() {
           </div>
         </section>
 
-        {/* Compliance Certifications */}
+        {/* Certifications: shown only once you enable one in SITE_CONFIG.compliance */}
+        {(SITE_CONFIG.compliance.hipaaEnabled || SITE_CONFIG.compliance.soc2Enabled) && (
         <section className="section-offscreen border-t border-border bg-card/40 py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="animate-fade-up mb-12 text-center">
@@ -180,6 +181,7 @@ export default function PhiSecurityPage() {
             </div>
           </div>
         </section>
+        )}
 
         {/* CTA */}
         <section className="section-offscreen bg-muted/50 py-16 sm:py-20">
@@ -189,9 +191,7 @@ export default function PhiSecurityPage() {
                 Security that stands up to scrutiny
               </h2>
               <p className="mb-8 text-muted-foreground">
-                Pass your next HIPAA audit with confidence. {SITE_CONFIG.name} provides
-                the technical safeguards, audit trails, and documentation your
-                compliance team needs.
+                {SITE_CONFIG.name} gives your compliance team the access controls, audit trails and exports it needs.
               </p>
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link

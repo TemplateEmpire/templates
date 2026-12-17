@@ -510,5 +510,6 @@ function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "UTC",
   });
 }

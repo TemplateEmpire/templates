@@ -240,7 +240,7 @@ export function Hero() {
               <motion.div key={label} variants={fadeUp} className="flex flex-col items-center gap-1">
                 <span className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
                   <TextScramble charset="numbers" speed={20}>
-                    {`${value.toLocaleString()}${suffix}`}
+                    {`${value.toLocaleString("en-US")}${suffix}`}
                   </TextScramble>
                 </span>
                 <span className="text-xs text-[var(--text-tertiary)] text-center">{label}</span>

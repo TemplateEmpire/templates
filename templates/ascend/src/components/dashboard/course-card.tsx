@@ -76,7 +76,7 @@ export function CourseCard({ course, className }: CourseCardProps) {
           </span>
           <span className="flex items-center gap-1">
             <Users className="h-3 w-3" aria-hidden />
-            {course.enrolled.toLocaleString()}
+            {course.enrolled.toLocaleString("en-US")}
           </span>
           <span className="flex items-center gap-1 ml-auto">
             <Star

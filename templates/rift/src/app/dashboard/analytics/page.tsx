@@ -17,7 +17,7 @@
 "use client";
 
 import { TrendingUp, BarChart3, Activity, Clock } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   Area,
   AreaChart,
@@ -243,7 +243,7 @@ export default function AnalyticsPage() {
                     {p.primaryStat.value}
                   </td>
                   <td className="px-5 py-2.5 font-mono text-sm font-bold text-(--brand-accent)">
-                    {p.score.toLocaleString()}
+                    {p.score.toLocaleString("en-US")}
                   </td>
                   <td className="px-5 py-2.5 font-mono text-xs text-(--text-secondary)">{p.matchesPlayed}</td>
                   <td className="px-5 py-2.5 font-mono text-xs text-(--text-secondary)">

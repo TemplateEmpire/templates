@@ -63,7 +63,7 @@ export default function DashboardOverviewPage() {
           value={OVERVIEW_KPIS.revenueMTD}
           prefix="$"
           icon={BarChart3}
-          sub={`vs $${OVERVIEW_KPIS.revenuePriorMonthSamePeriod.toLocaleString()} prior`}
+          sub={`vs $${OVERVIEW_KPIS.revenuePriorMonthSamePeriod.toLocaleString("en-US")} prior`}
           trend={{ deltaPct: revenueDeltaPct, positiveIsGood: true }}
         />
         <StatCard

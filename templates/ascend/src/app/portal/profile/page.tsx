@@ -43,7 +43,7 @@ export default function ProfilePage() {
 
         <div className="grid grid-cols-3 gap-4 mb-6">
           <div className="text-center panel-filled p-3">
-            <p className="text-xl font-extrabold text-(--brand-xp)">{learner.xp.toLocaleString()}</p>
+            <p className="text-xl font-extrabold text-(--brand-xp)">{learner.xp.toLocaleString("en-US")}</p>
             <p className="text-[10px] text-(--text-tertiary)">Total XP</p>
           </div>
           <div className="text-center panel-filled p-3">

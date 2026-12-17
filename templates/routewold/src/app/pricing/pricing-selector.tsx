@@ -260,7 +260,7 @@ export function PricingSelector() {
                         className="font-bold text-[var(--text-primary)]"
                         style={{ fontSize: "var(--fs-4xl)" }}
                       >
-                        ${monthly.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                        ${monthly.toLocaleString("en-US", { maximumFractionDigits: 0 })}
                       </span>
                       <span className="text-sm text-[var(--text-tertiary)]">
                         / mo est.
@@ -268,7 +268,7 @@ export function PricingSelector() {
                     </div>
                     {tier.minOrders > 0 && orders < tier.minOrders && (
                       <p className="mt-1 text-[11px] text-[var(--text-tertiary)]">
-                        Priced at {tier.minOrders.toLocaleString()} min orders.
+                        Priced at {tier.minOrders.toLocaleString("en-US")} min orders.
                       </p>
                     )}
                     <p className="mt-2 text-sm text-[var(--text-secondary)]">
@@ -345,13 +345,13 @@ function OrdersCalculator({ rangeId, orders, onOrdersChange }: CalcProps) {
             className="mt-1 font-bold text-[var(--text-primary)]"
             style={{ fontSize: "var(--fs-2xl)" }}
           >
-            {orders.toLocaleString()}
+            {orders.toLocaleString("en-US")}
           </p>
         </div>
         <div className="text-right">
           <p className="text-xs text-[var(--text-tertiary)]">Best fit</p>
           <p className="text-sm font-semibold text-[var(--accent-text)]">
-            {bestTier.tier.name} · ~${bestTier.cost.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo
+            {bestTier.tier.name} · ~${bestTier.cost.toLocaleString("en-US", { maximumFractionDigits: 0 })}/mo
           </p>
         </div>
       </div>

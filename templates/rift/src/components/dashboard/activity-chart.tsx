@@ -6,7 +6,7 @@
  */
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts";
 
 interface ActivityChartProps {
@@ -30,7 +30,7 @@ export function ActivityChart({ values }: ActivityChartProps) {
     // label is the entire announced equivalent.
     <div
       role="img"
-      aria-label={`30-day match activity area chart, ${total.toLocaleString()} matches total, peak ${peak.toLocaleString()} matches on day ${data.findIndex((d) => d.matches === peak) + 1}.`}
+      aria-label={`30-day match activity area chart, ${total.toLocaleString("en-US")} matches total, peak ${peak.toLocaleString("en-US")} matches on day ${data.findIndex((d) => d.matches === peak) + 1}.`}
       className="h-[140px] w-full"
     >
       <div aria-hidden="true" className="h-full w-full">

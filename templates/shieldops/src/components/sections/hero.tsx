@@ -11,7 +11,7 @@ import { ThreatCounter } from "@/components/ui/threat-counter";
 import { TextScramble } from "@/components/ui/text-scramble";
 import { RadarBg } from "@/components/ui/radar-bg";
 import { useSplitReveal, useParallaxLayers, usePathDraw } from "@/lib/gsap-toolkit";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { StarBorder } from "@/components/ui/star-border";
 import { HERO_STAR_OKLCH } from "./hero-data";
 

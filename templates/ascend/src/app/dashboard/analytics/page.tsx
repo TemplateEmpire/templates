@@ -24,7 +24,7 @@ export default function AnalyticsPage() {
       {/* Top KPIs */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 mb-8">
         {[
-          { label: "Total XP earned", value: totalXP.toLocaleString(), accent: "text-(--brand-xp)" },
+          { label: "Total XP earned", value: totalXP.toLocaleString("en-US"), accent: "text-(--brand-xp)" },
           { label: "Completions", value: String(totalCompletions), accent: "text-(--brand-accent-text)" },
           { label: "Avg. streak", value: `${avgStreak}d`, accent: "text-(--brand-blue)" },
           { label: "Active courses", value: String(courses.length), accent: "text-(--text-primary)" },
@@ -80,7 +80,7 @@ export default function AnalyticsPage() {
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-xs font-bold text-(--brand-xp) tabular-nums">
-                      {member.xp.toLocaleString()} XP
+                      {member.xp.toLocaleString("en-US")} XP
                     </p>
                     <Badge variant="xp" className="text-[9px] px-1.5 py-0 mt-0.5">
                       {member.streak}d streak

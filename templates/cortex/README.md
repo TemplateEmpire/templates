@@ -2,6 +2,8 @@
 
 A marketing site and operations dashboard for a product that runs and supervises AI agents.
 
+**Live demo:** [ui09.njs.demo.templateempire.io](https://ui09.njs.demo.templateempire.io)
+
 ![Cortex home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

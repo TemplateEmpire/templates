@@ -74,7 +74,7 @@ export function LogsContent() {
                     </td>
                     <td className="px-4 py-2.5 text-xs font-mono text-(--text-secondary)">{model}</td>
                     <td className="px-4 py-2.5 text-xs font-mono text-(--text-primary)">{duration}</td>
-                    <td className="px-4 py-2.5 text-xs font-mono text-(--text-primary)">{tokensUsed.toLocaleString()}</td>
+                    <td className="px-4 py-2.5 text-xs font-mono text-(--text-primary)">{tokensUsed.toLocaleString("en-US")}</td>
                     <td className="px-4 py-2.5 text-xs font-mono text-(--text-primary)">{cost}</td>
                     <td className="px-4 py-2.5">
                       <Badge variant={trigger === "API call" ? "running" : "idle"}>

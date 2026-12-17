@@ -4,7 +4,7 @@
  */
 "use client";
 
-import type { Message, ChannelId } from "@/lib/locale-mock-data";
+import { DEMO_NOW, type Message, type ChannelId } from "@/lib/locale-mock-data";
 import { cn } from "@/lib/utils";
 
 interface MessageThreadRowProps {
@@ -35,15 +35,16 @@ const CHANNEL_SEVERITY: Record<ChannelId, "success" | "info" | "warning"> = {
 
 function formatStamp(iso: string): string {
   const t = new Date(iso);
-  const now = new Date();
-  const sameDay = t.toDateString() === now.toDateString();
+  const now = new Date(DEMO_NOW);
+  const day = (d: Date) => d.toISOString().slice(0, 10);
+  const sameDay = day(t) === day(now);
   if (sameDay) {
-    return t.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+    return t.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
   }
   const yesterday = new Date(now);
-  yesterday.setDate(now.getDate() - 1);
-  if (t.toDateString() === yesterday.toDateString()) return "Yesterday";
-  return t.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  yesterday.setUTCDate(now.getUTCDate() - 1);
+  if (day(t) === day(yesterday)) return "Yesterday";
+  return t.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 export function MessageThreadRow({

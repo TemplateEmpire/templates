@@ -1,14 +1,8 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import {
-  motion,
-  useMotionValue,
-  useTransform,
-  animate,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useMotionValue, useTransform, animate, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 

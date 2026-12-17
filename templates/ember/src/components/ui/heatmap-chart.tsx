@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 // Deterministic pseudo-random jitter in [0, 1) seeded by the two cell
 // indices. Using Math.random() at module scope would run once at build

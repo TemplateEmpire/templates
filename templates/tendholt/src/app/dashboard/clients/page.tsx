@@ -81,7 +81,7 @@ export default function ClientsPage() {
                   </div>
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-(--text-tertiary)">Spent</p>
-                    <p className="mt-0.5 text-sm font-semibold text-(--text-primary)">£{client.lifetimeSpend.toLocaleString()}</p>
+                    <p className="mt-0.5 text-sm font-semibold text-(--text-primary)">£{client.lifetimeSpend.toLocaleString("en-US")}</p>
                   </div>
                   <div className="col-span-2">
                     <p className="text-[10px] uppercase tracking-wider text-(--text-tertiary)">Last service</p>

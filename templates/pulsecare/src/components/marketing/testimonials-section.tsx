@@ -235,20 +235,19 @@ export function TestimonialsSection() {
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center" style={{ marginBottom: 'clamp(2rem, 4vh, 4rem)' }}>
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
-            Wall of love
+            Sample testimonials
           </p>
           <h2
             id="testimonials-heading"
             className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
             style={{ fontFamily: "var(--font-display, var(--font-sans))" }}
           >
-            Trusted by 2,400+ care teams
+            What care teams could say
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            From single-physician practices to large health systems, {SITE_CONFIG.name}
-            is how modern care teams operate.
+            Made for single-physician practices and large health systems alike.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">Sample testimonials. These people and companies are invented.</p>
+          <p className="mt-4 text-sm text-muted-foreground">These people and companies are invented. Replace them with real quotes before you launch.</p>
         </div>
 
         {/* Mobile — single column */}

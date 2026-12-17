@@ -186,7 +186,7 @@ export default function PricingPage() {
                     </AnimatePresence>
                     {tier.monthly && cycle === "annual" && (
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Billed annually (${(tier.annual! * 12).toLocaleString()}/year)
+                        Billed annually (${(tier.annual! * 12).toLocaleString("en-US")}/year)
                       </p>
                     )}
                   </div>

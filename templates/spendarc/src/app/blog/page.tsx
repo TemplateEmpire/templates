@@ -79,7 +79,7 @@ export default function BlogIndexPage() {
                   <div className="mt-6 flex items-center gap-4 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
-                      {new Date(featured.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                      {new Date(featured.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
                     </span>
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
@@ -113,7 +113,7 @@ export default function BlogIndexPage() {
                     <div className="mt-4 flex items-center gap-3 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
-                        {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                        {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
                       </span>
                       <span>{post.readTime} read</span>
                     </div>

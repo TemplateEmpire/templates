@@ -157,7 +157,7 @@ export function MatterPanel({ matter, open, onClose, onSave, onCreate }: MatterP
           <div className="mb-2 flex items-center justify-between text-xs">
             <span className="text-(--text-secondary)">Billed to date</span>
             <span className="font-semibold text-(--text-primary)">
-              ${matter!.billedToDate.toLocaleString()} / ${matter!.totalFeeEstimate.toLocaleString()}
+              ${matter!.billedToDate.toLocaleString("en-US")} / ${matter!.totalFeeEstimate.toLocaleString("en-US")}
             </span>
           </div>
           <div className="h-1.5 rounded-full bg-tint/8">

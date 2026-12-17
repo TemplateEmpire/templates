@@ -41,7 +41,7 @@ export default function StatusPage() {
   const [lastChecked, setLastChecked] = useState<string>("");
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: read clock once post-mount to avoid SSR/CSR hydration mismatch
-    setLastChecked(new Date().toLocaleTimeString());
+    setLastChecked(new Date().toLocaleTimeString("en-US"));
   }, []);
 
   const hasDegraded = SERVICES.some((s) => s.status !== "operational");

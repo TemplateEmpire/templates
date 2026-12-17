@@ -412,7 +412,7 @@ export function OrchestratorCanvas({
                   </p>
                   {t.tokens !== undefined && (
                     <p className="mt-1 font-mono text-[10px] text-(--text-tertiary)">
-                      {t.tokens.toLocaleString()} tokens
+                      {t.tokens.toLocaleString("en-US")} tokens
                     </p>
                   )}
                 </div>
@@ -502,7 +502,7 @@ export function OrchestratorCanvas({
           <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-(--text-tertiary)">
             <span>Tokens consumed · this run</span>
             <span className="text-(--accent)">
-              {tokensConsumed.toLocaleString()} / {tokensBudget.toLocaleString()}
+              {tokensConsumed.toLocaleString("en-US")} / {tokensBudget.toLocaleString("en-US")}
             </span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-(--bg-elevated)">

@@ -83,9 +83,9 @@ export default function OffsetsPage() {
       {/* Summary cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Total Credits", value: totalTonnes.toLocaleString(), unit: "tCO₂e", color: "var(--scope-1)" },
-          { label: "Verified", value: verifiedTonnes.toLocaleString(), unit: "tCO₂e", color: "var(--scope-1)" },
-          { label: "Retired", value: retiredTonnes.toLocaleString(), unit: "tCO₂e", color: "var(--scope-3)" },
+          { label: "Total Credits", value: totalTonnes.toLocaleString("en-US"), unit: "tCO₂e", color: "var(--scope-1)" },
+          { label: "Verified", value: verifiedTonnes.toLocaleString("en-US"), unit: "tCO₂e", color: "var(--scope-1)" },
+          { label: "Retired", value: retiredTonnes.toLocaleString("en-US"), unit: "tCO₂e", color: "var(--scope-3)" },
           { label: "Portfolio Value", value: `$${(totalValue / 1000).toFixed(1)}k`, unit: "USD", color: "var(--scope-2)" },
         ].map((stat) => (
           <div key={stat.label} className="bg-card border border-border rounded-lg p-4">
@@ -135,12 +135,12 @@ export default function OffsetsPage() {
             {/* Volume + price */}
             <div className="flex items-end justify-between border-t border-border pt-3">
               <div>
-                <p className="font-mono text-lg font-bold text-foreground tabular-nums">{credit.tonnes.toLocaleString()}</p>
+                <p className="font-mono text-lg font-bold text-foreground tabular-nums">{credit.tonnes.toLocaleString("en-US")}</p>
                 <p className="text-[10px] text-muted-foreground">tCO₂e</p>
               </div>
               <div className="text-right">
                 <p className="font-mono text-xs text-muted-foreground">${credit.pricePerTonne}/tonne</p>
-                <p className="font-mono text-sm font-semibold text-foreground">${(credit.tonnes * credit.pricePerTonne).toLocaleString()}</p>
+                <p className="font-mono text-sm font-semibold text-foreground">${(credit.tonnes * credit.pricePerTonne).toLocaleString("en-US")}</p>
               </div>
             </div>
 

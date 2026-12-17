@@ -32,7 +32,7 @@ function toDateInput(d: string): string {
 
 function fromDateInput(d: string): string {
   if (!d) return "";
-  return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 interface InvoicePanelProps {
@@ -144,7 +144,7 @@ export function InvoicePanel({ invoice, matters, open, onClose, onSave, onCreate
             className="font-display text-2xl font-normal"
             style={{ color: "var(--brand-accent-text)" }}
           >
-            ${invoice!.amount.toLocaleString()}
+            ${invoice!.amount.toLocaleString("en-US")}
           </p>
           <p className="mt-2 text-xs text-(--text-tertiary)">
             {invoice!.client} · {invoice!.matterName}

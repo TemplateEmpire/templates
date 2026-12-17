@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode,
 } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /* ─── Theme types ──────────────────────────────────────────────────────────── */
 export type Theme = "light" | "dark" | "system";

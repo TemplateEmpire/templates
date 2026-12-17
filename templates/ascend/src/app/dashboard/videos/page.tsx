@@ -22,7 +22,7 @@ export default function VideosPage() {
         <div>
           <h1 className="text-2xl font-bold text-(--text-primary)">Video Library</h1>
           <p className="mt-1 text-sm text-(--text-secondary)">
-            {videos.length} videos &middot; {totalMinutes} minutes &middot; {totalViews.toLocaleString()} views
+            {videos.length} videos &middot; {totalMinutes} minutes &middot; {totalViews.toLocaleString("en-US")} views
           </p>
         </div>
         <Button size="sm">
@@ -54,7 +54,7 @@ export default function VideosPage() {
                 <Badge variant="default" className="text-[9px]">{video.course.slice(0, 20)}</Badge>
                 <span className="flex items-center gap-1 text-[10px] text-(--text-tertiary)">
                   <Eye className="h-2.5 w-2.5" aria-hidden />
-                  {video.views.toLocaleString()}
+                  {video.views.toLocaleString("en-US")}
                 </span>
               </div>
             </div>

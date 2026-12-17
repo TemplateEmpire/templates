@@ -47,7 +47,7 @@ export default function AssessmentsPage() {
             <Users className="h-3.5 w-3.5 text-(--text-tertiary)" aria-hidden />
             <span className="text-xs text-(--text-tertiary)">Submissions</span>
           </div>
-          <p className="text-xl font-bold text-(--text-primary)">{totalSubmissions.toLocaleString()}</p>
+          <p className="text-xl font-bold text-(--text-primary)">{totalSubmissions.toLocaleString("en-US")}</p>
         </div>
         <div className="panel p-4">
           <div className="flex items-center gap-1.5 mb-1">
@@ -96,7 +96,7 @@ export default function AssessmentsPage() {
             </div>
 
             <p className="mt-3 text-[10px] text-(--text-tertiary)">
-              {a.submissions.toLocaleString()} submissions
+              {a.submissions.toLocaleString("en-US")} submissions
             </p>
           </div>
         ))}

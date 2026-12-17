@@ -231,7 +231,7 @@ export default function MessagesPage() {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
               <Shield className="h-3 w-3" aria-hidden="true" />
-              HIPAA Secured
+              Encrypted
             </span>
             <button className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors">
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -370,7 +370,7 @@ export default function MessagesPage() {
                       Select a conversation to view messages.
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      All messages are encrypted and HIPAA compliant.
+                      Messages are encrypted.
                     </p>
                   </div>
                 </div>

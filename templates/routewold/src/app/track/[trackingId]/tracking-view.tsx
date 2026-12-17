@@ -538,6 +538,7 @@ export function TrackingView({ shipment, driver, vehicle }: TrackingViewProps) {
                           month: "short",
                           hour: "2-digit",
                           minute: "2-digit",
+                          timeZone: "UTC",
                         })}
                       </span>
                     </div>
@@ -584,6 +585,7 @@ export function TrackingView({ shipment, driver, vehicle }: TrackingViewProps) {
               {new Date(shipment.estimatedDelivery).toLocaleDateString("en-GB", {
                 day: "numeric",
                 month: "short",
+                timeZone: "UTC",
               })}
             </p>
           </div>

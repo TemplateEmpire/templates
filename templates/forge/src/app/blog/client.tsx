@@ -68,13 +68,13 @@ const POSTS = [
  * local-timezone formatter then shifts the displayed day for users west
  * of UTC (a post dated 2024-11-15 shows as 2024-11-14 in PST). We
  * construct a local-time `Date` from the parts to avoid the shift, and
- * pass `undefined` as the locale so the user's browser locale is used.
+ * fix the locale so the server and the browser render the same text.
  */
 function formatDate(dateStr: string) {
   const [y, m, d] = dateStr.split("-").map(Number);
   if (!y || !m || !d) return dateStr;
   const local = new Date(y, m - 1, d);
-  return local.toLocaleDateString(undefined, {
+  return local.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",

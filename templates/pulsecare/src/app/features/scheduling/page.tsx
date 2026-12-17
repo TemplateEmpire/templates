@@ -31,7 +31,7 @@ const FEATURES = [
   {
     Icon: Bell,
     title: "Automated Appointment Reminders",
-    desc: "Configurable SMS, email, and push notifications at 24 hours and 2 hours before each appointment. Reduce no-shows by up to 38%.",
+    desc: "Configurable SMS, email, and push notifications at 24 hours and 2 hours before each appointment.",
   },
   {
     Icon: ListOrdered,
@@ -182,8 +182,7 @@ export default function SchedulingPage() {
                 Ready to modernize your scheduling?
               </h2>
               <p className="mb-8 text-muted-foreground">
-                Join 2,400+ care teams who have eliminated scheduling headaches
-                and reduced no-shows with {SITE_CONFIG.name}.
+                Set your hours, share a booking link and let {SITE_CONFIG.name} send the reminders.
               </p>
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link

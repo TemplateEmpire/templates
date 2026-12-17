@@ -44,7 +44,10 @@ export function useSplitReveal(
       if (!ref.current) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const split = SplitText.create(ref.current, { type });
+      const split = SplitText.create(ref.current, {
+        // Wrap each word too, so a headline never breaks in the middle of one.
+        type: type === "chars" ? "words,chars" : type,
+      });
       const elements = split[type] ?? [];
 
       gsap.set(ref.current, { perspective: 600 });

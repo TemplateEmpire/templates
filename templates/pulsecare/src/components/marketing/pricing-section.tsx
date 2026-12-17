@@ -273,7 +273,7 @@ export function PricingSection() {
                       </div>
                       <p className="mt-1.5 text-xs text-muted-foreground">
                         {isAnnual
-                          ? `Billed annually: $${((tier.annualPrice ?? 0) * 12).toLocaleString()}/yr`
+                          ? `Billed annually: $${((tier.annualPrice ?? 0) * 12).toLocaleString("en-US")}/yr`
                           : "Billed monthly. No lock-in."}
                       </p>
                     </>

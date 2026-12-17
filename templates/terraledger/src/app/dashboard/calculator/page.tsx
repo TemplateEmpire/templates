@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 import { EnergyStep, FleetStep, SupplyChainStep, STEPS, INITIAL_CALC_STATE } from "@/components/dashboard/calculator-steps";
 // Recharts is only rendered after the 4-step wizard — code-split so the chart

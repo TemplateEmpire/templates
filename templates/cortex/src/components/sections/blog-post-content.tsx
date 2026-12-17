@@ -51,6 +51,7 @@ export function BlogPostContent({ post }: BlogPostContentProps) {
               year: "numeric",
               month: "long",
               day: "numeric",
+              timeZone: "UTC",
             })}
           </time>
           <span>·</span>

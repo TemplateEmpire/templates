@@ -163,7 +163,7 @@ export default function ForgotPasswordPage() {
 
               <p className="mt-3 flex items-center justify-center gap-1 text-xs text-muted-foreground">
                 <Shield className="h-3 w-3 shrink-0" aria-hidden="true" />
-                HIPAA-compliant reset process
+                Reset links are single use and expire
               </p>
             </motion.div>
           )}

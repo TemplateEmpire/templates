@@ -19,10 +19,11 @@ interface GuestDirectoryRowProps {
 
 function formatLastStay(iso?: string): string {
   if (!iso) return "-";
-  return new Date(iso).toLocaleDateString(undefined, {
+  return new Date(iso).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 

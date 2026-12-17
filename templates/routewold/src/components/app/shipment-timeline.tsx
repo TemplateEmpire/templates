@@ -92,6 +92,7 @@ export function ShipmentTimeline({ shipment, className }: ShipmentTimelineProps)
                       month: "short",
                       hour: "2-digit",
                       minute: "2-digit",
+                      timeZone: "UTC",
                     })}
                   </p>
                 </div>

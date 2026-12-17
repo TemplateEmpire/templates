@@ -23,7 +23,7 @@ export default function ProgressPage() {
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 mb-8">
         {[
-          { icon: Trophy, label: "Total XP", value: learner.xp.toLocaleString(), color: "text-(--brand-xp)" },
+          { icon: Trophy, label: "Total XP", value: learner.xp.toLocaleString("en-US"), color: "text-(--brand-xp)" },
           { icon: Flame, label: "Day streak", value: String(learner.streak), color: "text-(--brand-xp)" },
           { icon: BookCheck, label: "Courses done", value: String(learner.completedCourses), color: "text-(--brand-accent-text)" },
           { icon: Target, label: "Overall progress", value: `${totalProgress}%`, color: "text-(--brand-blue)" },

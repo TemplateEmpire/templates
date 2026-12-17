@@ -98,7 +98,7 @@ export default function DashboardPage() {
               30-day activity
             </h2>
             <span className="font-mono text-xs text-(--text-tertiary)">
-              {ACTIVITY_30D.reduce((a, b) => a + b, 0).toLocaleString()} matches
+              {ACTIVITY_30D.reduce((a, b) => a + b, 0).toLocaleString("en-US")} matches
             </span>
           </div>
           <p className="mb-4 text-xs text-(--text-tertiary)">

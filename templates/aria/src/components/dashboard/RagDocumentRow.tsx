@@ -69,7 +69,7 @@ export function RagDocumentRow({
       </td>
       <td className="hidden px-4 py-3 text-(--text-secondary) md:table-cell">{doc.type}</td>
       <td className="px-4 py-3 text-(--text-secondary)">{doc.size}</td>
-      <td className="px-4 py-3 font-mono text-xs text-(--text-secondary)">{doc.chunks > 0 ? doc.chunks.toLocaleString() : doc.status === "processing" ? "Pending" : "Not available"}</td>
+      <td className="px-4 py-3 font-mono text-xs text-(--text-secondary)">{doc.chunks > 0 ? doc.chunks.toLocaleString("en-US") : doc.status === "processing" ? "Pending" : "Not available"}</td>
       <td className="hidden px-4 py-3 lg:table-cell">
         {doc.similarity > 0 ? (
           <div className="flex items-center gap-2">

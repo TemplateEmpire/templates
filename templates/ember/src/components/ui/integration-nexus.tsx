@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CreditCard, Database, Webhook, Mail, MessageSquare, Zap } from "lucide-react";
 
 const APP_NODES = [

@@ -3,7 +3,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Check, Copy, ChevronRight } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { MotionDiv } from "@/lib/motion";
 import { SITE_CONFIG } from "@/lib/site-config";
 

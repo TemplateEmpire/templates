@@ -1,6 +1,6 @@
 "use client";
 
-/* DEMO_CONTENT — fabricated marketing metrics (e.g. "2,400+ care teams").
+/* DEMO_CONTENT — sample marketing copy.
    Replace the headline / sub-head figures with your own before launch. */
 
 import Link from "next/link";
@@ -48,8 +48,8 @@ export function HeroSection({ className }: { className?: string }) {
 
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg mt-[1.5vh]">
             {SITE_CONFIG.compliance.hipaaEnabled
-              ? "HIPAA-compliant patient portal, scheduling, and telehealth, live in under 30 minutes. 2,400+ care teams already on it."
-              : "Patient portal, scheduling, and telehealth, live in under 30 minutes. 2,400+ care teams already on it."}
+              ? "HIPAA-compliant patient portal, scheduling, and telehealth, in one place for patients and staff."
+              :  "Patient portal, scheduling, and telehealth, in one place for patients and staff."}
           </p>
 
           <div className="mt-[1.5vh]">
@@ -72,7 +72,7 @@ export function HeroSection({ className }: { className?: string }) {
           </div>
 
           <p className="text-xs text-muted-foreground mt-[1vh]">
-            Trusted by <span className="font-semibold text-foreground">2,400+</span> care teams
+            14 day free trial, no card needed
           </p>
         </div>
 

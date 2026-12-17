@@ -99,7 +99,7 @@ export default function PropertyCard({ property, href = "/dashboard/property-det
             </span>
             <span className="flex items-center gap-1">
               <Maximize2 size={12} aria-hidden="true" />
-              <span aria-label={`${property.sqft.toLocaleString()} square feet`}>{property.sqft.toLocaleString()} ft²</span>
+              <span aria-label={`${property.sqft.toLocaleString("en-US")} square feet`}>{property.sqft.toLocaleString("en-US")} ft²</span>
             </span>
           </div>
 

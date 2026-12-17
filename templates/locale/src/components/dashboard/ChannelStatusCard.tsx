@@ -5,7 +5,7 @@
 "use client";
 
 import { Wifi, WifiOff, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
-import type { Channel } from "@/lib/locale-mock-data";
+import { DEMO_NOW, type Channel } from "@/lib/locale-mock-data";
 import { cn } from "@/lib/utils";
 
 interface ChannelStatusCardProps {
@@ -37,7 +37,7 @@ const SYNC_STYLE = {
 };
 
 function formatRelativeTime(iso: string): string {
-  const now = Date.now();
+  const now = new Date(DEMO_NOW).getTime();
   const t = new Date(iso).getTime();
   const diffMin = Math.round((now - t) / 60_000);
   if (diffMin < 1) return "just now";
@@ -116,7 +116,7 @@ export function ChannelStatusCard({
           </dt>
           <dd className="mt-1 font-mono text-lg font-semibold text-[var(--text-primary)] tabular-nums">
             {currencySymbol}
-            {channel.revenueThisMonth.toLocaleString()}
+            {channel.revenueThisMonth.toLocaleString("en-US")}
           </dd>
         </div>
       </dl>

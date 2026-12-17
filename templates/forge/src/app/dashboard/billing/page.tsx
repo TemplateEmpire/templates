@@ -36,7 +36,7 @@ export default function BillingPage() {
             <div className="flex items-center justify-between text-xs">
               <span className="text-[var(--text-secondary)]">API Requests</span>
               <span className="tabular-nums text-[var(--text-tertiary)]">
-                {requestsUsed.toLocaleString()} / {requestsLimit.toLocaleString()}
+                {requestsUsed.toLocaleString("en-US")} / {requestsLimit.toLocaleString("en-US")}
               </span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-[var(--bg-elevated)]">

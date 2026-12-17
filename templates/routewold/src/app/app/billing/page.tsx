@@ -94,7 +94,7 @@ export default function BillingPage() {
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="text-[var(--text-secondary)]">{q.label}</span>
               <span className="font-mono text-[var(--text-tertiary)]">
-                {q.used.toLocaleString()} / {q.cap.toLocaleString()}
+                {q.used.toLocaleString("en-US")} / {q.cap.toLocaleString("en-US")}
               </span>
             </div>
             <Progress value={(q.used / q.cap) * 100} variant={q.variant} />

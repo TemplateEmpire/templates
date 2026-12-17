@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useCallback, type RefObject } from "react";
-import { useMotionValue, useSpring, useReducedMotion, type MotionValue } from "motion/react";
+import { useMotionValue, useSpring, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 interface MagneticOptions {
   /** How far the element pulls toward cursor (0-1). Default 0.35 */

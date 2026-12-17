@@ -35,7 +35,7 @@ function toDateInput(d: string): string {
 
 function fromDateInput(d: string): string {
   if (!d) return "";
-  return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 interface TimeEntryPanelProps {
@@ -137,7 +137,7 @@ export function TimeEntryPanel({ entry, matters, open, onClose, onSave, onCreate
       open={open}
       onClose={onClose}
       title={isCreate ? "Add time entry" : "Edit time entry"}
-      subtitle={!isCreate ? `${entry?.hours}h · $${(entry!.hours * entry!.rate).toLocaleString()}` : undefined}
+      subtitle={!isCreate ? `${entry?.hours}h · $${(entry!.hours * entry!.rate).toLocaleString("en-US")}` : undefined}
       icon={<Clock className="h-4 w-4" />}
       ariaLabel={isCreate ? "Add time entry" : `Edit entry: ${entry?.description}`}
       footer={
@@ -157,7 +157,7 @@ export function TimeEntryPanel({ entry, matters, open, onClose, onSave, onCreate
             className="font-display text-2xl font-normal"
             style={{ color: "var(--brand-accent-text)" }}
           >
-            ${value.toLocaleString()}
+            ${value.toLocaleString("en-US")}
           </p>
         </div>
       )}

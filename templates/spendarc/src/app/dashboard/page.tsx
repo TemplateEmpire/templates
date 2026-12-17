@@ -109,7 +109,7 @@ function KpiCard({
         </CardHeader>
         <CardContent>
           <div className={`num text-3xl font-bold text-foreground`}>
-            {isCurrency ? formatCurrency(countVal) : countVal.toLocaleString()}
+            {isCurrency ? formatCurrency(countVal) : countVal.toLocaleString("en-US")}
           </div>
           <p className={`mt-1 text-xs ${positive ? "text-[var(--credit)]" : "text-muted-foreground"}`}>
             {change}
@@ -178,7 +178,7 @@ export default function DashboardPage() {
           <div>
             <p className="text-xs text-muted-foreground">Total savings identified this quarter</p>
             <p className="text-2xl font-bold font-mono tabular-nums text-[var(--credit)]">
-              ${useCountUp(24380).toLocaleString()}
+              ${useCountUp(24380).toLocaleString("en-US")}
             </p>
           </div>
           <div className="ml-auto text-right hidden sm:block">

@@ -65,8 +65,8 @@ export function ApiKeysContent() {
                   </td>
                   <td className="px-4 py-3">
                     <div>
-                      <span className="text-xs font-mono text-(--text-primary)">{requestsToday.toLocaleString()}</span>
-                      <span className="text-[9px] text-(--text-tertiary)"> / {rateLimit.toLocaleString()}</span>
+                      <span className="text-xs font-mono text-(--text-primary)">{requestsToday.toLocaleString("en-US")}</span>
+                      <span className="text-[9px] text-(--text-tertiary)"> / {rateLimit.toLocaleString("en-US")}</span>
                     </div>
                     <div className="mt-1 h-1 w-20 bg-(--bg-elevated) rounded-full overflow-hidden">
                       <div

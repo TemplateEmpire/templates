@@ -92,7 +92,7 @@ export default function ReportsPage() {
               <XAxis dataKey="month" tick={{ fill: "var(--muted-fg)", fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: "var(--muted-fg)", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`} />
               <Tooltip
-                formatter={(value, name) => value != null ? [`$${Number(value).toLocaleString()}`, String(name)] : ["-", String(name)]}
+                formatter={(value, name) => value != null ? [`$${Number(value).toLocaleString("en-US")}`, String(name)] : ["-", String(name)]}
                 contentStyle={{ backgroundColor: "var(--card)", borderWidth: "1px", borderStyle: "solid", borderColor: "var(--border)", borderRadius: "0.75rem", fontSize: 12 }}
                 labelStyle={{ color: "var(--muted-fg)" }}
                 itemStyle={{ color: "var(--fg)" }}

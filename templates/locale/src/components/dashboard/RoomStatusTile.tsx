@@ -6,7 +6,7 @@
 "use client";
 
 import { Sparkles, Brush, AlertCircle, MoonStar, User } from "lucide-react";
-import type { Room, RoomStatus } from "@/lib/locale-mock-data";
+import { DEMO_NOW, type Room, type RoomStatus } from "@/lib/locale-mock-data";
 import { cn } from "@/lib/utils";
 
 interface RoomStatusTileProps {
@@ -32,7 +32,7 @@ const STATUS_CONFIG: Record<
 };
 
 function formatRelative(iso: string): string {
-  const now = Date.now();
+  const now = new Date(DEMO_NOW).getTime();
   const t = new Date(iso).getTime();
   const diffMin = Math.round((now - t) / 60_000);
   if (diffMin < 1) return "just now";

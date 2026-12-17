@@ -548,7 +548,7 @@ function LeaderboardCard() {
 
             {/* Score — monospace, right-aligned */}
             <span className="w-14 shrink-0 text-right font-mono text-sm font-semibold tabular-nums text-(--text-secondary)">
-              {row.score.toLocaleString()}
+              {row.score.toLocaleString("en-US")}
             </span>
 
             {/* Rank delta */}

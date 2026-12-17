@@ -63,7 +63,7 @@ function StatCard({
       </div>
 
       <div ref={callbackRef} className="text-2xl font-bold font-mono text-foreground tabular-nums">
-        {displayPrefix}{countValue.toLocaleString()}{displaySuffix}
+        {displayPrefix}{countValue.toLocaleString("en-US")}{displaySuffix}
       </div>
 
       <div className="flex items-center justify-between mt-1">
@@ -90,7 +90,7 @@ function LiveTicker() {
   }, []);
   return (
     <span className="font-mono text-xs text-info tabular-nums" suppressHydrationWarning>
-      {time ? time.toLocaleTimeString("en-US", { hour12: false }) : "--:--:--"} UTC
+      {time ? time.toLocaleTimeString("en-US", { hour12: false, timeZone: "UTC" }) : "--:--:--"} UTC
     </span>
   );
 }

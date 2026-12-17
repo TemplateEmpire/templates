@@ -1,7 +1,8 @@
 "use client";
 
 import { type ReactNode, useState, useEffect } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { usePathname } from "next/navigation";
 
 interface PageTransitionProps {

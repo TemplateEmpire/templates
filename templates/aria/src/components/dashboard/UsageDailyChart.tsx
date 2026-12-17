@@ -58,7 +58,7 @@ function UsageTooltip({ active, label, payload }: UsageTooltipProps) {
     <div className="rounded-lg border border-(--glass-10) bg-(--bg-elevated) px-3 py-2 text-xs shadow-lg">
       <p className="font-medium text-(--text-primary)">{label}</p>
       {!Number.isNaN(tokens) && (
-        <p className="mt-1 text-(--text-secondary)">{tokens.toLocaleString()} tokens</p>
+        <p className="mt-1 text-(--text-secondary)">{tokens.toLocaleString("en-US")} tokens</p>
       )}
       {!Number.isNaN(cost) && (
         <p className="text-[var(--chart-series-2)]">${cost.toFixed(2)} cost</p>
@@ -102,7 +102,7 @@ export function UsageDailyChart() {
       <div
         className="h-[300px] min-w-0 w-full"
         role="img"
-        aria-label={`Daily token usage over ${chartData.length} days. Total ${total.toLocaleString()} tokens, peak ${peak.tokens.toLocaleString()} on ${peak.date}. Total cost $${totalCost.toFixed(2)}.`}
+        aria-label={`Daily token usage over ${chartData.length} days. Total ${total.toLocaleString("en-US")} tokens, peak ${peak.tokens.toLocaleString("en-US")} on ${peak.date}. Total cost $${totalCost.toFixed(2)}.`}
       >
         {mounted ? (
           <ResponsiveContainer width="100%" height="100%">

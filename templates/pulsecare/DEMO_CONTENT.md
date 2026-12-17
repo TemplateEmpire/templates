@@ -17,7 +17,7 @@
 
 | Page / surface | File | Demo Content |
 |------|------|-------------|
-| Hero | `src/components/marketing/hero-section.tsx` | Headline, sub-head, fabricated metric ("2,400+ care teams"), CTA text |
+| Hero | `src/components/marketing/hero-section.tsx` | Headline, sub-head, trial line, CTA text |
 | Bento hero | `src/components/sections/bento-hero.tsx` | Feature tiles + fabricated metrics (no-show reduction, uptime SLA, response times) |
 | How it works | `src/components/marketing/how-it-works.tsx` | Step copy |
 | Clinical insights | `src/components/marketing/clinical-insights.tsx` | Section copy + illustrative vitals |

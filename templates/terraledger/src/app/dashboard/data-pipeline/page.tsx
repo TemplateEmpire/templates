@@ -81,7 +81,7 @@ export default function DataPipelinePage() {
                   <div className="flex items-center gap-2">
                     <span className={cn("text-sm font-medium", step.status === "complete" ? "text-foreground" : step.status === "in-progress" ? "text-foreground" : "text-muted-foreground")}>{step.label}</span>
                     {step.records && (
-                      <span className="text-[10px] font-mono text-muted-foreground bg-muted rounded px-1.5 py-0.5">{step.records.toLocaleString()} rows</span>
+                      <span className="text-[10px] font-mono text-muted-foreground bg-muted rounded px-1.5 py-0.5">{step.records.toLocaleString("en-US")} rows</span>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground mt-0.5">{step.detail}</p>
@@ -122,7 +122,7 @@ export default function DataPipelinePage() {
                   tabIndex={0}
                   role="button"
                   aria-expanded={expanded}
-                  aria-label={`Import ${imp.file}, ${imp.rows.toLocaleString()} rows, ${imp.status}`}
+                  aria-label={`Import ${imp.file}, ${imp.rows.toLocaleString("en-US")} rows, ${imp.status}`}
                   className="hover:bg-muted/30 focus-visible:outline-none focus-visible:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
                   onClick={toggle}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}
@@ -132,7 +132,7 @@ export default function DataPipelinePage() {
                     <span className="font-mono text-xs text-foreground">{imp.file}</span>
                   </td>
                   <td className="py-3 text-xs text-muted-foreground">{imp.date}</td>
-                  <td className="py-3 text-xs font-mono text-foreground text-right">{imp.rows.toLocaleString()}</td>
+                  <td className="py-3 text-xs font-mono text-foreground text-right">{imp.rows.toLocaleString("en-US")}</td>
                   <td className="py-3 text-right">
                     <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium", imp.status === "complete" ? "bg-[color:var(--scope-1)]/10 text-[color:var(--scope-1)]" : "bg-destructive/10 text-destructive")}>
                       {imp.status === "complete" ? "Processed" : "Failed"}

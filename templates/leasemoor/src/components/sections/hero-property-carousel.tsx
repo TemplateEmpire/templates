@@ -162,7 +162,7 @@ export function HeroPropertyCarousel() {
                   <Bath className="h-3 w-3" aria-hidden="true" />
                   {p.baths}
                 </span>
-                <span>{p.sqft.toLocaleString()} sq ft</span>
+                <span>{p.sqft.toLocaleString("en-US")} sq ft</span>
               </div>
             </div>
           </article>

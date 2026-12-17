@@ -4,7 +4,8 @@ import { useState } from "react";
 import { ChevronDown, ChevronRight, CheckCircle, XCircle, Clock, RotateCcw } from "lucide-react";
 import { MotionDiv } from "@/lib/motion";
 import { smoothFadeUp, smoothStagger } from "@/lib/animations/smooth";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /* DEMO_CONTENT */
 

@@ -33,7 +33,7 @@ interface AnimatedCounterProps {
 function formatNumber(value: number, decimals: number, useLocale: boolean): string {
   const fixed = value.toFixed(decimals);
   if (useLocale && decimals === 0) {
-    return Number(fixed).toLocaleString();
+    return Number(fixed).toLocaleString("en-US");
   }
   return fixed;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useCallback, type RefObject } from "react";
-import { useMotionValue, useSpring, useReducedMotion, type MotionValue } from "motion/react";
+import { useMotionValue, useSpring, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 interface TiltOptions {
   /** Max rotation in degrees. Default 12 */
