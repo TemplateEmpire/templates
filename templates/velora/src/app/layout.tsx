@@ -1,0 +1,72 @@
+import type { Metadata } from 'next';
+import { headers } from 'next/headers';
+import localFont from 'next/font/local';
+import { Toaster } from '@/components/ui/sonner';
+import { ThemeProvider } from '@/components/layout/theme-provider';
+import { ThemeScript } from '@/components/layout/theme-script';
+import { CookieConsent } from '@/components/ui/cookie-consent';
+import { SITE_CONFIG } from '@/lib/site-config';
+import './globals.css';
+
+/** Demo mode keeps the site out of search engines. See .env.example. */
+const IS_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
+
+const poppins = localFont({
+  src: './fonts/poppins-latin-600-normal.woff2',
+  variable: '--font-brand',
+  weight: '600',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: SITE_CONFIG.productTagline
+    ? `${SITE_CONFIG.productName} | ${SITE_CONFIG.productTagline}`
+    : SITE_CONFIG.productName,
+  description:
+    'Shop the Velora range of homeware, apparel and accessories, with tracked delivery and guest checkout.',
+  /**
+   * Demo deployments are noindex/nofollow so fictional testimonials,
+   * metrics, and certification references don't compete with the developer's
+   * real site in search results. Production builds get the default robots
+   * behaviour (no override).
+   */
+  ...(IS_DEMO ? { robots: { index: false, follow: false } } : {}),
+};
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get('x-nonce') ?? undefined;
+
+  return (
+    <html lang="en" className={`${inter.variable} ${poppins.variable}`} data-scroll-behavior="smooth" data-preset="velora" suppressHydrationWarning>
+      <head>
+        <ThemeScript nonce={nonce} />
+      </head>
+      <body
+        className="font-sans antialiased"
+      >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg"
+        >
+          Skip to content
+        </a>
+        <ThemeProvider>
+          {children}
+          <CookieConsent />
+          <Toaster position="bottom-right" />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

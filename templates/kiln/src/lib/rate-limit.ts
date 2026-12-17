@@ -185,6 +185,8 @@ const isDev = process.env.NODE_ENV === 'development';
 export const RATE_LIMITS = {
   /** Auth endpoints: 5 per 15 min (production) / 1000 per 15 min (dev) */
   auth: { limit: isDev ? 1000 : 5, windowMs: 15 * 60 * 1000 },
+  /** Session refresh: runs on every full page load, so it needs far more room than a login */
+  sessionRefresh: { limit: isDev ? 1000 : 120, windowMs: 15 * 60 * 1000 },
   /** Current-password reauthentication: user-scoped to protect sensitive account changes */
   reauth: { limit: isDev ? 1000 : 5, windowMs: 15 * 60 * 1000 },
   /** Password reset: 3 per hour (production) / 50 per hour (dev) */
