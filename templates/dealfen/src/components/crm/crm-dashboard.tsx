@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   CalendarClock,
-  Download,
   Pencil,
   PanelRightOpen,
   Plus,
@@ -14,6 +13,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { CsvExportButton } from '@/components/crm/csv-export-button';
 import { useAuth } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
 
@@ -418,14 +418,9 @@ export function CrmDashboard() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a
-            href="/api/crm/contacts?format=csv"
-            download
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-3 text-sm hover:bg-muted"
-          >
-            <Download className="size-4" />
+          <CsvExportButton endpoint="/api/crm/contacts?format=csv" filename="crm-contacts.csv" className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-3 text-sm hover:bg-muted">
             Export contacts
-          </a>
+          </CsvExportButton>
           <button
             type="button"
             onClick={() => setDealFormOpen((open) => !open)}
@@ -1158,14 +1153,9 @@ export function CrmSimplePage({ kind }: { kind: 'contacts' | 'companies' | 'acti
               <Plus className="size-4" />
               New contact
             </button>
-            <a
-              href="/api/crm/contacts?format=csv"
-              download
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
-            >
-              <Download className="size-4" />
-              Export CSV
-            </a>
+            <CsvExportButton endpoint="/api/crm/contacts?format=csv" filename="crm-contacts.csv" className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">
+            Export CSV
+          </CsvExportButton>
           </div>
         )}
         {kind === 'companies' && (
@@ -1199,14 +1189,9 @@ export function CrmSimplePage({ kind }: { kind: 'contacts' | 'companies' | 'acti
           </div>
         )}
         {kind === 'reports' && (
-          <a
-            href="/api/crm/reports?format=csv"
-            download
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted"
-          >
-            <Download className="size-4" />
+          <CsvExportButton endpoint="/api/crm/reports?format=csv" filename="crm-reports.csv" className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">
             Export CSV
-          </a>
+          </CsvExportButton>
         )}
       </header>
       {kind === 'contacts' && contactFormOpen && (
