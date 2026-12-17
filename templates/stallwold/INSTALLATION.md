@@ -75,7 +75,7 @@ The `.env.example` file documents every variable the app reads. For local develo
 - `JWT_SECRET`: min 32 chars, `openssl rand -base64 48`
 - `OAUTH_STATE_SECRET`: min 32 chars, `openssl rand -hex 32` (required if OAuth enabled)
 - `NEXT_PUBLIC_APP_URL`: your canonical public URL
-- `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET`: required if marketplace payments are enabled
+- `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` + `STRIPE_WEBHOOK_SECRET`: required to take card payments. The card form at checkout appears only when the secret and publishable keys are both set
 
 ## Verifying Stripe Connect webhooks
 
@@ -99,6 +99,10 @@ For Connect account status updates, enable Connect events in Stripe and send
 `account.updated`, `payment_intent.succeeded`, and `payment_intent.payment_failed`
 to the same endpoint. If you run the dev server on another port, update the
 `stripe listen` URL to the same port.
+
+To try a payment, add an item to the cart, place the order and pay with
+Stripe's test card `4242 4242 4242 4242`, any future expiry date and any CVC.
+The seller must have finished Stripe onboarding first.
 
 ## Verifying the install
 

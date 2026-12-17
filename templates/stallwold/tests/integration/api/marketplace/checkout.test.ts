@@ -196,8 +196,13 @@ describe('/api/marketplace/checkout', () => {
 
     const res = await postBody({ orderId: 'order-1' });
     expect(res.status).toBe(200);
-    const json = (await res.json()) as { data: { clientSecret: string; paymentIntentId: string; amount: number } };
+    const json = (await res.json()) as {
+      data: { clientSecret: string; paymentIntentId: string; amount: number; publishableKey: string | null };
+    };
     expect(json.data.clientSecret).toMatch(/_secret_/);
+    // No Stripe keys in tests, so the PaymentIntent is a stand-in and there is
+    // no card form to show.
+    expect(json.data.publishableKey).toBeNull();
     expect(json.data.paymentIntentId).toMatch(/^pi_demo_/);
     expect(json.data.amount).toBe(10000);
 

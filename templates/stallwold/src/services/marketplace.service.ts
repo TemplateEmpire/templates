@@ -884,12 +884,12 @@ export async function getCheckoutIntentDetailsForOrder(
   if (item?.sellerStatus !== 'active') {
     throw new AppError(
       'SELLER_NOT_ACTIVE',
-      'Seller is not currently accepting checkout payments',
+      'This seller is not taking payments right now',
       422,
     );
   }
   if (!item?.stripeAccountId) {
-    throw new AppError('VENDOR_NOT_READY', 'Seller has not connected Stripe payouts', 422);
+    throw new AppError('VENDOR_NOT_READY', 'This seller has not finished setting up payments yet, so their items cannot be bought right now', 422);
   }
 
   return {

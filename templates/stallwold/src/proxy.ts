@@ -119,12 +119,18 @@ export function proxy(request: NextRequest): NextResponse {
   const scalarStyleSrc = isApiDocsRoute ? ' https://cdn.jsdelivr.net' : '';
   const scalarFontSrc = isApiDocsRoute ? ' https://cdn.jsdelivr.net https://fonts.scalar.com' : '';
   const scalarConnectSrc = isApiDocsRoute ? ' https://api.scalar.com' : '';
+  // Stripe.js and its Payment Element frames, for card payments at checkout.
+  // Hosts from Stripe's Content Security Policy guide.
+  const stripeScriptSrc = ' https://js.stripe.com https://*.js.stripe.com';
+  const stripeFrameSrc = ' https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com';
+  const stripeConnectSrc = ' https://api.stripe.com';
   const scriptSrc = isProduction
-    ? `script-src 'self' 'nonce-${nonce}'${scalarScriptSrc}`
-    : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval'${scalarScriptSrc}`;
+    ? `script-src 'self' 'nonce-${nonce}'${stripeScriptSrc}${scalarScriptSrc}`
+    : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval'${stripeScriptSrc}${scalarScriptSrc}`;
   const styleSrc = `style-src 'self' 'unsafe-inline'${scalarStyleSrc}`;
   const fontSrc = `font-src 'self' data:${scalarFontSrc}`;
-  const connectSrc = `connect-src 'self'${scalarConnectSrc}`;
+  const connectSrc = `connect-src 'self'${stripeConnectSrc}${scalarConnectSrc}`;
+  const frameSrc = `frame-src${stripeFrameSrc}`;
   const cspReportUrl = `${request.nextUrl.origin}/api/csp-report`;
   response.headers.set('Reporting-Endpoints', `csp-endpoint="${cspReportUrl}"`);
   response.headers.set(
@@ -137,11 +143,11 @@ export function proxy(request: NextRequest): NextResponse {
   );
   response.headers.set(
     'Content-Security-Policy',
-    `default-src 'self'; ${scriptSrc}; ${styleSrc}; img-src 'self' data: https:; ${fontSrc}; ${connectSrc}; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; report-to csp-endpoint; report-uri /api/csp-report`,
+    `default-src 'self'; ${scriptSrc}; ${styleSrc}; img-src 'self' data: https:; ${fontSrc}; ${connectSrc}; ${frameSrc}; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; report-to csp-endpoint; report-uri /api/csp-report`,
   );
   response.headers.set(
     'Permissions-Policy',
-    'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    'camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com"), usb=()',
   );
 
   // ─── CORS ──────────────────────────────────────────

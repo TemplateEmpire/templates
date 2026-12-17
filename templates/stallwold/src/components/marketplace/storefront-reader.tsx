@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
+import { CardPayment, type CardPaymentOutcome } from '@/components/marketplace/card-payment';
 
 type StorefrontData = {
   categories: Array<{ id: string; name: string; description: string | null; featured: boolean }>;
@@ -49,6 +50,34 @@ type CartLine = {
   quantity: number;
 };
 
+type PendingPayment = {
+  publishableKey: string;
+  clientSecret: string;
+  orderNumber: string;
+  amountLabel: string;
+};
+
+// Order numbers come back in the URL after a bank redirect, so only show one
+// that looks like an order number.
+const ORDER_NUMBER_PATTERN = /^[A-Za-z0-9-]{1,40}$/;
+
+function paymentResultMessage(orderNumber: string, status: string): string {
+  if (status === 'succeeded') return `Thank you. Your payment for order ${orderNumber} went through.`;
+  if (status === 'processing') return `Thank you. Your payment for order ${orderNumber} is still being processed.`;
+  return `The payment for order ${orderNumber} did not go through. Your card has not been charged.`;
+}
+
+// Some payment methods send the buyer to their bank and back. Stripe adds
+// redirect_status to the return URL, and the card form adds the order number.
+function readPaymentReturn(): { message: string } | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get('redirect_status');
+  const orderNumber = params.get('order');
+  if (!status || !orderNumber || !ORDER_NUMBER_PATTERN.test(orderNumber)) return null;
+  return { message: paymentResultMessage(orderNumber, status) };
+}
+
 type StorefrontProduct = StorefrontData['products'][number];
 type CartProduct = StorefrontProduct & { quantity: number };
 
@@ -75,8 +104,11 @@ export function StorefrontReader() {
   const [buyerEmail, setBuyerEmail] = useState('');
   const [buyerName, setBuyerName] = useState('');
   const [shippingCity, setShippingCity] = useState('');
-  const [cartMessage, setCartMessage] = useState<string | null>(null);
+  // The page shows a skeleton until the storefront loads, so reading the URL
+  // here does not change the first render and cannot cause a hydration mismatch.
+  const [cartMessage, setCartMessage] = useState<string | null>(() => readPaymentReturn()?.message ?? null);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [pendingPayment, setPendingPayment] = useState<PendingPayment | null>(null);
   const [cartProductsById, setCartProductsById] = useState<Record<string, StorefrontProduct>>({});
   const [cart, setCart] = useState<CartLine[]>(() => {
     if (typeof window === 'undefined') return [];
@@ -98,6 +130,12 @@ export function StorefrontReader() {
   useEffect(() => {
     window.localStorage.setItem('stallwold-cart-items', JSON.stringify(cart));
   }, [cart]);
+
+  // The payment result is shown once (see cartMessage above), so take Stripe's
+  // parameters off the URL and a reload does not show it again.
+  useEffect(() => {
+    if (readPaymentReturn()) window.history.replaceState(null, '', window.location.pathname);
+  }, []);
 
   useEffect(() => {
     async function load() {
@@ -171,6 +209,12 @@ export function StorefrontReader() {
     }).format(value / 100);
   }
 
+  function handlePaid(outcome: CardPaymentOutcome) {
+    if (!pendingPayment) return;
+    setCartMessage(paymentResultMessage(pendingPayment.orderNumber, outcome));
+    setPendingPayment(null);
+  }
+
   function updateQuantity(productId: string, nextQuantity: number) {
     setCart((current) => current
       .map((line) => line.productId === productId ? { ...line, quantity: Math.max(1, nextQuantity) } : line)
@@ -218,6 +262,7 @@ export function StorefrontReader() {
 
     setIsCheckingOut(true);
     setCartMessage(null);
+    const amountLabel = formatCartTotal(cartTotalCents);
 
     try {
       const orderResponse = await fetchWithAuth('/api/marketplace/orders', {
@@ -249,7 +294,7 @@ export function StorefrontReader() {
         body: JSON.stringify({ orderId: orderPayload.data.order.id }),
       });
       const checkoutPayload = await checkoutResponse.json().catch(() => null) as {
-        data?: { clientSecret?: string; paymentIntentId?: string };
+        data?: { clientSecret?: string; paymentIntentId?: string; publishableKey?: string | null };
         error?: { message?: string };
       } | null;
       if (!checkoutResponse.ok || !checkoutPayload?.data?.paymentIntentId) {
@@ -257,13 +302,20 @@ export function StorefrontReader() {
         return;
       }
 
+      const orderNumber = orderPayload.data.order.orderNumber;
+      const { clientSecret, publishableKey } = checkoutPayload.data;
       setCart([]);
       setBuyerEmail('');
       setBuyerName('');
       setShippingCity('');
-      // The payment is created in Stripe; checkoutPayload.data.clientSecret is what
-      // Stripe's payment form needs to take the card. See CUSTOMIZATION.md.
-      setCartMessage(`Thank you. Order ${orderPayload.data.order.orderNumber} has been placed.`);
+
+      if (publishableKey && clientSecret) {
+        setPendingPayment({ publishableKey, clientSecret, orderNumber, amountLabel });
+        return;
+      }
+      // Without Stripe keys the server makes a stand-in payment, so there is no
+      // card to take. See "Taking the card payment" in CUSTOMIZATION.md.
+      setCartMessage(`Thank you. Order ${orderNumber} has been placed. Card payments are not set up yet, so no payment was taken.`);
     } finally {
       setIsCheckingOut(false);
     }
@@ -412,8 +464,20 @@ export function StorefrontReader() {
           <div className="rounded-md bg-background p-4">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">Total</span>
-              <span className="text-2xl font-semibold text-foreground">{formatCartTotal(cartTotalCents)}</span>
+              <span className="text-2xl font-semibold text-foreground">{pendingPayment ? pendingPayment.amountLabel : formatCartTotal(cartTotalCents)}</span>
             </div>
+            {pendingPayment ? (
+              <div className="mt-4">
+                <CardPayment
+                  publishableKey={pendingPayment.publishableKey}
+                  clientSecret={pendingPayment.clientSecret}
+                  orderNumber={pendingPayment.orderNumber}
+                  amountLabel={pendingPayment.amountLabel}
+                  onPaid={handlePaid}
+                />
+              </div>
+            ) : (
+            <>
             <div className="mt-4 grid gap-3">
               <input
                 value={buyerEmail}
@@ -447,6 +511,8 @@ export function StorefrontReader() {
               <CreditCard className="size-4" />
               {isCheckingOut ? 'Placing order...' : 'Place order'}
             </button>
+            </>
+            )}
             {cartMessage && (
               <p className="mt-3 text-sm text-muted-foreground" role="status">{cartMessage}</p>
             )}

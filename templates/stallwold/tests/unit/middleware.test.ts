@@ -65,12 +65,28 @@ describe('proxy', () => {
     for (const csp of [docsCsp, legacyDocsCsp]) {
       expect(csp).toContain('https://cdn.jsdelivr.net');
       expect(csp).toContain('https://fonts.scalar.com');
-      expect(csp).toContain("connect-src 'self' https://api.scalar.com");
+      expect(csp).toContain("connect-src 'self' https://api.stripe.com https://api.scalar.com");
     }
 
     expect(appCsp).not.toContain('https://cdn.jsdelivr.net');
     expect(appCsp).not.toContain('https://fonts.scalar.com');
     expect(appCsp).not.toContain('https://api.scalar.com');
+  });
+
+  it('allows Stripe.js and its payment frames for checkout', async () => {
+    const csp = proxy(createRequest('http://localhost:3000/marketplace')).headers.get(
+      'Content-Security-Policy',
+    );
+    const directive = (name: string) => csp
+      ?.split(';')
+      .map((s) => s.trim())
+      .find((s) => s.startsWith(`${name} `));
+
+    expect(directive('script-src')).toContain('https://js.stripe.com');
+    expect(directive('frame-src')).toContain('https://js.stripe.com');
+    expect(directive('frame-src')).toContain('https://hooks.stripe.com');
+    expect(directive('connect-src')).toContain('https://api.stripe.com');
+    expect(csp).toContain("frame-ancestors 'none'");
   });
 
   it('allows CSP report route without Bearer token', async () => {

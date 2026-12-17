@@ -70,9 +70,9 @@ Set `SEED_PASSWORD` before you seed any database that other people can reach.
 
 ## Payments
 
-Checkout and seller payouts use [Stripe Connect](https://docs.stripe.com/connect). Without Stripe keys you can still browse, fill a cart and place test orders. Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in `.env` to take real payments, and see [DEPLOYMENT.md](DEPLOYMENT.md) for the webhook.
+Checkout and seller payouts use [Stripe Connect](https://docs.stripe.com/connect). Without Stripe keys you can still browse, fill a cart and place test orders. Set `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` and `STRIPE_WEBHOOK_SECRET` in `.env` to take real payments, and see [DEPLOYMENT.md](DEPLOYMENT.md) for the webhook.
 
-Checkout creates the payment in Stripe and records the order. Add Stripe's payment form to the cart page to collect card details: [CUSTOMIZATION.md](CUSTOMIZATION.md) says where.
+Checkout records the order, creates the payment in Stripe and shows Stripe's card form in the cart. Card details go straight to Stripe. [CUSTOMIZATION.md](CUSTOMIZATION.md) explains how it fits together.
 
 ## Commands
 

@@ -121,6 +121,7 @@ Stripe, so you do not need Stripe Price IDs:
 2. Seller commission and payout records: the `marketplace_sellers` and `marketplace_commissions` tables
 3. Stripe Connect calls: `src/services/stripe-connect.service.ts`
 4. Checkout: `src/app/api/marketplace/checkout/route.ts`
+5. Card form: `src/components/marketplace/card-payment.tsx`
 
 Set `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` and `STRIPE_WEBHOOK_SECRET`,
 then send platform and Connect events to `/api/webhooks/stripe`.
@@ -129,12 +130,22 @@ then send platform and Connect events to `/api/webhooks/stripe`.
 
 When a shopper places an order, checkout creates a Stripe payment for the
 order total, with the marketplace's commission set as the application fee. The
-API returns its `clientSecret`. The template does not include Stripe's card
-form, so the payment stays open until you add one. In
-`src/components/marketplace/storefront-reader.tsx`, where the order is placed,
-pass `clientSecret` to Stripe's
-[Payment Element](https://docs.stripe.com/payments/payment-element) and confirm
-the payment there. The webhook then marks the order as paid.
+cart then shows Stripe's
+[Payment Element](https://docs.stripe.com/payments/payment-element), which
+takes the card in Stripe's own frame, so card numbers never reach your server.
+Once the payment goes through, the `payment_intent.succeeded` webhook marks the
+order as paid. Payment methods that send the shopper to their bank return them
+to `/marketplace`, which shows the result.
+
+The form appears only when `STRIPE_SECRET_KEY` and `STRIPE_PUBLISHABLE_KEY` are
+both set. Without them, checkout records the order with a stand-in payment and
+tells the shopper that no payment was taken.
+
+To match the form to your brand, change the `appearance` option in
+`card-payment.tsx`. Stripe's
+[appearance guide](https://docs.stripe.com/elements/appearance-api) lists what
+you can set. The site's content security policy in `src/proxy.ts` already
+allows Stripe's script and frames.
 
 ### Paying sellers
 
