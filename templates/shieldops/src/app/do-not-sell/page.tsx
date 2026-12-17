@@ -67,7 +67,7 @@ export default function DoNotSellPage() {
             </p>
             <a
               href={`mailto:${SITE_CONFIG.email.dpo}?subject=Do%20Not%20Sell%20or%20Share%20Request`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-(--brand-accent) px-5 text-sm font-medium text-brand-accent-foreground transition-colors hover:bg-(--brand-accent)/90"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-(--brand-accent) px-5 text-sm font-medium text-(--brand-accent-foreground) transition-colors hover:bg-(--brand-accent)/90"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Email {SITE_CONFIG.email.dpo}

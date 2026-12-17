@@ -174,7 +174,7 @@ export default function MedicationsPage() {
                 )}
               >
                 {allergy.name}
-                <span className="text-[10px] opacity-75">({allergy.severity})</span>
+                <span className="text-[10px]">({allergy.severity})</span>
               </span>
             ))}
           </div>

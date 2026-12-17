@@ -25,7 +25,7 @@ interface StampProps {
 }
 
 const TONE_BORDER: Record<Tone, string> = {
-  accent: "var(--brand-accent)",
+  accent: "var(--brand-accent-text)",
   success: "var(--severity-success)",
   info: "var(--severity-info)",
   neutral: "var(--text-secondary)",
@@ -59,7 +59,7 @@ export function Stamp({
       >
         <span className="text-[11px] font-semibold leading-none">{label}</span>
         {sub && (
-          <span className="mt-0.5 text-[8px] font-normal leading-none opacity-80">{sub}</span>
+          <span className="mt-0.5 text-[8px] font-normal leading-none">{sub}</span>
         )}
       </div>
     );
@@ -90,7 +90,7 @@ export function Stamp({
           {label}
         </span>
         {sub && (
-          <span className="mt-0.5 text-[8px] font-normal leading-none opacity-75">{sub}</span>
+          <span className="mt-0.5 text-[8px] font-normal leading-none">{sub}</span>
         )}
       </div>
     </div>

@@ -135,7 +135,6 @@ export function RoomStatusTile({
         type="button"
         onClick={onClick ?? onToggle}
         aria-pressed={onToggle ? selected : undefined}
-        aria-label={ariaLabel}
         className={tileClasses}
         style={accentStripStyle}
       >

@@ -51,9 +51,10 @@ export default function AuditLogsPage() {
           <ScrollText className="h-5 w-5 text-info shrink-0" />
           Audit Logs
         </h1>
-        <button type="button" aria-label="Export audit logs as CSV" className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-surface-2 transition-colors shrink-0">
+        <button type="button" className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-surface-2 transition-colors shrink-0">
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Export CSV</span>
+          <span className="sr-only sm:hidden">Export CSV</span>
         </button>
       </div>
       <p className="text-xs text-muted-foreground -mt-3">Immutable trail · 365-day retention</p>

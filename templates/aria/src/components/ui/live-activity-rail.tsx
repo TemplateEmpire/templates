@@ -212,12 +212,8 @@ export function LiveActivityRail({
         ) : null}
       </header>
 
-      <ol
-        role="log"
-        aria-live="off"
-        aria-relevant="additions"
-        className="flex flex-col gap-2.5"
-      >
+      <div role="log" aria-live="off" aria-relevant="additions">
+      <ol className="flex flex-col gap-2.5">
         {/* The feed still refreshes, so the rail stays live. The enter and exit
             animation is gone: rows sliding in and out of an admin surface is
             the "re-animating admin UI" that reads template-y, and it competes
@@ -261,6 +257,7 @@ export function LiveActivityRail({
             );
           })}
       </ol>
+      </div>
     </section>
   );
 }

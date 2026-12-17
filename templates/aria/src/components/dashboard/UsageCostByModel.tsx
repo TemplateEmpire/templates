@@ -21,13 +21,14 @@ export function UsageCostByModel() {
         <p className="text-xs text-(--text-tertiary)">Breakdown of spend per model</p>
       </div>
 
-      <div className="relative mb-6" role="img" aria-label={`Cost by model. ${chartSummary}.`}>
+      <div className="relative mb-6" role="group" aria-label={`Cost by model. ${chartSummary}.`}>
         <div className="flex h-3 overflow-hidden rounded-full bg-(--glass-5)">
           {MODEL_USAGE.map((m, i) => (
             <motion.div
               key={m.name}
               className={`${m.color} transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-accent)`}
               tabIndex={0}
+              role="img"
               aria-label={`${m.name}: ${m.pct}% of spend, $${m.cost.toFixed(2)}, ${(m.tokens / 1000).toFixed(1)}k tokens`}
               style={{ width: `${m.pct}%`, transformOrigin: "left" }}
               initial={prefersReduced ? false : { scaleX: 0 }}

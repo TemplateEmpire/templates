@@ -135,13 +135,14 @@ export function DashboardHeader({ breadcrumb, onOpenSidebar }: DashboardHeaderPr
 
       {/* Profile dropdown */}
       <div className="relative" ref={profileRef}>
-        <button ref={profileTriggerRef} type="button" onClick={() => { setProfileOpen(!profileOpen); setNotifOpen(false); }} className="flex items-center gap-2 rounded-xl px-1 py-1 transition-colors hover:bg-white/5" aria-label="Account menu" aria-haspopup="menu" aria-expanded={profileOpen} aria-controls="profile-menu">
+        <button ref={profileTriggerRef} type="button" onClick={() => { setProfileOpen(!profileOpen); setNotifOpen(false); }} className="flex items-center gap-2 rounded-xl px-1 py-1 transition-colors hover:bg-white/5" aria-haspopup="menu" aria-expanded={profileOpen} aria-controls="profile-menu">
           <div aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-(--brand-accent)/20 text-xs font-bold text-(--brand-accent-text)">JS</div>
           <div className="hidden text-left md:block">
             <p className="text-sm font-medium leading-none text-(--text-primary)">Jane Smith</p>
             <p className="text-xs text-(--text-tertiary)">Organiser Plan</p>
           </div>
           <ChevronDown className="hidden h-3.5 w-3.5 text-(--text-tertiary) md:block" />
+          <span className="sr-only">Account menu</span>
         </button>
         {profileOpen && (
           <div ref={profileMenuRef} role="menu" id="profile-menu" tabIndex={-1} onKeyDown={(e) => handleMenuKeyDown(e, profileMenuRef)} className="absolute right-0 top-12 z-50 w-56 rounded-xl border border-white/10 bg-(--bg-surface) py-1 shadow-2xl">

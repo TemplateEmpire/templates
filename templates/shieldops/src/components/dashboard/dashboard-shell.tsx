@@ -204,7 +204,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
       </aside>
 
       {/* Main */}
-      <div className={cn("flex flex-1 flex-col transition-[margin] duration-200", "ml-0", collapsed ? "md:ml-14" : "md:ml-56")}>
+      <div className={cn("flex min-w-0 flex-1 flex-col transition-[margin] duration-200", "ml-0", collapsed ? "md:ml-14" : "md:ml-56")}>
         {/* Header — offset below the demo banner (var resolves to 0 in developer
             builds) so the sticky header doesn't tuck under the fixed banner. */}
         <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-border bg-background/90 backdrop-blur px-4">
@@ -223,9 +223,9 @@ export function DashboardShell({ children }: DashboardShellProps) {
               <span className="font-medium text-foreground">{crumb}</span>
             </nav>
           )}
-          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search" className="ml-auto flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
-            <Search className="h-3.5 w-3.5" /><span className="hidden sm:inline">Search…</span>
-            <kbd className="hidden rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] sm:inline">⌘K</kbd>
+          <button type="button" onClick={() => setSearchOpen(true)} className="ml-auto flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Search aria-hidden="true" className="h-3.5 w-3.5" /><span className="hidden sm:inline">Search…</span><span className="sr-only sm:hidden">Search</span>
+            <kbd aria-hidden="true" className="hidden rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] sm:inline">⌘K</kbd>
           </button>
           <div className="flex items-center gap-1.5">
             <button

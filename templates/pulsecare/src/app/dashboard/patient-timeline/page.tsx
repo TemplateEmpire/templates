@@ -16,9 +16,9 @@ type FilterType = TimelineEventType | 'all';
 
 const TYPE_CONFIG: Record<TimelineEventType, { label: string; icon: React.ElementType; dot: string; badge: string }> = {
   visit:      { label: 'Visit',      icon: Activity,      dot: 'bg-primary',                              badge: 'bg-accent text-accent-foreground' },
-  lab:        { label: 'Lab',        icon: FlaskConical,  dot: 'bg-[var(--vital-spo2)]',                  badge: 'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2)]' },
+  lab:        { label: 'Lab',        icon: FlaskConical,  dot: 'bg-[var(--vital-spo2)]',                  badge: 'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2-text)]' },
   medication: { label: 'Medication', icon: Pill,          dot: 'bg-[var(--vital-bp)]',                    badge: 'bg-[color:var(--vital-bp)]/10 text-[color:var(--vital-bp)]' },
-  note:       { label: 'Note',       icon: StickyNote,    dot: 'bg-[var(--vital-weight)]',                badge: 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight)]' },
+  note:       { label: 'Note',       icon: StickyNote,    dot: 'bg-[var(--vital-weight)]',                badge: 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight-text)]' },
   vital:      { label: 'Vital',      icon: HeartPulse,    dot: 'bg-[var(--vital-hr)]',                    badge: 'bg-[color:var(--vital-hr)]/10 text-[color:var(--vital-hr)]' },
 };
 
@@ -150,7 +150,7 @@ function PatientDemographicsSidebar({ collapsed, onToggle }: { collapsed: boolea
         {/* Conditions */}
         <div className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-center gap-2 mb-2.5">
-            <FileText className="h-3.5 w-3.5 text-[color:var(--vital-spo2)]" aria-hidden="true" />
+            <FileText className="h-3.5 w-3.5 text-[color:var(--vital-spo2-text)]" aria-hidden="true" />
             <h3 className="text-xs font-semibold text-foreground uppercase tracking-wide">Conditions</h3>
           </div>
           <ul className="space-y-1.5">
@@ -267,7 +267,8 @@ export default function PatientTimelinePage() {
         </div>
 
         {/* Scrollable timeline */}
-        <div className="flex-1 overflow-y-auto min-h-0" data-lenis-prevent>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scroll container: focusable so the keyboard can scroll it */}
+        <div tabIndex={0} className="flex-1 overflow-y-auto min-h-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary" data-lenis-prevent>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={filter}

@@ -133,7 +133,7 @@ export default function AccessibilityPage() {
           </p>
           <a
             href={`mailto:${SITE_CONFIG.email.support}?subject=Accessibility%20feedback`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-(--brand-accent) px-5 text-sm font-medium text-brand-accent-foreground transition-colors hover:bg-(--brand-accent)/90"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-(--brand-accent) px-5 text-sm font-medium text-(--brand-accent-foreground) transition-colors hover:bg-(--brand-accent)/90"
           >
             {SITE_CONFIG.email.support}
           </a>

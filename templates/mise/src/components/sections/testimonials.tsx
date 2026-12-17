@@ -136,7 +136,7 @@ export function Testimonials() {
             style={{ fontSize: "clamp(2rem, 3.2vw + 0.5rem, 3.4rem)", lineHeight: "1.08", fontWeight: 400 }}
           >
             Trusted by{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               8,000+ venues
             </span>
           </h2>
@@ -188,7 +188,7 @@ function LeadCard({
       {/* Decorative quote mark */}
       <Quote
         className="mx-auto mb-5 h-9 w-9"
-        style={{ color: "var(--brand-accent)", opacity: 0.4 }}
+        style={{ color: "var(--brand-accent-text)", opacity: 0.4 }}
         aria-hidden="true"
       />
 
@@ -294,7 +294,7 @@ function DecorativeRule({ className = "" }: { className?: string }) {
       viewBox="0 0 120 10"
       className={className}
       aria-hidden="true"
-      style={{ color: "var(--brand-accent)", opacity: 0.5 }}
+      style={{ color: "var(--brand-accent-text)", opacity: 0.5 }}
     >
       <line x1="0" y1="5" x2="50" y2="5" stroke="currentColor" strokeWidth="1" />
       <circle cx="60" cy="5" r="2" fill="currentColor" />
@@ -314,7 +314,7 @@ function SignatureFlourish({ className = "" }: { className?: string }) {
       viewBox="0 0 120 22"
       className={className}
       aria-hidden="true"
-      style={{ color: "var(--brand-accent)", opacity: 0.7 }}
+      style={{ color: "var(--brand-accent-text)", opacity: 0.7 }}
     >
       <path
         d="M4 14 C 14 4, 26 4, 36 14 S 58 24, 68 14 S 90 4, 100 14"

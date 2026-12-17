@@ -39,7 +39,7 @@ function aptHeightPct(duration: number): number {
 
 const STATUS_STYLES: Record<AppointmentStatus, string> = {
   confirmed: 'bg-primary/15 border-primary/40 text-primary',
-  pending:   'bg-[color:var(--vital-weight)]/15 border-[color:var(--vital-weight)]/40 text-[color:var(--vital-weight)]',
+  pending:   'bg-[color:var(--vital-weight)]/15 border-[color:var(--vital-weight)]/40 text-[color:var(--vital-weight-text)]',
   cancelled: 'bg-muted border-border text-muted-foreground line-through',
 };
 
@@ -275,7 +275,7 @@ export default function SchedulingPage() {
                         title={`${apt.patientName}: ${apt.type} (${apt.time}, ${apt.duration}min)`}
                       >
                         <p className="text-xs font-semibold truncate">{apt.patientName}</p>
-                        <p className="text-[11px] truncate opacity-75">{apt.time} · {apt.type}</p>
+                        <p className="text-[11px] truncate">{apt.time} · {apt.type}</p>
                       </div>
                     ))}
                   </div>

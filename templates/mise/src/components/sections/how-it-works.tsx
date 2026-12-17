@@ -169,7 +169,7 @@ function PanelMenuBuilder() {
                         key={t}
                         className="rounded-full border px-1.5 py-0.5 text-[9px] font-semibold"
                         style={{
-                          color: "var(--brand-accent)",
+                          color: "var(--brand-accent-text)",
                           background: "color-mix(in oklch, var(--brand-accent) 8%, transparent)",
                           borderColor: "color-mix(in oklch, var(--brand-accent) 25%, transparent)",
                         }}
@@ -423,7 +423,7 @@ export function HowItWorks() {
               style={{ fontSize: "clamp(1.8rem, 3vw + 0.5rem, 3rem)" }}
             >
               From mise en place{" "}
-              <span className="italic" style={{ color: "var(--brand-accent)" }}>
+              <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
                 to closing time
               </span>
             </h2>
@@ -439,13 +439,12 @@ export function HowItWorks() {
                     key={step.number}
                     ref={(el) => { stepEls.current[i] = el; }}
                     className="flex items-start gap-4"
-                    style={{ opacity: i === 0 ? 1 : 0.35 }}
                   >
                     <div
                       className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--border-primary) bg-(--bg-elevated)"
                       style={{ boxShadow: i === 0 ? "0 0 16px var(--brand-glow)" : undefined }}
                     >
-                      <Icon className="h-4 w-4" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+                      <Icon className="h-4 w-4" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-widest text-(--brand-accent-text)">
@@ -496,7 +495,7 @@ export function HowItWorks() {
                   className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold"
                   style={{
                     background: "color-mix(in oklch, var(--brand-accent) 20%, transparent)",
-                    color: "var(--brand-accent)",
+                    color: "var(--brand-accent-text)",
                   }}
                 >
                   AH
@@ -535,7 +534,7 @@ export function HowItWorks() {
               aria-hidden="true"
             >
               From mise en place{" "}
-              <span className="italic" style={{ color: "var(--brand-accent)" }}>
+              <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
                 to closing time
               </span>
             </h2>
@@ -546,7 +545,7 @@ export function HowItWorks() {
               return (
                 <div key={step.number} className="flex items-start gap-4">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-(--border-primary) bg-(--bg-elevated)">
-                    <Icon className="h-5 w-5" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+                    <Icon className="h-5 w-5" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-(--brand-accent-text)">

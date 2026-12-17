@@ -23,9 +23,9 @@ import { cn } from '@/lib/utils';
 
 const EVENT_TYPE_COLORS: Record<string, string> = {
   visit:      'bg-primary/10 text-primary',
-  lab:        'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2)]',
+  lab:        'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2-text)]',
   medication: 'bg-[color:var(--vital-bp)]/10 text-[color:var(--vital-bp)]',
-  note:       'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight)]',
+  note:       'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight-text)]',
   vital:      'bg-[color:var(--vital-hr)]/10 text-[color:var(--vital-hr)]',
 };
 

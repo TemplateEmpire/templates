@@ -34,7 +34,7 @@ export default function DashboardOverviewPage() {
         </p>
         <h1 className="font-display tracking-tight" style={{ fontSize: "clamp(1.85rem, 1.5vw + 1rem, 2.4rem)", fontWeight: 400, lineHeight: "1.1" }}>
           Service starts in{" "}
-          <span style={{ color: "var(--brand-accent)" }}>2 hours</span>
+          <span style={{ color: "var(--brand-accent-text)" }}>2 hours</span>
         </h1>
         <p className="max-w-2xl mt-1 font-display italic text-(--text-secondary) leading-relaxed" style={{ fontSize: "1rem" }}>
           Twelve reservations on the books and three tables already turning. Walk-in waitlist is open.

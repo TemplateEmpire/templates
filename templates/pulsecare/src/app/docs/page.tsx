@@ -54,7 +54,7 @@ const DOC_CARDS = [
       "Video visits, pre-visit intake checks, post-visit summary generation, and care plans.",
     icon: Video,
     href: "/docs/",
-    color: "text-[color:var(--vital-spo2)]",
+    color: "text-[color:var(--vital-spo2-text)]",
     bgColor: "bg-[color:var(--vital-spo2)]/10",
   },
   {
@@ -72,7 +72,7 @@ const DOC_CARDS = [
       "HL7 FHIR R4 endpoints, EHR connectors, webhooks, and custom integrations.",
     icon: Plug,
     href: "/docs/",
-    color: "text-[color:var(--vital-weight)]",
+    color: "text-[color:var(--vital-weight-text)]",
     bgColor: "bg-[color:var(--vital-weight)]/10",
   },
 ] as const;

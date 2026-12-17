@@ -105,9 +105,9 @@ function UserDropdown() {
         className="min-h-11 min-w-11 rounded-full bg-(--primary) flex items-center justify-center text-(--primary-fg) text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg)"
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label="Account menu (AC)"
       >
-        AC
+        <span aria-hidden="true">AC</span>
+        <span className="sr-only">Account menu</span>
       </button>
       <AnimatePresence>
         {open && (
@@ -403,7 +403,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </header>
 
         <div className="flex-1 overflow-hidden pl-4 md:pl-0 pr-3 pb-3 md:pr-5 md:pb-5 pt-0">
-          <main id="main-content" data-lenis-prevent className="h-full overflow-auto p-4 md:p-6 bg-(--card) border border-(--border) rounded-2xl shadow-sm relative">
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scroll container: focusable so the keyboard can scroll it */}
+          <main id="main-content" data-lenis-prevent tabIndex={0} className="h-full overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--ring) p-4 md:p-6 bg-(--card) border border-(--border) rounded-2xl shadow-sm relative">
             {children}
             
             {/* Localized Page Transition Mask */}

@@ -159,7 +159,7 @@ export default function FeaturesPage() {
             style={{ fontSize: "clamp(2.2rem, 4vw + 1rem, 4rem)" }}
           >
             Built for how a service{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               actually runs
             </span>
           </h1>
@@ -211,7 +211,7 @@ export default function FeaturesPage() {
                     className="flex h-8 w-8 items-center justify-center rounded-lg"
                     style={{ background: "color-mix(in oklch, var(--brand-accent) 15%, transparent)", border: "1px solid var(--brand-accent)" }}
                   >
-                    <Icon className="h-4 w-4" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+                    <Icon className="h-4 w-4" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
                   </div>
                   <span className="text-sm font-semibold text-(--text-primary)">{group.label}</span>
                 </div>
@@ -285,7 +285,7 @@ export default function FeaturesPage() {
                 className="rounded-2xl border border-white/6 bg-(--bg-surface) p-6"
               >
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-(--brand-accent)/10 border border-(--brand-accent)/15">
-                  <Icon className="h-5 w-5" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+                  <Icon className="h-5 w-5" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
                 </div>
                 <h3 className="mb-1 text-sm font-semibold text-(--text-primary)">{title}</h3>
                 <p className="text-xs text-(--text-secondary) leading-relaxed">{description}</p>

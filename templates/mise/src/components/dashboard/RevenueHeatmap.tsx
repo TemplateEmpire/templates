@@ -47,22 +47,20 @@ export function RevenueHeatmap() {
           </div>
 
           {/* Rows */}
-          <div className="mt-1 flex flex-col gap-px">
+          <div className="mt-1 flex flex-col gap-px" role="table" aria-label="Revenue intensity by day and hour">
             {REVENUE_HEATMAP.map((row, dayIdx) => (
-              <div key={DAYS_OF_WEEK[dayIdx]} className="flex items-center">
-                <span className="w-12 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-(--text-tertiary)">
+              <div key={DAYS_OF_WEEK[dayIdx]} className="flex items-center" role="row">
+                <span role="rowheader" className="w-12 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-(--text-tertiary)">
                   {DAYS_OF_WEEK[dayIdx]}
                 </span>
                 <div
                   className="grid flex-1 gap-px"
                   style={{ gridTemplateColumns: "repeat(24, minmax(0, 1fr))" }}
-                  role="row"
-                  aria-label={`${DAYS_OF_WEEK[dayIdx]} hourly revenue`}
                 >
                   {row.map((intensity, h) => (
                     <div
                       key={h}
-                      role="gridcell"
+                      role="cell"
                       title={`${DAYS_OF_WEEK[dayIdx]} · ${String(h).padStart(2, "0")}:00: intensity ${intensity}/10`}
                       aria-label={`${DAYS_OF_WEEK[dayIdx]} ${String(h).padStart(2, "0")}:00, intensity ${intensity} of 10`}
                       className="aspect-square rounded-sm border border-white/5"

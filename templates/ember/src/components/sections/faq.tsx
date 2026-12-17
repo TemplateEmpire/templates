@@ -89,7 +89,7 @@ export function Faq() {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-6 -z-10"
+            className="pointer-events-none absolute inset-x-0 -inset-y-6 -z-10 sm:-inset-6"
             style={{
               backgroundImage:
                 "radial-gradient(ellipse 60% 55% at 50% 45%, var(--glow-strong), transparent 70%)",

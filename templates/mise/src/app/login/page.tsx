@@ -90,7 +90,7 @@ function MoodPanel() {
           style={{ fontSize: "clamp(2rem, 2.5vw + 0.8rem, 2.6rem)", lineHeight: "1.1" }}
         >
           From mise en place{" "}
-          <span className="italic" style={{ color: "var(--brand-accent)" }}>
+          <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
             to closing time.
           </span>
         </h2>
@@ -102,7 +102,7 @@ function MoodPanel() {
 
       {/* Bottom: lead testimonial echo */}
       <figure className="relative z-10 max-w-md">
-        <Quote className="mb-3 h-6 w-6 opacity-30" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+        <Quote className="mb-3 h-6 w-6 opacity-30" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
         <blockquote className="mb-4 font-display italic text-(--text-primary) leading-snug" style={{ fontSize: "clamp(1rem, 1.2vw + 0.4rem, 1.15rem)" }}>
           {/* [DEMO_CONTENT: fictitious testimonial — replace with a real quote before publishing] */}
           &ldquo;{SITE_CONFIG.name} added 18% to our cover-throughput without us adding a single seat.&rdquo;
@@ -112,7 +112,7 @@ function MoodPanel() {
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold"
             style={{
               background: "color-mix(in oklch, var(--brand-accent) 15%, transparent)",
-              color: "var(--brand-accent)",
+              color: "var(--brand-accent-text)",
               border: "1px solid var(--brand-accent)",
             }}
           >
@@ -353,7 +353,7 @@ export default function LoginPage() {
           {/* Footer */}
           <p className="mt-6 text-center text-sm text-(--text-tertiary)">
             Don&apos;t have an account?{" "}
-            <Link href="/register/" className="text-(--brand-accent) hover:text-(--brand-accent-hover)">
+            <Link href="/register/" className="text-(--brand-accent) underline underline-offset-4 hover:text-(--brand-accent-hover)">
               Create one
             </Link>
           </p>

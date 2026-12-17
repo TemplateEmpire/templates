@@ -118,7 +118,7 @@ export default function RegisterPage() {
         {/* Footer */}
         <p className="mt-4 text-center text-sm text-(--text-tertiary)">
           Already have an account?{" "}
-          <Link href="/login/" prefetch={false} className="text-(--brand-accent-text) hover:text-(--brand-accent-text)">Sign in</Link>
+          <Link href="/login/" prefetch={false} className="text-(--brand-accent-text) underline underline-offset-4 hover:text-(--brand-accent-text)">Sign in</Link>
         </p>
       </div>
     </main>

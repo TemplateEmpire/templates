@@ -106,7 +106,7 @@ export default function RegisterPage() {
 
         <p className="mt-4 text-center text-sm text-(--text-tertiary)">
           Already have an account?{" "}
-          <Link href="/login/" className="text-(--brand-accent) hover:text-(--brand-accent-hover)">Sign in</Link>
+          <Link href="/login/" className="text-(--brand-accent) underline underline-offset-4 hover:text-(--brand-accent-hover)">Sign in</Link>
         </p>
       </div>
     </main>

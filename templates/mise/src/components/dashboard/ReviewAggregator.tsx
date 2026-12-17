@@ -48,11 +48,11 @@ export function ReviewAggregator() {
             <p className="text-xs uppercase tracking-wider text-(--text-tertiary)">All sources</p>
             <p
               className="font-display font-normal leading-none"
-              style={{ fontSize: "clamp(2.5rem, 4vw + 0.5rem, 3.5rem)", color: "var(--brand-accent)" }}
+              style={{ fontSize: "clamp(2.5rem, 4vw + 0.5rem, 3.5rem)", color: "var(--brand-accent-text)" }}
             >
               {overallAvg.toFixed(1)}
             </p>
-            <div className="mt-1 flex items-center justify-center gap-0.5" aria-label={`Average rating ${overallAvg.toFixed(1)} of 5`}>
+            <div className="mt-1 flex items-center justify-center gap-0.5" role="img" aria-label={`Average rating ${overallAvg.toFixed(1)} of 5`}>
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star
                   key={i}
@@ -148,7 +148,7 @@ export function ReviewAggregator() {
                     </span>
                   </div>
                   <div className="mt-1 flex items-center gap-2">
-                    <div className="flex" aria-label={`${r.rating} of 5 stars`}>
+                    <div className="flex" role="img" aria-label={`${r.rating} of 5 stars`}>
                       {[1, 2, 3, 4, 5].map((i) => (
                         <Star
                           key={i}

@@ -162,10 +162,11 @@ export function DashboardHeader({ breadcrumb, onOpenSidebar, onOpenSearch, openS
 
       <div className="flex-1" />
 
-      <button type="button" onClick={onOpenSearch} aria-label="Open search command palette" className="flex min-h-11 items-center gap-2 rounded-xl border border-(--glass-10) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-tertiary) transition-colors hover:border-(--glass-20)">
+      <button type="button" onClick={onOpenSearch} className="flex min-h-11 items-center gap-2 rounded-xl border border-(--glass-10) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-tertiary) transition-colors hover:border-(--glass-20)">
         <Search className="h-3.5 w-3.5" />
         <span className="hidden sm:inline">Search…</span>
-        <kbd className="hidden rounded bg-(--glass-5) px-1.5 py-0.5 font-mono text-xs text-(--text-tertiary) sm:inline">⌘K</kbd>
+        <span className="sr-only sm:hidden">Search</span>
+        <kbd aria-hidden="true" className="hidden rounded bg-(--glass-5) px-1.5 py-0.5 font-mono text-xs text-(--text-tertiary) sm:inline">⌘K</kbd>
       </button>
 
       <button type="button" onClick={toggleTheme} className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-(--glass-8) bg-(--glass-5) backdrop-blur-md text-(--text-tertiary) transition-all hover:border-(--glass-20) hover:bg-(--glass-8) hover:text-(--text-primary) hover:shadow-[0_0_12px_var(--brand-glow)]" aria-label="Toggle theme">
@@ -207,13 +208,14 @@ export function DashboardHeader({ breadcrumb, onOpenSidebar, onOpenSearch, openS
 
       {/* Profile dropdown */}
       <div className="relative" ref={profileRef}>
-        <button ref={profileTriggerRef} type="button" onClick={() => { setProfileOpen(!profileOpen); setNotifOpen(false); }} className="flex min-h-11 items-center gap-2 rounded-xl px-2 py-1 transition-colors hover:bg-(--glass-5)" aria-label="Account menu" aria-haspopup="menu" aria-expanded={profileOpen} aria-controls={PROFILE_MENU_ID}>
+        <button ref={profileTriggerRef} type="button" onClick={() => { setProfileOpen(!profileOpen); setNotifOpen(false); }} className="flex min-h-11 items-center gap-2 rounded-xl px-2 py-1 transition-colors hover:bg-(--glass-5)" aria-haspopup="menu" aria-expanded={profileOpen} aria-controls={PROFILE_MENU_ID}>
           <div aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-(--brand-accent)/20 text-xs font-bold text-(--brand-accent-text)">DA</div>
           <div className="hidden text-left md:block">
             <p className="text-sm font-medium leading-none text-(--text-primary)">Demo User A</p>
             <p className="text-xs text-(--text-tertiary)">Pro Plan</p>
           </div>
           <ChevronDown className="hidden h-3.5 w-3.5 text-(--text-tertiary) md:block" />
+          <span className="sr-only">Account menu</span>
         </button>
         {profileOpen && (
           <div

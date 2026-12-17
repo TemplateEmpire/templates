@@ -95,12 +95,16 @@ function LiveTicker() {
   );
 }
 
+const HISTOGRAM_TOTAL = HISTOGRAM_BARS.reduce((sum, bar) => sum + Math.round(bar.h * 18), 0);
+const HISTOGRAM_PEAK = HISTOGRAM_BARS.reduce((top, bar) => (bar.h > top.h ? bar : top), HISTOGRAM_BARS[0] ?? { h: 0, label: "" });
+const HISTOGRAM_SUMMARY = `Detection activity over the last 24 hours: about ${HISTOGRAM_TOTAL.toLocaleString("en-GB")} events in total, peaking at about ${Math.round(HISTOGRAM_PEAK.h * 18).toLocaleString("en-GB")} events ${HISTOGRAM_PEAK.label}.`;
+
 const HistogramBar = memo(function HistogramBar({ h, index, label, isHovered, onHover, onLeave }: {
   h: number; index: number; label: string; isHovered: boolean;
   onHover: () => void; onLeave: () => void;
 }) {
   const isCritical = h > 80;
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -115,16 +119,19 @@ const HistogramBar = memo(function HistogramBar({ h, index, label, isHovered, on
   }, []);
 
   return (
-    <button
+    // Bars are too narrow to be tap or keyboard targets, so the chart is one
+    // labelled image (see the container) and hovering only shows a readout.
+    <div
       ref={ref}
-      type="button"
+      title={`${label}: ~${Math.round(h * 18)} events`}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
-      onFocus={onHover}
-      onBlur={onLeave}
-      aria-label={`${label}: ~${Math.round(h * 18)} events`}
-      className="flex-1 rounded-sm cursor-crosshair transition-colors duration-75 origin-bottom focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info"
-      style={{
+      className="flex h-full flex-1 items-end cursor-crosshair"
+    >
+      <span
+        aria-hidden="true"
+        className="block w-full rounded-sm origin-bottom"
+        style={{
         // Fixed final height; animate the GPU-composited transform scaleY
         // (origin-bottom) rather than the `height` property so entrance is
         // off the main thread. Visually identical to the prior height tween.
@@ -134,8 +141,9 @@ const HistogramBar = memo(function HistogramBar({ h, index, label, isHovered, on
         backgroundColor: isCritical
           ? (isHovered ? "var(--critical)" : "color-mix(in srgb, var(--critical) 60%, transparent)")
           : (isHovered ? "var(--info)" : "color-mix(in srgb, var(--info) 30%, transparent)"),
-      }}
-    />
+        }}
+      />
+    </div>
   );
 });
 
@@ -356,7 +364,7 @@ export default function DashboardOverview() {
             )}
           </div>
         </div>
-        <div className="flex items-end gap-[3px] h-20">
+        <div className="flex items-end gap-[3px] h-20" role="img" aria-label={HISTOGRAM_SUMMARY}>
           {HISTOGRAM_BARS.map(({ h, label }, i) => (
             <HistogramBar
               key={i}

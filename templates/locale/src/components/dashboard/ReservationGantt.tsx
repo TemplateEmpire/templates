@@ -227,7 +227,7 @@ export function ReservationGantt({
                 const guest: Guest | undefined = findGuest(r.guestId);
                 const guestName = guest ? `${guest.firstName} ${guest.lastName}` : "Guest";
                 const sev = CHANNEL_SEV[r.channel];
-                const ariaLabel = `${guestName}, ${r.channel} booking from ${formatDay(r.checkIn)} to ${formatDay(r.checkOut)}, ${r.guests} guests, total ${r.currency} ${r.totalAmount}. Press arrow keys to extend or shorten the stay.`;
+                const details = `${guestName}, ${CHANNEL_LABEL[r.channel]} booking from ${formatDay(r.checkIn)} to ${formatDay(r.checkOut)}, ${r.guests} guests, total ${r.currency} ${r.totalAmount}. Press arrow keys to extend or shorten the stay.`;
 
                 return (
                   <div
@@ -238,22 +238,22 @@ export function ReservationGantt({
                     <button
                       type="button"
                       onKeyDown={(e) => handleKeyDown(e, r.id, r.checkOut, r.checkIn)}
-                      aria-label={ariaLabel}
-                      className="group relative z-20 m-1.5 flex h-9 items-center justify-between gap-1 self-center overflow-hidden rounded-md px-2 text-left text-[11px] font-medium text-brand-accent-foreground outline-none ring-offset-2 ring-offset-[var(--bg-surface)] transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                      className="group relative z-20 m-1.5 flex h-9 items-center justify-between gap-1 self-center overflow-hidden rounded-md px-2 text-left text-[11px] font-medium text-brand-accent-foreground [html.light_&]:text-white outline-none ring-offset-2 ring-offset-[var(--bg-surface)] transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
                       style={{
                         gridColumnStart: bar.startCol + 1, // +1 for property column
                         gridColumnEnd: `span ${bar.spanCols}`,
                         gridRowStart: properties.indexOf(property) + 2, // +2 for header + 1-indexed
-                        background: `color-mix(in srgb, var(--severity-${sev}) 75%, var(--bg-surface))`,
+                        background: `color-mix(in srgb, var(--severity-${sev}) 92%, var(--bg-surface))`,
                         borderLeftWidth: bar.truncatedStart ? 0 : 2,
                         borderRightWidth: bar.truncatedEnd ? 0 : 2,
                         borderColor: `color-mix(in srgb, var(--severity-${sev}) 90%, transparent)`,
                       }}
                     >
                       <span className="truncate font-semibold">{guest?.firstName ?? "Guest"}</span>
-                      <span className="shrink-0 text-[10px] opacity-80">
+                      <span aria-hidden="true" className="shrink-0 text-[10px]">
                         {CHANNEL_LABEL[r.channel].slice(0, 3)}
                       </span>
+                      <span className="sr-only">{details}</span>
                     </button>
                   </div>
                 );

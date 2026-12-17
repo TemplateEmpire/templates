@@ -14,24 +14,24 @@ import { cn } from '@/lib/utils';
 const QUICK_ACTIONS = [
   { label: 'Book appointment', href: '/portal/appointments', icon: Calendar, color: 'text-primary' },
   { label: 'Request refill', href: '/portal/medications', icon: Pill, color: 'text-[color:var(--vital-bp)]' },
-  { label: 'Message care team', href: '/portal/messages', icon: MessageSquare, color: 'text-[color:var(--vital-spo2)]' },
-  { label: 'View results', href: '/portal/results', icon: FlaskConical, color: 'text-[color:var(--vital-weight)]' },
+  { label: 'Message care team', href: '/portal/messages', icon: MessageSquare, color: 'text-[color:var(--vital-spo2-text)]' },
+  { label: 'View results', href: '/portal/results', icon: FlaskConical, color: 'text-[color:var(--vital-weight-text)]' },
 ];
 
 /* ── Recent Activity ───────────────────────────────────────────── */
 const RECENT_ACTIVITY = [
-  { id: 1, text: 'Lab results posted: Comprehensive Metabolic Panel', time: '2 days ago', icon: FlaskConical, color: 'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2)]' },
+  { id: 1, text: 'Lab results posted: Comprehensive Metabolic Panel', time: '2 days ago', icon: FlaskConical, color: 'bg-[color:var(--vital-spo2)]/10 text-[color:var(--vital-spo2-text)]' },
   { id: 2, text: 'Appointment confirmed: Dr. Sarah Chen, June 15', time: '3 days ago', icon: Calendar, color: 'bg-primary/10 text-primary' },
   { id: 3, text: 'Prescription refilled: Metformin 1500mg ER', time: '5 days ago', icon: Pill, color: 'bg-[color:var(--vital-bp)]/10 text-[color:var(--vital-bp)]' },
-  { id: 4, text: 'Message from Dr. Chen: Follow-up care instructions', time: '1 week ago', icon: MessageSquare, color: 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight)]' },
+  { id: 4, text: 'Message from Dr. Chen: Follow-up care instructions', time: '1 week ago', icon: MessageSquare, color: 'bg-[color:var(--vital-weight)]/10 text-[color:var(--vital-weight-text)]' },
 ];
 
 /* ── Vitals Snapshot ───────────────────────────────────────────── */
 const VITALS_SNAPSHOT = [
   { label: 'Heart Rate', value: '69', unit: 'bpm', icon: Heart, trend: 'down' as const, color: 'text-[color:var(--vital-hr)]', bg: 'bg-[color:var(--vital-hr)]/10' },
   { label: 'Blood Pressure', value: '116/74', unit: 'mmHg', icon: Droplets, trend: 'down' as const, color: 'text-[color:var(--vital-bp)]', bg: 'bg-[color:var(--vital-bp)]/10' },
-  { label: 'SpO2', value: '99', unit: '%', icon: Wind, trend: 'stable' as const, color: 'text-[color:var(--vital-spo2)]', bg: 'bg-[color:var(--vital-spo2)]/10' },
-  { label: 'Weight', value: '72.1', unit: 'kg', icon: Weight, trend: 'down' as const, color: 'text-[color:var(--vital-weight)]', bg: 'bg-[color:var(--vital-weight)]/10' },
+  { label: 'SpO2', value: '99', unit: '%', icon: Wind, trend: 'stable' as const, color: 'text-[color:var(--vital-spo2-text)]', bg: 'bg-[color:var(--vital-spo2)]/10' },
+  { label: 'Weight', value: '72.1', unit: 'kg', icon: Weight, trend: 'down' as const, color: 'text-[color:var(--vital-weight-text)]', bg: 'bg-[color:var(--vital-weight)]/10' },
 ];
 
 const TREND_ICON = {

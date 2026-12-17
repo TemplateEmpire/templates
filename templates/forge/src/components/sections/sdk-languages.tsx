@@ -275,7 +275,7 @@ export function SdkLanguages() {
             <code className="font-mono text-[11px] leading-relaxed sm:text-[13px]">
               {lines.map((tokens, i) => (
                 <span key={i} className="block">
-                  <span className="mr-2 inline-block w-4 select-none text-right text-[var(--text-tertiary)] opacity-30 sm:mr-4 sm:w-5">
+                  <span aria-hidden="true" className="mr-2 inline-block w-4 select-none text-right text-[var(--text-tertiary)] sm:mr-4 sm:w-5">
                     {i + 1}
                   </span>
                   {tokens.map((t, j) =>

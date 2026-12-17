@@ -137,7 +137,7 @@ export function Faq() {
             style={{ fontSize: "clamp(1.8rem, 3vw + 0.5rem, 3rem)" }}
           >
             Common{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               questions
             </span>
           </h2>

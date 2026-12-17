@@ -220,7 +220,7 @@ export function Hero() {
               {ORG_LOGOS.map((name, i) => (
                 <span
                   key={name}
-                  className="animate-fade-up font-display text-[10px] font-medium uppercase tracking-[0.2em] text-(--text-primary) opacity-55"
+                  className="animate-fade-up font-display text-[10px] font-medium uppercase tracking-[0.2em] text-(--text-secondary)"
                   style={{ animationDelay: `${780 + i * 40}ms` }}
                 >
                   {name}

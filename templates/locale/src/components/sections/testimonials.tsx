@@ -156,7 +156,7 @@ function ReviewCard({ t, variant, index }: { t: Testimonial; variant: (typeof VA
           {/* Quote area */}
           <Quote
             className="h-5 w-5 opacity-40"
-            style={{ color: "var(--brand-accent)" }}
+            style={{ color: "var(--brand-accent-text)" }}
             aria-hidden="true"
           />
           <blockquote
@@ -213,7 +213,7 @@ export function Testimonials() {
           >
             {/* [DEMO_CONTENT: "50,000+ properties" is illustrative — replace with verified figure or remove] */}
             Trusted by{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               50,000+ properties
             </span>
           </h2>
@@ -255,7 +255,7 @@ export function Testimonials() {
               <div className="flex-1">
                 <Quote
                   className="mb-3 h-7 w-7 opacity-30"
-                  style={{ color: "var(--brand-accent)" }}
+                  style={{ color: "var(--brand-accent-text)" }}
                   aria-hidden="true"
                 />
                 <blockquote

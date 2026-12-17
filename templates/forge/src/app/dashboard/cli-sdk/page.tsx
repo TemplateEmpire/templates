@@ -270,7 +270,7 @@ export default function CliSdkPage() {
                   }`}
                   style={activeLang === i ? { borderBottomColor: ex.color } : undefined}
                 >
-                  <span style={activeLang === i ? { color: ex.color } : undefined}>{ex.lang}</span>
+                  <span>{ex.lang}</span>
                 </button>
               ))}
             </div>

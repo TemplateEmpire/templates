@@ -97,7 +97,7 @@ export default function DocsPage() {
             Everything you need to deploy, configure, and extend the {SITE_CONFIG.name} platform.
           </p>
           {/* Search bar (demo — wire up to your search provider) */}
-          <div className="flex items-center gap-3 max-w-lg mx-auto lg:mx-0 rounded-xl border border-border bg-background px-4 py-3 opacity-60 cursor-not-allowed" title="Documentation search">
+          <div className="flex items-center gap-3 max-w-lg mx-auto lg:mx-0 rounded-xl border border-border bg-background px-4 py-3 cursor-not-allowed" title="Documentation search">
             <Search className="h-4 w-4 text-muted-foreground shrink-0" />
             <span className="text-sm text-muted-foreground">Search documentation…</span>
             <span className="ml-auto text-xs text-muted-foreground border border-border rounded px-1.5 py-0.5 font-mono">⌘K</span>

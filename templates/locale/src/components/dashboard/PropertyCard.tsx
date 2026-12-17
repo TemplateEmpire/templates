@@ -140,7 +140,7 @@ export function PropertyCard({ property, compact = false, className }: PropertyC
           <div className="shrink-0 text-right">
             <p
               className="text-[10px] font-semibold uppercase tracking-[0.16em]"
-              style={{ color: "var(--brand-accent)" }}
+              style={{ color: "var(--brand-accent-text)" }}
             >
               {occupancyPct}% occ
             </p>

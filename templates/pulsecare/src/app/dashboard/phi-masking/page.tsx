@@ -47,7 +47,6 @@ export default function PhiMaskingPage() {
           'text-left font-medium transition-all duration-300 rounded',
           phiEnabled ? 'cursor-pointer hover:bg-muted/50 px-1 -mx-1' : 'cursor-default'
         )}
-        aria-label={isBlurred ? `Click to temporarily reveal (${mask})` : value}
         title={phiEnabled ? 'Click to reveal for 3 seconds' : undefined}
       >
         <span
@@ -60,7 +59,7 @@ export default function PhiMaskingPage() {
           {value}
         </span>
         {isBlurred && (
-          <span className="sr-only">{mask}</span>
+          <span className="sr-only">{mask}. Select to reveal for 3 seconds.</span>
         )}
       </button>
     );
@@ -75,7 +74,7 @@ export default function PhiMaskingPage() {
         </div>
         {/* Info banner */}
         <div className="flex items-start gap-3 rounded-xl border border-[color:var(--vital-spo2)]/30 bg-[color:var(--vital-spo2)]/5 p-4">
-          <Shield className="h-5 w-5 text-[color:var(--vital-spo2)] shrink-0 mt-0.5" aria-hidden="true" />
+          <Shield className="h-5 w-5 text-[color:var(--vital-spo2-text)] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-sm text-foreground">
             <span className="font-semibold">PHI masking demo.</span>{' '}
             This demonstrates how {SITE_CONFIG.name} protects Protected Health Information. In production, role-based access controls determine visibility. Individual fields can be temporarily revealed for authorized review.

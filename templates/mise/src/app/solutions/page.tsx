@@ -100,7 +100,7 @@ export default function SolutionsPage() {
           </p>
           <h1 className="mb-5 font-display text-4xl font-normal tracking-tight md:text-5xl">
             One platform.{" "}
-            <span className="italic" style={{ color: "var(--brand-accent)" }}>
+            <span className="italic" style={{ color: "var(--brand-accent-text)" }}>
               Four kinds of service.
             </span>
           </h1>
@@ -131,7 +131,7 @@ export default function SolutionsPage() {
 
                 <div className="mb-5 flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-(--brand-accent)/10 border border-(--brand-accent)/15">
-                    <Icon className="h-5 w-5" style={{ color: "var(--brand-accent)" }} aria-hidden="true" />
+                    <Icon className="h-5 w-5" style={{ color: "var(--brand-accent-text)" }} aria-hidden="true" />
                   </div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-(--brand-accent-text)">
                     {sol.label}

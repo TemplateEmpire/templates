@@ -144,7 +144,7 @@ export function Hero() {
                   className="font-display"
                   style={{
                     fontSize: "1.18em",
-                    color: "var(--brand-accent)",
+                    color: "var(--brand-accent-text)",
                     letterSpacing: "-0.01em",
                   }}
                   aria-hidden="true"
@@ -152,7 +152,7 @@ export function Hero() {
                   F
                 </span>
                 <span className="sr-only">F</span>rom{" "}
-                <em className="italic" style={{ color: "var(--brand-accent)" }}>mise en place</em>
+                <em className="italic" style={{ color: "var(--brand-accent-text)" }}>mise en place</em>
               </motion.span>
               <motion.span {...entry(0.28, 14)} className="block">
                 to closing time.

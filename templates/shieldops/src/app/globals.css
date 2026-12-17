@@ -152,17 +152,18 @@
      (slate-100). Dark mode re-points these to the bright primitives (see
      SECTION C) because those already clear 6.7–10.9:1 on the dark surfaces. */
   --warning-text: oklch(0.52 0.14 78);   /* 5.59:1 / white · 4.98:1 / slate-100 */
-  --safe-text:    oklch(0.50 0.17 145);  /* 5.53:1 / white · 4.92:1 / slate-100 */
-  --info-text:    oklch(0.50 0.15 210);  /* 5.18:1 / white · 4.62:1 / slate-100 */
+  --safe-text:    oklch(0.46 0.16 145);  /* 5.53:1 / white · 4.92:1 / slate-100 */
+  --info-text:    oklch(0.47 0.14 210);  /* 4.5:1 or better on white, slate-100 and its own tint */
   --high-text:    oklch(0.50 0.20 45);   /* 6.49:1 / white · 5.78:1 / slate-100 */
 
   /* ── Semantic severity colours (brand-independent, canonical token names) ── */
   /* Generic names so shared components can use --severity-* without depending on the kit's own
      severity vocabulary above. */
-  --severity-success:   oklch(0.72 0.17 155);     /* green — operational */
-  --severity-warning:   oklch(0.75 0.18 85);      /* amber — degraded */
-  --severity-error:     oklch(0.63 0.24 27);      /* red — outage/error */
-  --severity-info:      oklch(0.65 0.15 250);     /* blue — maintenance/info */
+  --severity-success:   oklch(0.46 0.15 155);     /* green — operational (light: 4.5:1 on its tints) */
+  --severity-warning:   oklch(0.50 0.13 80);      /* amber — degraded */
+  --severity-error:     oklch(0.49 0.21 27);      /* red — outage/error */
+  --severity-info:      oklch(0.47 0.17 250);     /* blue — maintenance/info */
+  --critical-text:      oklch(0.48 0.2 25);       /* critical red as text on light tints */
 
   /* ── Motion tokens — threat detection: angular, aggressive, tense ── */
   --duration-instant: 100ms;
@@ -183,7 +184,7 @@
   --p-slate-200: oklch(0.92 0.006 248);
   --p-slate-300: oklch(0.72 0.010 248);  /* darkened to ≥3:1 on --p-slate-100 for WCAG 1.4.11 non-text contrast (drives --border) */
   --p-slate-400: oklch(0.71 0.015 248);
-  --p-slate-500: oklch(0.52 0.016 248);  /* darkened to ≥4.5:1 on --p-slate-100 for WCAG 1.4.3 small-text contrast (drives --muted-foreground) */
+  --p-slate-500: oklch(0.49 0.016 248);  /* darkened to ≥4.5:1 on --p-slate-100 and --muted for WCAG 1.4.3 small-text contrast (drives --muted-foreground) */
   --p-slate-900: oklch(0.18 0.022 248); /* #0f172a */
   --p-white:     oklch(1 0 0);
 
@@ -220,7 +221,7 @@
   --border-subtle:          oklch(0 0 0 / 0.06);
   --text-primary:           var(--p-slate-900);
   --text-secondary:         var(--p-slate-500);
-  --text-tertiary:          oklch(0.55 0.015 248);  /* darkened from --p-slate-400 (0.71 L) to meet WCAG 1.4.3 4.5:1 on --p-slate-100 light surface */
+  --text-tertiary:          oklch(0.51 0.015 248);  /* darkened from --p-slate-400 (0.71 L) to meet WCAG 1.4.3 4.5:1 on --p-slate-100 light surface */
   --hover-bg:               var(--p-slate-100);
   --glass-5:                rgb(0 0 0 / 0.05);
   --glass-8:                rgb(0 0 0 / 0.08);
@@ -290,6 +291,13 @@
      keeps the `text-*` severity utilities reading bright in dark mode. */
   --warning-text: var(--warning);
   --safe-text:    var(--safe);
+  /* --critical stays dark enough for white text on red badges; red TEXT on
+     the dark surfaces needs a lighter red to clear 4.5:1. */
+  --critical-text: oklch(0.68 0.2 25);
+  --severity-success:   oklch(0.72 0.17 155);
+  --severity-warning:   oklch(0.75 0.18 85);
+  --severity-error:     oklch(0.63 0.24 27);
+  --severity-info:      oklch(0.65 0.15 250);
   --info-text:    var(--info);
   --high-text:    var(--high);
 
@@ -372,6 +380,7 @@ samp {
    bars, and borders are visually unchanged; only small severity TEXT and
    icons darken enough to clear 4.5:1 on the near-white surfaces. Dark mode
    is untouched (no `light` class), and the primitives there already pass. */
+.text-critical { color: var(--critical-text, var(--critical)); }
 html.light .text-warning { color: var(--warning-text); }
 html.light .text-safe    { color: var(--safe-text); }
 html.light .text-info    { color: var(--info-text); }
@@ -380,10 +389,10 @@ html.light .text-high    { color: var(--high-text); }
 /* ─── Threat severity badges ────────────────────────────────────── */
 /* Colors derive from the severity tokens above — change --critical etc. to retheme all badges */
 .badge-critical { background: var(--critical); color: var(--critical-foreground); border: 1px solid var(--critical); }
-.badge-high     { background: color-mix(in srgb, var(--high) 12%, transparent); color: var(--high); border: 1px solid color-mix(in srgb, var(--high) 25%, transparent); }
-.badge-medium   { background: color-mix(in srgb, var(--warning)  12%, transparent); color: var(--warning);  border: 1px solid color-mix(in srgb, var(--warning)  25%, transparent); }
-.badge-low      { background: color-mix(in srgb, var(--info)     10%, transparent); color: var(--info);     border: 1px solid color-mix(in srgb, var(--info)     20%, transparent); }
-.badge-safe     { background: color-mix(in srgb, var(--safe)     10%, transparent); color: var(--safe);     border: 1px solid color-mix(in srgb, var(--safe)     20%, transparent); }
+.badge-high     { background: color-mix(in srgb, var(--high) 12%, transparent); color: var(--high-text); border: 1px solid color-mix(in srgb, var(--high) 25%, transparent); }
+.badge-medium   { background: color-mix(in srgb, var(--warning)  12%, transparent); color: var(--warning-text);  border: 1px solid color-mix(in srgb, var(--warning)  25%, transparent); }
+.badge-low      { background: color-mix(in srgb, var(--info)     10%, transparent); color: var(--info-text);     border: 1px solid color-mix(in srgb, var(--info)     20%, transparent); }
+.badge-safe     { background: color-mix(in srgb, var(--safe)     10%, transparent); color: var(--safe-text);     border: 1px solid color-mix(in srgb, var(--safe)     20%, transparent); }
 .badge-brand    { background: color-mix(in srgb, var(--brand-accent) 12%, transparent); color: var(--brand-accent-text); border: 1px solid color-mix(in srgb, var(--brand-accent) 28%, transparent); }
 
 /* ─── Critical pulse ────────────────────────────────────────────── */

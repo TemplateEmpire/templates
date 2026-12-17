@@ -225,7 +225,7 @@ export default function HealthTimelinePage() {
                   {/* Visit provider avatar */}
                   {event.type === 'visit' && event.providerInitials && (
                     <div className="mt-2 flex items-center gap-2">
-                      <span className={cn('inline-flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-bold text-white shrink-0', event.providerColor)}>
+                      <span className={cn('inline-flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-bold text-primary-foreground shrink-0', event.providerColor)}>
                         {event.providerInitials}
                       </span>
                       <span className="text-xs text-muted-foreground">Provider</span>
