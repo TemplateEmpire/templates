@@ -47,6 +47,7 @@ button, [role="button"], a, select, summary, [type="button"], [type="submit"], [
   --color-oauth-github-foreground: var(--oauth-github-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -98,6 +99,8 @@ button, [role="button"], a, select, summary, [type="button"], [type="submit"], [
 
   /* ── Theme brand accent — fallback; overridden by [data-preset] in globals.css ── */
   --accent: oklch(0.74 0.12 55);
+  /* Accent for small text and icons: darker in light mode so it stays readable. */
+  --accent-text: oklch(0.50 0.12 50);
 
   /* Lora is bundled in src/app/fonts and loaded in layout.tsx. */
   --font-display-family: var(--font-lora), Georgia, serif; /* Inkwell default */
@@ -191,6 +194,7 @@ button, [role="button"], a, select, summary, [type="button"], [type="submit"], [
   --muted-foreground: var(--muted-text);
   /* --accent: brand token — controlled by globals.css; see :root above */
   --accent-foreground: oklch(0.115 0.020 100);
+  --accent-text: var(--accent);
   --destructive: oklch(0.650 0.190 27);
   --warning: oklch(0.74 0.16 72);
   --warning-foreground: oklch(0.10 0.01 60);
