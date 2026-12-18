@@ -112,6 +112,19 @@ function hasAllowedRequestOrigin(request: NextRequest, isProduction: boolean): b
   }
 }
 
+/**
+ * Headers for a reply the proxy sends itself. NextResponse.next() adds
+ * x-middleware-* headers, and on a 401 they would tell Next.js to ignore the
+ * reply and carry on to the route handler.
+ */
+function replyHeaders(response: NextResponse): Headers {
+  const headers = new Headers(response.headers);
+  for (const name of response.headers.keys()) {
+    if (name.startsWith('x-middleware-')) headers.delete(name);
+  }
+  return headers;
+}
+
 function generateCspNonce(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
@@ -230,14 +243,14 @@ export function proxy(request: NextRequest): NextResponse {
 
   // Handle preflight
   if (request.method === 'OPTIONS') {
-    return new NextResponse(null, { status: 204, headers: response.headers });
+    return new NextResponse(null, { status: 204, headers: replyHeaders(response) });
   }
 
   if (isUnsafeMethod(request.method) && needsCsrfOriginCheck(request.nextUrl.pathname)) {
     if (!hasAllowedRequestOrigin(request, isProduction)) {
       return NextResponse.json(
         { error: { code: 'FORBIDDEN_ORIGIN', message: 'Request origin is not allowed' } },
-        { status: 403, headers: response.headers },
+        { status: 403, headers: replyHeaders(response) },
       );
     }
   }
@@ -252,7 +265,7 @@ export function proxy(request: NextRequest): NextResponse {
             message: 'Content-Type must be application/json',
           },
         },
-        { status: 415, headers: response.headers },
+        { status: 415, headers: replyHeaders(response) },
       );
     }
   }
@@ -269,7 +282,7 @@ export function proxy(request: NextRequest): NextResponse {
     if (!authHeader?.startsWith('Bearer ')) {
       return NextResponse.json(
         { error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
-        { status: 401, headers: response.headers },
+        { status: 401, headers: replyHeaders(response) },
       );
     }
   }

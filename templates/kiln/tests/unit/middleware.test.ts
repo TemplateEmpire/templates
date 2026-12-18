@@ -19,6 +19,24 @@ describe('proxy', () => {
   });
 
   // ─── Auth guard ─────────────────────────────────────
+  // x-middleware-* headers would make Next.js skip the reply and run the route.
+  it('sends its own replies without the headers that let a request through', () => {
+    const blocked = proxy(createRequest('http://localhost:3000/api/users/me'));
+    const preflight = proxy(createRequest('http://localhost:3000/api/users/me', { method: 'OPTIONS' }));
+    for (const response of [blocked, preflight]) {
+      expect([...response.headers.keys()].filter((name) => name.startsWith('x-middleware-'))).toEqual([]);
+    }
+    expect(blocked.headers.get('Content-Security-Policy')).toBeTruthy();
+  });
+
+  it('sends CSRF and content-type refusals without those headers too', () => {
+    const origin = 'http://localhost:3000';
+    const forged = proxy(createRequest(`${origin}/api/auth/login`, { method: 'POST', headers: { origin: 'https://evil.example' } }));
+    const form = proxy(createRequest(`${origin}/api/auth/login`, { method: 'POST', headers: { origin, 'content-type': 'text/plain' } }));
+    expect([forged.status, form.status]).toEqual([403, 415]);
+    for (const response of [forged, form]) expect(response.headers.has('x-middleware-next')).toBe(false);
+  });
+
   it('returns 401 for protected API routes without Bearer token', async () => {
     const response = proxy(createRequest('http://localhost:3000/api/users/me'));
     expect(response.status).toBe(401);
