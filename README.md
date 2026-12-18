@@ -12,13 +12,13 @@ static files. They run on sample data and have no backend.
 | Template | What it is | Live demo |
 |---|---|---|
 | [Aria](templates/aria) | A dark-first marketing site and product dashboard for an AI writing or assistant product. | [Open](https://ui01.njs.demo.templateempire.io) |
-| [Ember](templates/ember) | A marketing site and console for an email, automation and attribution product. | Run it locally |
-| [Forge](templates/forge) | A marketing site, documentation shell and developer dashboard for an API platform. | Run it locally |
+| [Ember](templates/ember) | A marketing site and console for an email, automation and attribution product. | [Open](https://ui07.njs.demo.templateempire.io) |
+| [Forge](templates/forge) | A marketing site, documentation shell and developer dashboard for an API platform. | [Open](https://ui02.njs.demo.templateempire.io) |
 | [ShieldOps](templates/shieldops) | A marketing site and security operations dashboard for a cybersecurity product. | [Open](https://ui03.njs.demo.templateempire.io) |
-| [PulseCare](templates/pulsecare) | A marketing site, clinic dashboard and patient portal for a healthcare product. | Run it locally |
-| [Locale](templates/locale) | A marketing site and operator dashboard for short-stay hosts and property managers. | Run it locally |
-| [Mise](templates/mise) | A marketing site and service dashboard for restaurants, bars and ghost kitchens. | Run it locally |
-| [Rift](templates/rift) | A marketing site and tournament dashboard for esports organisers and players. | Run it locally |
+| [PulseCare](templates/pulsecare) | A marketing site, clinic dashboard and patient portal for a healthcare product. | [Open](https://ui06.njs.demo.templateempire.io) |
+| [Locale](templates/locale) | A marketing site and operator dashboard for short-stay hosts and property managers. | [Open](https://ui18.njs.demo.templateempire.io) |
+| [Mise](templates/mise) | A marketing site and service dashboard for restaurants, bars and ghost kitchens. | [Open](https://ui19.njs.demo.templateempire.io) |
+| [Rift](templates/rift) | A marketing site and tournament dashboard for esports organisers and players. | [Open](https://ui20.njs.demo.templateempire.io) |
 | [TerraLedger](templates/terraledger) | A marketing site and carbon accounting dashboard for a climate or ESG product. | [Open](https://ui04.njs.demo.templateempire.io) |
 | [SpendArc](templates/spendarc) | A marketing site and finance dashboard for a company card and spend control product. | [Open](https://ui05.njs.demo.templateempire.io) |
 | [Orbit](templates/orbit) | A marketing site and project workspace with boards, timelines and sprints. | [Open](https://ui13.njs.demo.templateempire.io) |

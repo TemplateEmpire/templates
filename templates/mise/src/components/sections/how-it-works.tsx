@@ -508,7 +508,7 @@ export function HowItWorks() {
                   <div
                     key={i}
                     ref={(el) => { panelEls.current[i] = el; }}
-                    className="absolute inset-0 overflow-auto"
+                    className="absolute inset-0 overflow-hidden"
                     style={{ opacity: i === 0 ? 1 : 0 }}
                     aria-hidden={i !== 0}
                   >

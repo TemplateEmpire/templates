@@ -2,6 +2,8 @@
 
 A marketing site and tournament dashboard for esports organisers and players.
 
+**Live demo:** [ui20.njs.demo.templateempire.io](https://ui20.njs.demo.templateempire.io)
+
 ![Rift home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.

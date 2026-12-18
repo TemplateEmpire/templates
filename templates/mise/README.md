@@ -2,6 +2,8 @@
 
 A marketing site and service dashboard for restaurants, bars and ghost kitchens.
 
+**Live demo:** [ui19.njs.demo.templateempire.io](https://ui19.njs.demo.templateempire.io)
+
 ![Mise home page](preview.webp)
 
 This is a front-end kit. It builds to static files and has no backend: forms, sign-in and dashboards run on sample data until you connect your own services.
