@@ -9,7 +9,7 @@ export function DemoBanner() {
   if (dismissed) return null;
 
   return (
-    <div className="relative flex items-center justify-center gap-2 bg-warning/10 px-4 py-2 text-center text-sm text-warning-foreground">
+    <div className="relative flex items-center justify-center gap-2 bg-warning/10 px-4 py-2 text-center text-sm text-foreground">
       <span>
         All data is mock and for demo purposes only.
       </span>

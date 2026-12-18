@@ -125,7 +125,7 @@ export default function AuditLogPage() {
                 {e.entityType ? (
                   <span className="font-mono">
                     {e.entityType}
-                    {e.entityId && <span className="text-muted-foreground/60">/{e.entityId.slice(0, 8)}</span>}
+                    {e.entityId && <span className="text-muted-foreground">/{e.entityId.slice(0, 8)}</span>}
                   </span>
                 ) : '-'}
               </span>
@@ -166,7 +166,7 @@ export default function AuditLogPage() {
                   {e.entityType && (
                     <span className="font-mono text-xs">
                       {e.entityType}
-                      {e.entityId && <span className="text-muted-foreground/60">/{e.entityId.slice(0, 8)}</span>}
+                      {e.entityId && <span className="text-muted-foreground">/{e.entityId.slice(0, 8)}</span>}
                     </span>
                   )}
                 </td>

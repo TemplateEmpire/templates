@@ -111,7 +111,7 @@ function HeroStudio() {
     <section className="border-b border-border/60 px-6 py-8 sm:px-12 sm:py-14 lg:py-16">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
         <div className="max-w-2xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-xs font-medium text-accent-text">
             <Sparkles className="h-3.5 w-3.5" />
             Inkwell CMS studio for editorial teams
           </div>
@@ -204,7 +204,7 @@ function PublishingDesk() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Content tree
             </p>
-            <Layers3 className="h-4 w-4 text-accent" />
+            <Layers3 className="h-4 w-4 text-accent-text" />
           </div>
           <div className="mt-5 space-y-2">
             {treeItems.map((item) => (
@@ -226,7 +226,7 @@ function PublishingDesk() {
             <span className="rounded-full bg-forest/15 px-3 py-1 text-xs font-medium text-forest">
               Scheduled
             </span>
-            <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
+            <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent-text">
               Featured image selected
             </span>
             <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
@@ -288,7 +288,7 @@ function OmnichannelStrip() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               Omnichannel delivery
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -303,7 +303,7 @@ function OmnichannelStrip() {
         <div className="grid gap-3 md:grid-cols-4">
           {deliveryChannels.map((channel) => (
             <div key={channel.label} className="rounded-lg border border-border bg-card p-5">
-              <channel.icon className="h-5 w-5 text-accent" />
+              <channel.icon className="h-5 w-5 text-accent-text" />
               <p className="mt-4 text-sm font-semibold text-foreground">{channel.label}</p>
               <p className="mt-2 text-sm text-muted-foreground">{channel.value}</p>
             </div>
@@ -319,7 +319,7 @@ function WorkflowSection() {
     <section className="border-b border-border/60 px-6 py-16 sm:px-12">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
             Editor workflow
           </p>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight">
@@ -332,7 +332,7 @@ function WorkflowSection() {
         <div className="grid gap-4">
           {workflowSteps.map((step, index) => (
             <div key={step.title} className="grid gap-4 rounded-lg border border-border bg-card p-5 sm:grid-cols-[56px_1fr]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 font-display text-xl font-semibold text-accent">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 font-display text-xl font-semibold text-accent-text">
                 {index + 1}
               </div>
               <div>
@@ -352,7 +352,7 @@ function FeatureGrid() {
     <section className="border-b border-border/60 px-6 py-16 sm:px-12">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
             CMS surfaces
           </p>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight">
@@ -362,7 +362,7 @@ function FeatureGrid() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {featureBands.map((feature) => (
             <div key={feature.title} className="rounded-lg border border-border bg-card p-6">
-              <feature.icon className="h-5 w-5 text-accent" />
+              <feature.icon className="h-5 w-5 text-accent-text" />
               <h3 className="mt-5 text-lg font-semibold text-foreground">{feature.title}</h3>
               <p className="mt-3 leading-7 text-muted-foreground">{feature.body}</p>
             </div>
@@ -394,7 +394,7 @@ function ReaderSection() {
           </div>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
             Reader and SEO
           </p>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight">
@@ -414,7 +414,7 @@ function AnalyticsSection() {
     <section className="border-b border-border/60 px-6 py-16 sm:px-12" id="analytics">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
             Analytics and moderation
           </p>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight">
@@ -446,7 +446,7 @@ function InsightCard({
 }) {
   return (
     <div className="rounded-lg border border-border bg-card p-6">
-      <Icon className="h-5 w-5 text-accent" />
+      <Icon className="h-5 w-5 text-accent-text" />
       <p className="mt-5 text-sm text-muted-foreground">{label}</p>
       <p className="mt-2 font-display text-4xl font-semibold text-foreground">{value}</p>
     </div>
@@ -458,7 +458,7 @@ function FinalCta() {
     <section className="px-6 py-16 sm:px-12">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 rounded-lg border border-border bg-card p-8 sm:p-10 lg:flex-row lg:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
             Ship a real publication
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">

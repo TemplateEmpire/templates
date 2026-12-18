@@ -2,6 +2,8 @@
 
 A full-stack blog with an editorial admin area, comments and content analytics.
 
+**Live demo:** [tl03.njs.demo.templateempire.io](https://tl03.njs.demo.templateempire.io)
+
 ![Inkwell home page](preview.webp)
 
 This is a full application: server-rendered pages, API routes, a PostgreSQL schema with migrations, authentication and email.
