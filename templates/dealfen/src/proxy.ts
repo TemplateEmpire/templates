@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateCorrelationId, isValidCorrelationId } from '@/lib/correlation-id';
+import { REFRESH_TOKEN_COOKIE } from '@/lib/auth/cookie';
 
 // Routes that do NOT require authentication.
 // Everything under /api/* not listed here requires a Bearer token.
@@ -40,6 +41,40 @@ function isPublicRoute(pathname: string): boolean {
   return PUBLIC_API_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
+/**
+ * Headers for a reply the proxy sends itself. NextResponse.next() adds
+ * x-middleware-* headers, and on a 401 they would tell Next.js to ignore the
+ * reply and carry on to the route handler.
+ */
+function replyHeaders(response: NextResponse): Headers {
+  const headers = new Headers(response.headers);
+  for (const name of response.headers.keys()) {
+    if (name.startsWith('x-middleware-')) headers.delete(name);
+  }
+  return headers;
+}
+
+/**
+ * True when the request carries something to sign in with. The route handler
+ * still checks that it is valid. Event streams and download links cannot send a
+ * token, so a GET may carry the httpOnly refresh cookie instead.
+ */
+function hasCredentials(request: NextRequest): boolean {
+  if (request.headers.get('authorization')?.startsWith('Bearer ')) return true;
+  return request.method === 'GET' && request.cookies.has(REFRESH_TOKEN_COOKIE);
+}
+
+// Routes a signed-out visitor may call. The handler decides what they can see.
+const ANONYMOUS_API_ROUTES = [
+  // Open-tracking pixel, loaded by the recipient's email app.
+  { method: 'GET', path: /^\/api\/crm\/email\/events\/[^/]+\/open$/ },
+];
+
+function isAnonymousRoute(request: NextRequest): boolean {
+  const path = request.nextUrl.pathname.replace(/^\/api\/v1\//, '/api/');
+  return ANONYMOUS_API_ROUTES.some((route) => route.method === request.method && route.path.test(path));
+}
+
 function generateCspNonce(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
@@ -68,10 +103,10 @@ export function proxy(request: NextRequest): NextResponse {
     },
   });
   const isProduction = process.env.NODE_ENV === 'production';
-  const requiresBearerAuth =
+  const requiresSignIn =
     request.method !== 'OPTIONS' && !isPublicRoute(request.nextUrl.pathname);
 
-  // Middleware checks that protected API routes have an Authorization header.
+  // Middleware checks that protected API routes carry a token or sign-in cookie.
   // Actual token validation happens in route handlers via auth helpers from
   // `@/lib/auth/get-session`.
   // This catches routes where a developer forgot to add auth.
@@ -169,19 +204,18 @@ export function proxy(request: NextRequest): NextResponse {
     // If origin is not in allowedOrigins, no CORS headers are set → browser blocks the request.
   }
 
-  if (requiresBearerAuth) {
-    const authHeader = request.headers.get('authorization');
-    if (!authHeader?.startsWith('Bearer ')) {
+  if (requiresSignIn) {
+    if (!isAnonymousRoute(request) && !hasCredentials(request)) {
       return NextResponse.json(
         { error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
-        { status: 401, headers: response.headers },
+        { status: 401, headers: replyHeaders(response) },
       );
     }
   }
 
   // Handle preflight
   if (request.method === 'OPTIONS') {
-    return new NextResponse(null, { status: 204, headers: response.headers });
+    return new NextResponse(null, { status: 204, headers: replyHeaders(response) });
   }
 
   return response;

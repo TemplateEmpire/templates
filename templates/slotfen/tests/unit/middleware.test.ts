@@ -19,6 +19,22 @@ describe('proxy', () => {
   });
 
   // ─── Auth guard ─────────────────────────────────────
+  // x-middleware-* headers would make Next.js skip the reply and run the route.
+  it('sends its own replies without the headers that let a request through', () => {
+    const blocked = proxy(createRequest('http://localhost:3000/api/users/me'));
+    const preflight = proxy(createRequest('http://localhost:3000/api/users/me', { method: 'OPTIONS' }));
+    for (const response of [blocked, preflight]) {
+      expect([...response.headers.keys()].filter((name) => name.startsWith('x-middleware-'))).toEqual([]);
+    }
+    expect(blocked.headers.get('Content-Security-Policy')).toBeTruthy();
+  });
+
+  it('accepts the refresh cookie on GET only', () => {
+    const headers = { cookie: 'refreshToken=test' };
+    expect(proxy(createRequest('http://localhost:3000/api/events/demo', { headers })).status).toBe(200);
+    expect(proxy(createRequest('http://localhost:3000/api/users/me', { method: 'PATCH', headers })).status).toBe(401);
+  });
+
   it('returns 401 for protected API routes without Bearer token', async () => {
     const response = proxy(createRequest('http://localhost:3000/api/users/me'));
     expect(response.status).toBe(401);

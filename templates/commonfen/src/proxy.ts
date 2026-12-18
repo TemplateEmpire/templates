@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateCorrelationId, isValidCorrelationId } from '@/lib/correlation-id';
+import { REFRESH_TOKEN_COOKIE } from '@/lib/auth/cookie';
 
 // Routes that do NOT require authentication.
 // Everything under /api/* not listed here requires a Bearer token.
@@ -34,8 +35,9 @@ const ENTITY_TYPE_PATTERN = '[a-z][a-z0-9_-]{0,63}';
 
 const OPTIONAL_GET_API_PATTERNS = [
   new RegExp(`^/api/posts/media/${UUID_PATTERN}/download$`),
-  new RegExp(`^/api/users/${UUID_PATTERN}/profile$`),
-  new RegExp(`^/api/posts/${UUID_PATTERN}$`),
+  new RegExp(`^/api/users/${UUID_PATTERN}/(profile|posts|reposts)$`),
+  new RegExp(`^/api/posts/${UUID_PATTERN}(/comments)?$`),
+  new RegExp('^/api/hashtags/[^/]+$'),
   new RegExp(`^/api/uploads/${UUID_PATTERN}/download$`),
   new RegExp('^/api/uploads/file/.+$'),
   new RegExp(`^/api/activities/${ENTITY_TYPE_PATTERN}/${UUID_PATTERN}/stream$`),
@@ -62,6 +64,29 @@ function isOptionalGetRoute(pathname: string, method: string): boolean {
     OPTIONAL_GET_API_PATHS.includes(canonicalPath) ||
     OPTIONAL_GET_API_PATTERNS.some((pattern) => pattern.test(canonicalPath))
   );
+}
+
+/**
+ * Headers for a reply the proxy sends itself. NextResponse.next() adds
+ * x-middleware-* headers, and on a 401 they would tell Next.js to ignore the
+ * reply and carry on to the route handler.
+ */
+function replyHeaders(response: NextResponse): Headers {
+  const headers = new Headers(response.headers);
+  for (const name of response.headers.keys()) {
+    if (name.startsWith('x-middleware-')) headers.delete(name);
+  }
+  return headers;
+}
+
+/**
+ * True when the request carries something to sign in with. The route handler
+ * still checks that it is valid. Event streams and download links cannot send a
+ * token, so a GET may carry the httpOnly refresh cookie instead.
+ */
+function hasCredentials(request: NextRequest): boolean {
+  if (request.headers.get('authorization')?.startsWith('Bearer ')) return true;
+  return request.method === 'GET' && request.cookies.has(REFRESH_TOKEN_COOKIE);
 }
 
 function generateCspNonce(): string {
@@ -189,21 +214,20 @@ export function proxy(request: NextRequest): NextResponse {
 
   // Handle preflight
   if (request.method === 'OPTIONS') {
-    return new NextResponse(null, { status: 204, headers: response.headers });
+    return new NextResponse(null, { status: 204, headers: replyHeaders(response) });
   }
 
-  // Middleware checks that protected API routes have an Authorization header.
+  // Middleware checks that protected API routes carry a token or sign-in cookie.
   // Actual token validation happens via auth helpers from '@/lib/auth/get-session'.
   // This catches routes where a developer forgot to add auth.
   if (
     !isPublicRoute(request.nextUrl.pathname) &&
     !isOptionalGetRoute(request.nextUrl.pathname, request.method)
   ) {
-    const authHeader = request.headers.get('authorization');
-    if (!authHeader?.startsWith('Bearer ')) {
+    if (!hasCredentials(request)) {
       return NextResponse.json(
         { error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
-        { status: 401, headers: response.headers },
+        { status: 401, headers: replyHeaders(response) },
       );
     }
   }
