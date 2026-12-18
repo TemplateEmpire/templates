@@ -70,7 +70,7 @@ export function Faq() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll variant="fade-up" className="mb-10">
           <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--primary)">
-            Before you buy
+            Before you start
           </p>
           <h2
             id="faq-heading"

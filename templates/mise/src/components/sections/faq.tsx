@@ -12,7 +12,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 const FAQ_ITEMS = [
   {
     q: `Does ${SITE_CONFIG.name} integrate with my POS?`,
-    a: `${SITE_CONFIG.name} integrates with major POS systems via their published APIs. Tickets sync from POS to the kitchen display in real time; menu changes flow back to the POS. See /features for the current integration list. // [CUSTOMISE: replace with the specific POS vendors you actually integrate before publishing]`,
+    a: `${SITE_CONFIG.name} integrates with major POS systems via their published APIs. Tickets sync from POS to the kitchen display in real time; menu changes flow back to the POS. See /features for the current integration list.`, // [CUSTOMISE: replace with the specific POS vendors you actually integrate before publishing]
   },
   {
     q: "How does the floor plan handle walk-ins vs reservations?",
